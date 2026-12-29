@@ -18,6 +18,26 @@ Every post, video script, landing blurb, and community reply must obey these str
    - **Never leak developer jargon into reader-facing Arabic posts:** no `SQLite`, `WASM`, `SHA-256`, `GZip`, `base64url`, `APK`, `IPA`, `PWA`, `RRF`, `FTS`, `CI/CD`, `PostHog`, `OpenITI`, raw commit hashes, GitHub URLs, or `مفتوح المصدر` / `open source`.
    - **Canonical Arabic product terms:** `مِشْكَاة`, `المصحف`, `المكتبة`, `محفوظاتي`, `الأذكار`, `الحفظ`, `التنزيلات والتخزين`, `عهد مِشْكَاة`.
 
+### 0.1 Flagship Copy & Visual Craft Standard (Anti-Basic Rules)
+
+Every draft in `content_queue.json` and every rendered promo card must look and read like a flagship product reveal—never a basic text-on-dark announcement or changelog dump.
+
+1. **Ban Changelog Bullet Dumps:**
+   - Never open or pad a social post with a checklist of feature specs, internal release notes, or `"Wave 1"` milestone phrasing.
+   - If a sentence reads like release notes, rewrite it around what the reader *feels* or *stops struggling with*.
+2. **Enforce 3-Beat Storytelling (Both Arabic & English):**
+   - **Beat 1 — Lived Hook (Line 1):** Open on one relatable Muslim moment or real friction point (*opening five apps to check a verse, losing your place at Fajr, squinting in Tahajjud, forgetting where a narration came from*).
+   - **Beat 2 — Vivid Proof (1–2 concrete beats):** Show *why* Mishkaah feels transformative using 1–2 verifiable details—not a laundry list of 8 bullets.
+   - **Beat 3 — Calm Invitation (1 line):** Close cleanly with `web.mishkaah.org` / `@mishkaah_org`, accurately noting that mobile apps are in closed preview until Stable is declared.
+3. **Visual Card Billboard Rule:**
+   - **Headline:** `<= 7 words` Arabic. Bold, editorial, effortless to read in 1 second on a phone feed.
+   - **Subline:** `<= 14 words`. Single quiet supporting line—never a paragraph.
+   - **Real App Screenshots Mandatory for Feature Cards:** Feature posts must use `device_hero` (single beveled Obsidian/Titanium phone frame with a real WebP screenshot from `landing/public/screens/`) or `comparison_split` (two overlapping dark/light devices for contrast moments like Arabic `«الكرسي»` vs English `"Cave"`). Reserve `editorial_quote` (asymmetric gallery poster, no boxed templates) strictly for covenant/philosophy posts such as `عهد مِشْكَاة`.
+   - **Single Clean Status Bar:** Never stack an OS bar over a screenshot that already has one, and never cover key UI verses or headlines with floating badges.
+4. **Short Video Hook Rule (0–2 Seconds):**
+   - Never start a Reel/Short on a logo, title card, or slow fade-in.
+   - Open at `0–2s` on the **immediate visual payoff**: pinching smoothly to `400%` Tahajjud Zoom, typing `"Cave"` and landing straight on Surah Al-Kahf, tapping one verse to reveal Ibn Kathir + Revelation Context, or opening parallel Hadith narrations in a single tap.
+
 ---
 
 ## 1. Phase 1 — Closed Preview & Scholarly Trust Loop (Now)

@@ -1,30 +1,46 @@
 #!/usr/bin/env node
 /**
- * Generates museum-grade dark Obsidian (#09090B) + Champagne Gold (#E5CFA0 -> #B89655)
- * Mishkaah promo cards directly from `content_queue.json`.
+ * Flagship Obsidian (#08080A) + Champagne Gold (#E5CFA0 -> #B89655) promo card renderer
+ * for Mishkaah (`content_queue.json` -> studio PNGs).
+ *
+ * Supported layouts (`visual_card.layout`):
+ *   - `device_hero` (default): Real Preview 4 WebP screenshot inside a beveled Obsidian/Titanium
+ *     phone chassis with single seamless iOS status bar, Dynamic Island, gold specular rim,
+ *     ambient studio lighting, and floating frosted-glass metric pill.
+ *   - `comparison_split`: Two overlapping beveled phones (e.g., Dark Arabic + Light English search)
+ *     with depth shadows, subtle label badges, and crisp editorial headline.
+ *   - `editorial_quote`: Asymmetric gallery-grade typographic poster with oversized subtle gold
+ *     arch ornament, monumental headline, and unboxed numbered pillars (no boxes).
  *
  * Formats:
  *   - 1080x1350 (Telegram / Instagram 4:5 portrait)
  *   - 1200x675  (X / Twitter 16:9 landscape)
  *
- * Rendering pipeline:
- *   1. Embeds canonical NicheMark Bezier paths (verbatim from landing/src/components/NicheMark.astro)
- *      and bundled @fontsource WOFF2 fonts (Amiri, Noto Sans Arabic, Inter, Newsreader) for 100%
- *      offline HarfBuzz Arabic shaping.
- *   2. Captures 2x supersampled PNG via local headless Chrome/Chromium.
- *   3. Downsamples cleanly to exact target dimensions via `sharp` (from landing/node_modules)
- *      or `magick` fallback.
+ * Pipeline:
+ *   1. Inlines canonical NicheMark Bezier paths, bundled @fontsource WOFF2 fonts
+ *      (Amiri, Noto Sans Arabic, Inter, Newsreader), and real WebP screenshots as base64 data URIs
+ *      for 100% offline HarfBuzz Arabic shaping.
+ *   2. Captures 2x supersampled PNG via headless Chrome/Chromium.
+ *   3. Downsamples cleanly with Lanczos3 via `sharp` (from landing/node_modules) or `magick`.
  *
  * Usage:
- *   node scripts/generate_promo_card.mjs --id hadith-riwayat-isnad --format 1080x1350
- *   node scripts/generate_promo_card.mjs --id hadith-riwayat-isnad --format both
+ *   node scripts/generate_promo_card.mjs --id bilingual-fast-search --format both
+ *   node scripts/generate_promo_card.mjs --id mishkaah-covenant-privacy --format 1080x1350
  *   node scripts/generate_promo_card.mjs --all --format both
  */
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -33,6 +49,7 @@ const MARKETING_DIR = resolve(__dirname, '..');
 const REPO_ROOT = resolve(MARKETING_DIR, '..', '..');
 const DEFAULT_QUEUE_PATH = join(MARKETING_DIR, 'content_queue.json');
 const DEFAULT_OUT_DIR = join(MARKETING_DIR, 'output');
+const SCREENS_DIR = join(REPO_ROOT, 'landing', 'public', 'screens');
 const FONTSOURCE_DIR = join(REPO_ROOT, 'landing', 'node_modules', '@fontsource');
 const LANDING_SHARP_PATH = join(REPO_ROOT, 'landing', 'node_modules', 'sharp', 'lib', 'index.js');
 
@@ -40,6 +57,8 @@ const FORMATS = {
   '1080x1350': { width: 1080, height: 1350, orientation: 'portrait' },
   '1200x675': { width: 1200, height: 675, orientation: 'landscape' },
 };
+
+const VALID_SCREEN_IDS = new Set(['home', 'library', 'search', 'mushaf', 'adhkar']);
 
 // Canonical Mishkaah Arch Niche emblem (verbatim geometry from landing/src/components/NicheMark.astro)
 const ARCH_PATH =
@@ -58,6 +77,8 @@ const CALLIGRAPHY_PATHS = [
   'M322.52 485.65 L313.25 502.35 L294.32 491.22 L286.53 505.13 L267.23 493.82 L276.51 477.12 L295.43 488.25 L303.23 474.33 Z',
 ];
 
+let cachedFontCss = null;
+
 function escapeHtml(str) {
   return String(str ?? '')
     .replaceAll('&', '&amp;')
@@ -66,7 +87,12 @@ function escapeHtml(str) {
     .replaceAll('"', '&quot;');
 }
 
+function formatInlineDots(escapedText) {
+  return escapedText.replaceAll(' · ', '<span class="inline-dot">•</span>');
+}
+
 function buildFontFaceCss() {
+  if (cachedFontCss !== null) return cachedFontCss;
   const specs = [
     { family: 'Amiri', weight: 400, file: join(FONTSOURCE_DIR, 'amiri/files/amiri-arabic-400-normal.woff2') },
     { family: 'Amiri', weight: 700, file: join(FONTSOURCE_DIR, 'amiri/files/amiri-arabic-700-normal.woff2') },
@@ -79,6 +105,7 @@ function buildFontFaceCss() {
     { family: 'Inter', weight: 400, file: join(FONTSOURCE_DIR, 'inter/files/inter-latin-400-normal.woff2') },
     { family: 'Inter', weight: 500, file: join(FONTSOURCE_DIR, 'inter/files/inter-latin-500-normal.woff2') },
     { family: 'Inter', weight: 600, file: join(FONTSOURCE_DIR, 'inter/files/inter-latin-600-normal.woff2') },
+    { family: 'Inter', weight: 700, file: join(FONTSOURCE_DIR, 'inter/files/inter-latin-700-normal.woff2') },
     { family: 'Newsreader', weight: 400, file: join(FONTSOURCE_DIR, 'newsreader/files/newsreader-latin-400-normal.woff2') },
     { family: 'Newsreader', weight: 500, file: join(FONTSOURCE_DIR, 'newsreader/files/newsreader-latin-500-normal.woff2') },
   ];
@@ -91,7 +118,8 @@ function buildFontFaceCss() {
       `@font-face { font-family: '${spec.family}'; font-style: normal; font-weight: ${spec.weight}; font-display: block; src: url(data:font/woff2;base64,${b64}) format('woff2'); }`
     );
   }
-  return rules.join('\n');
+  cachedFontCss = rules.join('\n');
+  return cachedFontCss;
 }
 
 function buildNicheMarkSvg(sizePx, suffix = 'card') {
@@ -102,19 +130,19 @@ function buildNicheMarkSvg(sizePx, suffix = 'card') {
       <path d="${ARCH_PATH}" />
     </clipPath>
     <linearGradient id="nicheBg-${suffix}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1A191E" />
+      <stop offset="0%" stop-color="#1E1C22" />
       <stop offset="100%" stop-color="#0B0B0E" />
     </linearGradient>
     <linearGradient id="nicheRim-${suffix}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#E5CFA0" stop-opacity="0.72" />
-      <stop offset="100%" stop-color="#8C6E36" stop-opacity="0.32" />
+      <stop offset="0%" stop-color="#F0DCAC" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#8C6E36" stop-opacity="0.34" />
     </linearGradient>
     <linearGradient id="nicheMark-${suffix}" gradientUnits="userSpaceOnUse" x1="260" y1="340" x2="760" y2="680">
-      <stop offset="0%" stop-color="#F0DCAC" />
+      <stop offset="0%" stop-color="#F5E4B8" />
       <stop offset="100%" stop-color="#B89655" />
     </linearGradient>
-    <radialGradient id="nicheGlow-${suffix}" cx="50%" cy="35%" r="55%">
-      <stop offset="0%" stop-color="#C8A96A" stop-opacity="0.22" />
+    <radialGradient id="nicheGlow-${suffix}" cx="50%" cy="32%" r="58%">
+      <stop offset="0%" stop-color="#D4B575" stop-opacity="0.28" />
       <stop offset="55%" stop-color="#C8A96A" stop-opacity="0.06" />
       <stop offset="100%" stop-color="#C8A96A" stop-opacity="0" />
     </radialGradient>
@@ -126,85 +154,167 @@ function buildNicheMarkSvg(sizePx, suffix = 'card') {
       ${pathsHtml}
     </g>
   </g>
-  <path d="${ARCH_PATH}" fill="none" stroke="url(#nicheRim-${suffix})" stroke-width="6.5" />
+  <path d="${ARCH_PATH}" fill="none" stroke="url(#nicheRim-${suffix})" stroke-width="7" />
 </svg>`;
 }
 
-function buildArchBackdropSvg(width, height) {
-  // Architectural hairline niche frame around the card interior
-  const pad = Math.round(Math.min(width, height) * 0.042);
-  const innerW = width - pad * 2;
-  const innerH = height - pad * 2;
-  const archR = Math.round(Math.min(innerW / 2, height * 0.34));
-  const x0 = pad;
-  const x1 = width - pad;
-  const y0 = pad;
-  const y1 = height - pad;
-  const cornerR = 28;
+function resolveScreenAsset(screenPathOrId, theme = 'dark') {
+  const safeTheme = theme === 'light' ? 'light' : 'dark';
+  let absPath = '';
+  let inferredTheme = safeTheme;
 
-  // Pointed-subtle arch top for portrait, gentle rounded architectural frame for landscape
-  const framePath =
-    height > width
-      ? `M ${x0},${y0 + archR} A ${innerW / 2},${archR} 0 0 1 ${x1},${y0 + archR} L ${x1},${y1 - cornerR} Q ${x1},${y1} ${x1 - cornerR},${y1} L ${x0 + cornerR},${y1} Q ${x0},${y1} ${x0},${y1 - cornerR} Z`
-      : `M ${x0 + cornerR},${y0} L ${x1 - cornerR},${y0} Q ${x1},${y0} ${x1},${y0 + cornerR} L ${x1},${y1 - cornerR} Q ${x1},${y1} ${x1 - cornerR},${y1} L ${x0 + cornerR},${y1} Q ${x0},${y1} ${x0},${y1 - cornerR} L ${x0},${y0 + cornerR} Q ${x0},${y0} ${x0 + cornerR},${y0} Z`;
+  if (screenPathOrId && (screenPathOrId.includes('/') || screenPathOrId.endsWith('.webp') || screenPathOrId.endsWith('.png'))) {
+    absPath = isAbsolute(screenPathOrId) ? screenPathOrId : join(SCREENS_DIR, screenPathOrId);
+    if (absPath.toLowerCase().includes('light')) inferredTheme = 'light';
+    else if (absPath.toLowerCase().includes('dark')) inferredTheme = 'dark';
+  } else {
+    const id = VALID_SCREEN_IDS.has(screenPathOrId) ? screenPathOrId : 'home';
+    absPath = join(SCREENS_DIR, `${id}-${safeTheme}.webp`);
+  }
 
-  return `<svg class="arch-frame" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true">
-  <defs>
-    <linearGradient id="frameGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#E5CFA0" stop-opacity="0.34" />
-      <stop offset="45%" stop-color="#C8A96A" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#B89655" stop-opacity="0.22" />
-    </linearGradient>
-    <radialGradient id="topLampGlow" cx="50%" cy="${height > width ? '16%' : '0%'}" r="${height > width ? '58%' : '62%'}">
-      <stop offset="0%" stop-color="#C8A96A" stop-opacity="0.15" />
-      <stop offset="45%" stop-color="#C8A96A" stop-opacity="0.05" />
-      <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect width="${width}" height="${height}" fill="url(#topLampGlow)" />
-  <path d="${framePath}" fill="none" stroke="url(#frameGrad)" stroke-width="1.5" />
-  <polygon points="${width / 2},${y0 - 7} ${width / 2 + 7},${y0} ${width / 2},${y0 + 7} ${width / 2 - 7},${y0}" fill="#E5CFA0" opacity="0.72" />
-</svg>`;
+  if (!existsSync(absPath)) {
+    throw new Error(`Screenshot asset not found: ${absPath}`);
+  }
+
+  const lower = absPath.toLowerCase();
+  const mime = lower.endsWith('.png') ? 'image/png' : lower.endsWith('.jpg') || lower.endsWith('.jpeg') ? 'image/jpeg' : 'image/webp';
+  const b64 = readFileSync(absPath).toString('base64');
+  return {
+    dataUri: `data:${mime};base64,${b64}`,
+    theme: inferredTheme,
+    topColor: inferredTheme === 'light' ? '#FFFFFF' : '#09090B',
+    absPath,
+  };
 }
 
-function formatInlineDots(escapedText) {
-  return escapedText.replaceAll(' · ', '<span class="inline-dot">•</span>');
+function buildStatusBarHtml(theme, compact = false) {
+  const ink = theme === 'light' ? '#09090B' : '#F4F1EA';
+  const trackOpacity = theme === 'light' ? '0.32' : '0.38';
+  const h = compact ? 30 : 38;
+  const fontSize = compact ? 10 : 12.5;
+  const islandW = compact ? 74 : 96;
+  const islandH = compact ? 18 : 23;
+  const iconH = compact ? 9 : 11;
+
+  return `<div class="ios-status-bar" style="height:${h}px;background:${theme === 'light' ? '#FFFFFF' : '#09090B'};color:${ink};">
+    <span class="ios-time" style="font-size:${fontSize}px;">9:41</span>
+    <span class="ios-island" style="width:${islandW}px;height:${islandH}px;">
+      <span class="ios-camera"></span>
+    </span>
+    <span class="ios-indicators">
+      <svg width="${compact ? 12 : 14}" height="${iconH}" viewBox="0 0 18 12" fill="${ink}" aria-hidden="true">
+        <rect x="0" y="7" width="3" height="5" rx="1" />
+        <rect x="4.5" y="5" width="3" height="7" rx="1" />
+        <rect x="9" y="2.5" width="3" height="9.5" rx="1" />
+        <rect x="13.5" y="0" width="3" height="12" rx="1" />
+      </svg>
+      <svg width="${compact ? 11 : 13}" height="${iconH}" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+        <path d="M8 9.6a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z" fill="${ink}"/>
+        <path d="M4.8 7.6a4.7 4.7 0 0 1 6.4 0" stroke="${ink}" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M2 4.8a8.6 8.6 0 0 1 12 0" stroke="${ink}" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <svg width="${compact ? 18 : 22}" height="${iconH}" viewBox="0 0 25 12" fill="none" aria-hidden="true">
+        <rect x="0.75" y="1" width="20.5" height="10" rx="2.8" stroke="${ink}" stroke-opacity="${trackOpacity}" stroke-width="1.2"/>
+        <rect x="2.6" y="2.8" width="16.8" height="6.4" rx="1.5" fill="${ink}"/>
+        <path d="M22.8 4v4a1.6 1.6 0 0 0 0-4Z" fill="${ink}" fill-opacity="${trackOpacity}"/>
+      </svg>
+    </span>
+  </div>`;
 }
 
-function buildCardHtml(post, formatSpec) {
-  const { width, height, orientation } = formatSpec;
-  const isPortrait = orientation === 'portrait';
-  const vc = post.visual_card || {};
-  const fontCss = buildFontFaceCss();
+function buildPhoneFrameHtml({ asset, widthPx, bezelPx = 10, outerRadiusPx = 56, compactStatus = false, extraClass = '', labelHtml = '' }) {
+  const innerRadius = Math.max(20, outerRadiusPx - bezelPx);
+  return `<div class="phone-wrap ${extraClass}" style="width:${widthPx}px;">
+    ${labelHtml}
+    <div class="phone-shell" style="border-radius:${outerRadiusPx}px;padding:${bezelPx}px;">
+      <span class="hw-btn hw-action"></span>
+      <span class="hw-btn hw-vol-up"></span>
+      <span class="hw-btn hw-vol-down"></span>
+      <span class="hw-btn hw-power"></span>
+      <div class="phone-bezel-specular" style="border-radius:${outerRadiusPx - 1}px;"></div>
+      <div class="phone-screen" style="border-radius:${innerRadius}px;background:${asset.topColor};">
+        ${buildStatusBarHtml(asset.theme, compactStatus)}
+        <img class="phone-shot" src="${asset.dataUri}" alt="" />
+      </div>
+    </div>
+  </div>`;
+}
 
-  const headlineArHtml = escapeHtml(vc.headline_ar || post.id).replaceAll('\n', '<br />');
-  const headlineEn = escapeHtml(vc.headline_en || '');
-  const kickerAr = escapeHtml(vc.kicker_ar || 'مِشْكَاة');
-  const kickerEn = escapeHtml(vc.kicker_en || 'MISHKAAH');
-  const bodyAr = escapeHtml(vc.body_ar || '');
-  const metricAr = formatInlineDots(escapeHtml(vc.highlight_metric_ar || ''));
-  const metricEn = formatInlineDots(escapeHtml(vc.highlight_metric_en || ''));
-  const footerNoteAr = formatInlineDots(
-    escapeHtml(vc.footer_note_ar || 'نسخة الويب متاحة الآن · الجوال في تجربة مغلقة')
-  );
-  const footerUrl = escapeHtml(vc.footer_url || 'web.mishkaah.org');
+function buildAmbientArchSvg(width, height, variant = 'hero') {
+  if (variant === 'editorial') {
+    const cx = width > height ? 170 : 120;
+    const w = width > height ? 540 : 760;
+    const h = width > height ? 780 : 1040;
+    const top = width > height ? 95 : 440;
+    return `<svg class="ambient-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true">
+      <defs>
+        <linearGradient id="edArchStroke" x1="0" y1="0" x2="0.8" y2="1">
+          <stop offset="0%" stop-color="#F0DCAC" stop-opacity="0.28" />
+          <stop offset="52%" stop-color="#C8A96A" stop-opacity="0.10" />
+          <stop offset="100%" stop-color="#B89655" stop-opacity="0.02" />
+        </linearGradient>
+        <linearGradient id="edArchFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C8A96A" stop-opacity="0.06" />
+          <stop offset="65%" stop-color="#C8A96A" stop-opacity="0.015" />
+          <stop offset="100%" stop-color="#08080A" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="edKeyLight" cx="${width > height ? '76%' : '82%'}" cy="${width > height ? '24%' : '18%'}" r="58%">
+          <stop offset="0%" stop-color="#D4B575" stop-opacity="0.16" />
+          <stop offset="45%" stop-color="#C8A96A" stop-opacity="0.05" />
+          <stop offset="100%" stop-color="#08080A" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="${width}" height="${height}" fill="url(#edKeyLight)" />
+      <g transform="translate(${cx - w / 2}, ${top})">
+        <path d="M 0,${w * 0.52} A ${w / 2},${w * 0.52} 0 0 1 ${w},${w * 0.52} L ${w},${h} L 0,${h} Z"
+              fill="url(#edArchFill)" stroke="url(#edArchStroke)" stroke-width="1.6" />
+        <path d="M 38,${w * 0.52 + 12} A ${(w - 76) / 2},${(w - 76) * 0.52} 0 0 1 ${w - 38},${w * 0.52 + 12} L ${w - 38},${h} L 38,${h} Z"
+              fill="none" stroke="url(#edArchStroke)" stroke-width="0.9" stroke-opacity="0.55" />
+      </g>
+    </svg>`;
+  }
 
-  const nicheSvg = buildNicheMarkSvg(isPortrait ? 104 : 68, `${post.id}-${orientation}`);
-  const archBackdrop = buildArchBackdropSvg(width, height);
+  // Subtle architectural arch crown framing the phone stage (never crossing behind headline/subline)
+  const archW = width > height ? 540 : 760;
+  const archCx = width > height ? width * 0.25 : width * 0.5;
+  const archTop = width > height ? 78 : 422;
+  const glowCx = width > height ? '26%' : '50%';
+  const glowCy = width > height ? '56%' : '64%';
 
-  return `<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8" />
-<style>
-${fontCss}
+  return `<svg class="ambient-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true">
+    <defs>
+      <radialGradient id="stageGlow" cx="${glowCx}" cy="${glowCy}" r="${width > height ? '42%' : '50%'}">
+        <stop offset="0%" stop-color="#DFC48A" stop-opacity="0.22" />
+        <stop offset="40%" stop-color="#C8A96A" stop-opacity="0.08" />
+        <stop offset="100%" stop-color="#08080A" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="topWash" cx="${width > height ? '78%' : '50%'}" cy="0%" r="55%">
+        <stop offset="0%" stop-color="#C8A96A" stop-opacity="0.11" />
+        <stop offset="100%" stop-color="#08080A" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="haloArc" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F0DCAC" stop-opacity="0.24" />
+        <stop offset="55%" stop-color="#C8A96A" stop-opacity="0.08" />
+        <stop offset="100%" stop-color="#B89655" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <rect width="${width}" height="${height}" fill="url(#topWash)" />
+    <rect width="${width}" height="${height}" fill="url(#stageGlow)" />
+    <path d="M ${archCx - archW / 2},${height} L ${archCx - archW / 2},${archTop + archW * 0.48} A ${archW / 2},${archW * 0.48} 0 0 1 ${archCx + archW / 2},${archTop + archW * 0.48} L ${archCx + archW / 2},${height}"
+          fill="none" stroke="url(#haloArc)" stroke-width="1.25" />
+    <line x1="${width * 0.06}" y1="0" x2="${width * 0.94}" y2="0" stroke="url(#haloArc)" stroke-width="1" />
+  </svg>`;
+}
+
+function getSharedCss(fontCss, width, height) {
+  return `${fontCss}
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
   width: ${width}px;
   height: ${height}px;
   overflow: hidden;
-  background: #09090B;
-  color: #F4F1EA;
+  background: #08080A;
+  color: #F6F3EC;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -212,290 +322,1389 @@ html, body {
   position: relative;
   width: ${width}px;
   height: ${height}px;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% 12%, rgba(200, 169, 106, 0.10), transparent 70%),
-    linear-gradient(180deg, #0D0D10 0%, #09090B 52%, #070709 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: ${isPortrait ? '96px 88px 78px' : '52px 72px 46px'};
+  overflow: hidden;
+  background: linear-gradient(168deg, #101014 0%, #09090B 48%, #060608 100%);
 }
-.arch-frame {
+.ambient-svg {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 1;
 }
-.content-layer {
-  position: relative;
+.noise-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
+  opacity: 0.032;
+  background-image: radial-gradient(rgba(255,255,255,0.6) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
 }
-.top-bar {
-  display: flex;
-  flex-direction: ${isPortrait ? 'column' : 'row'};
-  align-items: ${isPortrait ? 'center' : 'center'};
-  justify-content: ${isPortrait ? 'center' : 'space-between'};
-  gap: ${isPortrait ? '22px' : '24px'};
-  padding-top: ${isPortrait ? '12px' : '0'};
+.inline-dot {
+  display: inline-block;
+  margin: 0 9px;
+  color: #C8A96A;
+  opacity: 0.72;
+  font-size: 0.8em;
+  vertical-align: middle;
 }
 .brand-lockup {
-  display: flex;
-  flex-direction: ${isPortrait ? 'column' : 'row'};
+  display: inline-flex;
   align-items: center;
-  gap: ${isPortrait ? '16px' : '16px'};
+  gap: 13px;
 }
 .brand-titles {
   display: flex;
   flex-direction: column;
-  align-items: ${isPortrait ? 'center' : 'flex-start'};
-  gap: 8px;
+  align-items: flex-start;
+  line-height: 1;
+  gap: 4px;
 }
 .brand-ar {
   font-family: 'Amiri', serif;
   font-weight: 700;
-  font-size: ${isPortrait ? '34px' : '28px'};
-  line-height: 1.4;
   color: #E5CFA0;
-}
-.inline-dot {
-  display: inline-block;
-  margin: 0 11px;
-  color: #C8A96A;
-  opacity: 0.72;
-  font-size: 0.85em;
-  vertical-align: middle;
+  line-height: 1.05;
 }
 .brand-en {
   font-family: 'Inter', sans-serif;
-  font-weight: 500;
-  font-size: ${isPortrait ? '13px' : '12px'};
+  font-weight: 600;
   letter-spacing: 0.24em;
-  color: rgba(229, 207, 160, 0.7);
+  color: rgba(229, 207, 160, 0.72);
   direction: ltr;
 }
-.kicker-pill {
+.eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: ${isPortrait ? '10px 26px' : '8px 20px'};
-  border-radius: 999px;
-  background: rgba(200, 169, 106, 0.09);
-  border: 1px solid rgba(200, 169, 106, 0.28);
+  gap: 10px;
   color: #E5CFA0;
   font-family: 'Noto Sans Arabic', sans-serif;
   font-weight: 600;
-  font-size: ${isPortrait ? '20px' : '16px'};
-  line-height: 1.4;
 }
-.kicker-dot {
+.eyebrow-diamond {
   width: 6px;
   height: 6px;
   transform: rotate(45deg);
-  background: #C8A96A;
+  background: #D4B575;
   flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(212, 181, 117, 0.65);
 }
-.kicker-en {
+.eyebrow-en {
   font-family: 'Inter', sans-serif;
-  font-weight: 500;
-  font-size: ${isPortrait ? '14px' : '12px'};
-  letter-spacing: 0.14em;
-  color: rgba(229, 207, 160, 0.78);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: rgba(229, 207, 160, 0.72);
   direction: ltr;
 }
-.hero {
-  display: flex;
-  flex-direction: column;
-  align-items: ${isPortrait ? 'center' : 'flex-start'};
-  text-align: ${isPortrait ? 'center' : 'right'};
-  gap: ${isPortrait ? '26px' : '16px'};
-  margin: auto 0;
-  padding: ${isPortrait ? '12px 6px' : '8px 0'};
-}
-.headline-ar {
-  font-family: 'Amiri', serif;
-  font-weight: 700;
-  font-size: ${isPortrait ? '64px' : '46px'};
-  line-height: ${isPortrait ? '1.46' : '1.42'};
-  color: #F4F1EA;
-  max-width: ${isPortrait ? '880px' : '1020px'};
-}
-.headline-en {
-  font-family: 'Newsreader', 'Inter', serif;
-  font-weight: 400;
-  font-size: ${isPortrait ? '24px' : '20px'};
-  line-height: 1.4;
-  color: #C8A96A;
-  direction: ltr;
-  letter-spacing: 0.01em;
-}
-.divider {
-  display: flex;
+.glass-pill {
+  display: inline-flex;
   align-items: center;
-  justify-content: ${isPortrait ? 'center' : 'flex-start'};
-  gap: 16px;
-  width: ${isPortrait ? '300px' : '240px'};
-  margin: ${isPortrait ? '6px 0' : '2px 0'};
+  gap: 12px;
+  background: linear-gradient(135deg, rgba(24, 24, 29, 0.86) 0%, rgba(12, 12, 15, 0.90) 100%);
+  border: 1px solid rgba(229, 207, 160, 0.34);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 999px;
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 243, 214, 0.22);
 }
-.divider-line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(200, 169, 106, 0), rgba(200, 169, 106, 0.5), rgba(200, 169, 106, 0));
-}
-.divider-diamond {
-  width: 8px;
-  height: 8px;
-  transform: rotate(45deg);
-  background: #E5CFA0;
+.glass-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #F4E3B4, #B89655);
+  box-shadow: 0 0 10px rgba(229, 207, 160, 0.65);
   flex-shrink: 0;
 }
-.body-ar {
-  font-family: 'Noto Sans Arabic', sans-serif;
-  font-weight: 400;
-  font-size: ${isPortrait ? '28px' : '22px'};
-  line-height: ${isPortrait ? '1.85' : '1.72'};
-  color: #D6D2C9;
-  max-width: ${isPortrait ? '840px' : '960px'};
-}
-.metric-box {
-  margin-top: ${isPortrait ? '14px' : '8px'};
-  display: inline-flex;
-  flex-direction: ${isPortrait ? 'column' : 'row'};
-  align-items: center;
-  gap: ${isPortrait ? '8px' : '18px'};
-  padding: ${isPortrait ? '22px 38px' : '14px 26px'};
-  border-radius: 18px;
-  background: linear-gradient(180deg, rgba(22, 22, 27, 0.94), rgba(14, 14, 18, 0.96));
-  border: 1px solid rgba(200, 169, 106, 0.30);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
-}
-.metric-ar {
+.glass-pill-ar {
   font-family: 'Noto Sans Arabic', sans-serif;
   font-weight: 600;
-  font-size: ${isPortrait ? '24px' : '19px'};
-  line-height: 1.5;
-  color: #F0DCAC;
+  color: #F4E6C1;
+  line-height: 1.3;
+  white-space: nowrap;
 }
-.metric-sep {
-  display: ${isPortrait ? 'none' : 'inline-block'};
+.glass-pill-sep {
   width: 1px;
-  height: 20px;
-  background: rgba(200, 169, 106, 0.28);
+  height: 16px;
+  background: rgba(229, 207, 160, 0.26);
+  flex-shrink: 0;
 }
-.metric-en {
+.glass-pill-en {
   font-family: 'Inter', sans-serif;
-  font-weight: 400;
-  font-size: ${isPortrait ? '17px' : '15px'};
-  color: #A6A198;
+  font-weight: 500;
+  color: #C4BEB2;
   direction: ltr;
-  letter-spacing: 0.015em;
+  white-space: nowrap;
 }
-.footer {
-  border-top: 1px solid rgba(200, 169, 106, 0.20);
-  padding-top: ${isPortrait ? '26px' : '18px'};
-  display: flex;
-  flex-direction: row;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
+
+/* Realistic Beveled Titanium Phone Chassis */
+.phone-wrap {
+  position: relative;
+  flex-shrink: 0;
 }
-.footer-right {
+.phone-shell {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(155deg, #4A4439 0%, #242327 18%, #101014 48%, #201E22 82%, #3A342B 100%);
+  box-shadow:
+    0 0 0 1px rgba(240, 220, 172, 0.34),
+    0 46px 96px rgba(0, 0, 0, 0.86),
+    0 18px 42px rgba(0, 0, 0, 0.62),
+    0 0 90px rgba(200, 169, 106, 0.14);
+}
+.phone-bezel-specular {
+  position: absolute;
+  inset: 1px;
+  pointer-events: none;
+  border: 1px solid rgba(255, 245, 220, 0.16);
+  z-index: 4;
+}
+.hw-btn {
+  position: absolute;
+  background: linear-gradient(180deg, #524A3E, #232125, #474036);
+  width: 3px;
+  border-radius: 2px;
+  z-index: 0;
+}
+.hw-action { left: -3px; top: 13%; height: 4.2%; }
+.hw-vol-up { left: -3px; top: 20.5%; height: 7.4%; }
+.hw-vol-down { left: -3px; top: 29.8%; height: 7.4%; }
+.hw-power { right: -3px; top: 23.5%; height: 11%; }
+.phone-screen {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+  z-index: 2;
+  box-shadow: inset 0 0 0 0.75px rgba(255,255,255,0.08);
 }
-.slogan-ar {
+.ios-status-bar {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  direction: ltr;
+  z-index: 3;
+}
+.ios-time {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  width: 44px;
+}
+.ios-island {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 7px;
+  box-shadow: 0 0 0 0.5px rgba(255,255,255,0.06);
+}
+.ios-camera {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #23304A 0%, #090C12 65%, #000 100%);
+  box-shadow: inset 0 0 0 0.75px rgba(255,255,255,0.1);
+}
+.ios-indicators {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.phone-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* Frosted bottom bar for device portrait / comparison cards */
+.frosted-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  height: 88px;
+  padding: 0 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(8, 8, 10, 0.84) 0%, rgba(8, 8, 10, 0.98) 100%);
+  border-top: 1px solid rgba(229, 207, 160, 0.24);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+.footer-slogan {
   font-family: 'Amiri', serif;
   font-weight: 700;
-  font-size: ${isPortrait ? '26px' : '22px'};
-  line-height: 1.35;
+  font-size: 21px;
   color: #E5CFA0;
+  line-height: 1.4;
 }
-.status-note {
+.footer-status {
   font-family: 'Noto Sans Arabic', sans-serif;
   font-weight: 400;
-  font-size: ${isPortrait ? '17px' : '14px'};
-  color: #938E84;
+  font-size: 13.5px;
+  color: #A8A296;
+  margin-top: 1px;
 }
-.footer-left {
+.footer-link-block {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
+  align-items: center;
+  gap: 14px;
   direction: ltr;
 }
 .footer-url {
   font-family: 'Inter', sans-serif;
   font-weight: 600;
-  font-size: ${isPortrait ? '22px' : '18px'};
-  color: #F4F1EA;
-  letter-spacing: 0.01em;
+  font-size: 20px;
+  color: #F6F3EC;
+  letter-spacing: -0.01em;
+}
+.footer-sep {
+  width: 4px;
+  height: 4px;
+  transform: rotate(45deg);
+  background: #C8A96A;
 }
 .footer-handle {
   font-family: 'Inter', sans-serif;
   font-weight: 500;
-  font-size: ${isPortrait ? '17px' : '14px'};
-  color: #C8A96A;
+  font-size: 17px;
+  color: #D4B575;
+}
+.pair-badge {
+  position: absolute;
+  top: -42px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-family: 'Inter', 'Noto Sans Arabic', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+.pair-badge-dark {
+  background: rgba(16, 16, 20, 0.90);
+  border: 1px solid rgba(229, 207, 160, 0.36);
+  color: #F0DCAC;
+}
+.pair-badge-light {
+  background: rgba(247, 244, 237, 0.95);
+  border: 1px solid rgba(24, 24, 27, 0.16);
+  color: #16161A;
+}`;
+}
+
+function buildDeviceHeroHtml(post, spec, fontCss) {
+  const { width, height, orientation } = spec;
+  const isPortrait = orientation === 'portrait';
+  const vc = post.visual_card || {};
+  const screenId = vc.screen_id || 'home';
+  const screenTheme = vc.screen_theme || 'dark';
+  const asset = resolveScreenAsset(vc.screen_path || screenId, screenTheme);
+
+  const kickerAr = escapeHtml(vc.kicker_ar || 'مِشْكَاة');
+  const kickerEn = escapeHtml(vc.kicker_en || 'MISHKAAH');
+  const headlineAr = escapeHtml(vc.headline_ar || post.id).replaceAll('\n', '<br />');
+  const sublineAr = escapeHtml(vc.subline_ar || vc.body_ar || '');
+  const metricAr = formatInlineDots(escapeHtml(vc.highlight_metric_ar || ''));
+  const metricEn = formatInlineDots(escapeHtml(vc.highlight_metric_en || ''));
+  const footerNoteAr = formatInlineDots(
+    escapeHtml(vc.footer_note_ar || 'متاح الآن عبر الويب · الجوال في تجربة مغلقة')
+  );
+  const footerUrl = escapeHtml(vc.footer_url || 'web.mishkaah.org');
+
+  const nicheSvg = buildNicheMarkSvg(isPortrait ? 56 : 48, `${post.id}-${orientation}`);
+  const ambientSvg = buildAmbientArchSvg(width, height, 'hero');
+
+  if (isPortrait) {
+    const phoneHtml = buildPhoneFrameHtml({
+      asset,
+      widthPx: 442,
+      bezelPx: 9.5,
+      outerRadiusPx: 56,
+      compactStatus: false,
+      extraClass: 'hero-phone-portrait',
+    });
+
+    return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<style>
+${getSharedCss(fontCss, width, height)}
+.header-band {
+  position: relative;
+  z-index: 10;
+  padding: 46px 66px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.top-meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.brand-ar { font-size: 27px; }
+.brand-en { font-size: 10px; }
+.eyebrow { font-size: 18px; }
+.eyebrow-en { font-size: 12px; }
+.headline {
+  font-family: 'Amiri', serif;
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 1.42;
+  color: #F8F5EE;
+  letter-spacing: -0.004em;
+  max-width: 920px;
+  text-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+}
+.subline {
+  margin-top: 10px;
+  font-family: 'Noto Sans Arabic', sans-serif;
+  font-weight: 400;
+  font-size: 23px;
+  line-height: 1.5;
+  color: #BEB8AC;
+  max-width: 820px;
+}
+.inline-metric-pill {
+  margin-top: 18px;
+  padding: 9px 24px;
+}
+.glass-pill-ar { font-size: 17px; }
+.glass-pill-en { font-size: 13px; }
+.stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 472px;
+  z-index: 6;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 8px;
+}
+.stage-rim-left, .stage-rim-right {
+  position: absolute;
+  bottom: 112px;
+  z-index: 5;
+  width: 175px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(229, 207, 160, 0.40);
+  direction: ltr;
+}
+.stage-rim-left { left: 54px; }
+.stage-rim-right { right: 54px; text-align: right; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    ${ambientSvg}
+    <div class="noise-veil"></div>
+    <header class="header-band">
+      <div class="top-meta">
+        <div class="brand-lockup">
+          ${nicheSvg}
+          <div class="brand-titles">
+            <span class="brand-ar">مِشْكَاة</span>
+            <span class="brand-en">MISHKAAH</span>
+          </div>
+        </div>
+        <div class="eyebrow">
+          <span class="eyebrow-diamond"></span>
+          <span>${kickerAr}</span>
+          <span class="eyebrow-en">${kickerEn}</span>
+        </div>
+      </div>
+      <h1 class="headline">${headlineAr}</h1>
+      ${sublineAr ? `<p class="subline">${sublineAr}</p>` : ''}
+      ${
+        metricAr
+          ? `<div class="glass-pill inline-metric-pill">
+        <span class="glass-pill-dot"></span>
+        <span class="glass-pill-ar">${metricAr}</span>
+        ${metricEn ? `<span class="glass-pill-sep"></span><span class="glass-pill-en">${metricEn}</span>` : ''}
+      </div>`
+          : ''
+      }
+    </header>
+
+    <div class="stage">
+      ${phoneHtml}
+      <span class="stage-rim-left">LIVE WEB PREVIEW</span>
+      <span class="stage-rim-right">NO ADS · NO LOGIN</span>
+    </div>
+
+    <footer class="frosted-footer">
+      <div>
+        <div class="footer-slogan">نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون</div>
+        <div class="footer-status">${footerNoteAr}</div>
+      </div>
+      <div class="footer-link-block">
+        <span class="footer-url">${footerUrl}</span>
+        <span class="footer-sep"></span>
+        <span class="footer-handle">@mishkaah_org</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>`;
+  }
+
+  // Landscape 1200x675 — Golden-ratio RTL split (copy on RIGHT, elevated phone on LEFT)
+  const phoneHtml = buildPhoneFrameHtml({
+    asset,
+    widthPx: 324,
+    bezelPx: 8.5,
+    outerRadiusPx: 46,
+    compactStatus: true,
+    extraClass: 'hero-phone-landscape',
+  });
+
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<style>
+${getSharedCss(fontCss, width, height)}
+.split {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+}
+.copy-col {
+  width: 660px;
+  padding: 50px 64px 44px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.brand-ar { font-size: 25px; }
+.brand-en { font-size: 9.5px; }
+.eyebrow { font-size: 16px; }
+.eyebrow-en { font-size: 11px; }
+.copy-main {
+  margin: auto 0;
+  padding: 18px 0 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.headline {
+  font-family: 'Amiri', serif;
+  font-weight: 700;
+  font-size: 60px;
+  line-height: 1.40;
+  color: #F8F5EE;
+  letter-spacing: -0.004em;
+}
+.subline {
+  font-family: 'Noto Sans Arabic', sans-serif;
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.6;
+  color: #C2BCB0;
+  max-width: 560px;
+}
+.metric-pill {
+  padding: 11px 24px;
+  margin-top: 4px;
+}
+.glass-pill-ar { font-size: 17px; }
+.glass-pill-en { font-size: 13px; }
+.copy-footer {
+  border-top: 1px solid rgba(229, 207, 160, 0.2);
+  padding-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.footer-status { font-size: 13.5px; margin-top: 0; }
+.footer-url { font-size: 17px; }
+.footer-handle { font-size: 14px; }
+.device-col {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 56px;
+  padding-right: 14px;
+}
+.hero-phone-landscape {
+  transform: rotate(-1.8deg);
 }
 </style>
 </head>
 <body>
   <div class="canvas">
-    ${archBackdrop}
-    <div class="content-layer">
-      <header class="top-bar">
+    ${ambientSvg}
+    <div class="noise-veil"></div>
+    <div class="split">
+      <div class="copy-col">
+        <div class="top-meta">
+          <div class="brand-lockup">
+            ${nicheSvg}
+            <div class="brand-titles">
+              <span class="brand-ar">مِشْكَاة</span>
+              <span class="brand-en">MISHKAAH</span>
+            </div>
+          </div>
+          <div class="eyebrow">
+            <span class="eyebrow-diamond"></span>
+            <span>${kickerAr}</span>
+          </div>
+        </div>
+
+        <main class="copy-main">
+          <h1 class="headline">${headlineAr}</h1>
+          ${sublineAr ? `<p class="subline">${sublineAr}</p>` : ''}
+          ${
+            metricAr
+              ? `<div class="glass-pill metric-pill">
+            <span class="glass-pill-dot"></span>
+            <span class="glass-pill-ar">${metricAr}</span>
+            ${metricEn ? `<span class="glass-pill-sep"></span><span class="glass-pill-en">${metricEn}</span>` : ''}
+          </div>`
+              : ''
+          }
+        </main>
+
+        <footer class="copy-footer">
+          <div class="footer-status">${footerNoteAr}</div>
+          <div class="footer-link-block">
+            <span class="footer-url">${footerUrl}</span>
+            <span class="footer-sep"></span>
+            <span class="footer-handle">@mishkaah_org</span>
+          </div>
+        </footer>
+      </div>
+
+      <div class="device-col">
+        ${phoneHtml}
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+}
+
+function buildComparisonSplitHtml(post, spec, fontCss) {
+  const { width, height, orientation } = spec;
+  const isPortrait = orientation === 'portrait';
+  const vc = post.visual_card || {};
+
+  const primaryAsset = resolveScreenAsset(
+    vc.screen_path || vc.screen_id || 'search',
+    vc.screen_theme || 'dark'
+  );
+  const secCfg = vc.secondary_screen || {};
+  const secondaryAsset = resolveScreenAsset(
+    secCfg.path || `${vc.screen_id || 'search'}-${primaryAsset.theme === 'dark' ? 'light' : 'dark'}.webp`,
+    secCfg.theme || (primaryAsset.theme === 'dark' ? 'light' : 'dark')
+  );
+
+  const primaryRawLabel = vc.primary_label || (primaryAsset.theme === 'dark' ? 'العربية · «الكرسي»' : 'Light');
+  const secondaryRawLabel = secCfg.label || 'English · "Cave"';
+  const primaryDir = /[\u0600-\u06FF]/.test(primaryRawLabel) ? 'rtl' : 'ltr';
+  const secondaryDir = /[\u0600-\u06FF]/.test(secondaryRawLabel) ? 'rtl' : 'ltr';
+  const primaryLabel = escapeHtml(primaryRawLabel);
+  const secondaryLabel = escapeHtml(secondaryRawLabel);
+
+  const kickerAr = escapeHtml(vc.kicker_ar || 'البحث الفوري');
+  const kickerEn = escapeHtml(vc.kicker_en || 'INSTANT SEARCH');
+  const headlineAr = escapeHtml(vc.headline_ar || post.id).replaceAll('\n', '<br />');
+  const sublineAr = escapeHtml(vc.subline_ar || vc.body_ar || '');
+  const metricAr = formatInlineDots(escapeHtml(vc.highlight_metric_ar || ''));
+  const metricEn = formatInlineDots(escapeHtml(vc.highlight_metric_en || ''));
+  const footerNoteAr = formatInlineDots(
+    escapeHtml(vc.footer_note_ar || 'متاح الآن عبر الويب · الجوال في تجربة مغلقة')
+  );
+  const footerUrl = escapeHtml(vc.footer_url || 'web.mishkaah.org');
+
+  const nicheSvg = buildNicheMarkSvg(isPortrait ? 54 : 46, `${post.id}-${orientation}`);
+  const ambientSvg = buildAmbientArchSvg(width, height, 'comparison');
+
+  if (isPortrait) {
+    const backPhone = buildPhoneFrameHtml({
+      asset: secondaryAsset,
+      widthPx: 382,
+      bezelPx: 9,
+      outerRadiusPx: 50,
+      compactStatus: true,
+      extraClass: 'cmp-back',
+      labelHtml: `<span dir="${secondaryDir}" class="pair-badge ${secondaryAsset.theme === 'light' ? 'pair-badge-light' : 'pair-badge-dark'}">${secondaryLabel}</span>`,
+    });
+    const frontPhone = buildPhoneFrameHtml({
+      asset: primaryAsset,
+      widthPx: 406,
+      bezelPx: 9.5,
+      outerRadiusPx: 52,
+      compactStatus: false,
+      extraClass: 'cmp-front',
+      labelHtml: `<span dir="${primaryDir}" class="pair-badge ${primaryAsset.theme === 'light' ? 'pair-badge-light' : 'pair-badge-dark'}">${primaryLabel}</span>`,
+    });
+
+    return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<style>
+${getSharedCss(fontCss, width, height)}
+.header-band {
+  position: relative;
+  z-index: 12;
+  padding: 46px 64px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.top-meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+.brand-ar { font-size: 26px; }
+.brand-en { font-size: 10px; }
+.eyebrow { font-size: 18px; }
+.eyebrow-en { font-size: 12px; }
+.headline {
+  font-family: 'Amiri', serif;
+  font-weight: 700;
+  font-size: 70px;
+  line-height: 1.40;
+  color: #F8F5EE;
+  max-width: 920px;
+}
+.subline {
+  margin-top: 10px;
+  font-family: 'Noto Sans Arabic', sans-serif;
+  font-weight: 400;
+  font-size: 22.5px;
+  line-height: 1.5;
+  color: #BEB8AC;
+  max-width: 820px;
+}
+.cmp-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 468px;
+  bottom: 0;
+  z-index: 6;
+}
+.cmp-back {
+  position: absolute !important;
+  left: 96px;
+  top: 48px;
+  transform: rotate(-4.5deg);
+  z-index: 6;
+  opacity: 0.96;
+}
+.cmp-front {
+  position: absolute !important;
+  right: 92px;
+  top: 0;
+  transform: rotate(2.6deg);
+  z-index: 9;
+}
+.cmp-front .phone-shell {
+  box-shadow:
+    0 0 0 1px rgba(240, 220, 172, 0.44),
+    -34px 48px 88px rgba(0, 0, 0, 0.90),
+    0 18px 46px rgba(0, 0, 0, 0.65),
+    0 0 96px rgba(200, 169, 106, 0.16);
+}
+</style>
+</head>
+<body>
+  <div class="canvas">
+    ${ambientSvg}
+    <div class="noise-veil"></div>
+    <header class="header-band">
+      <div class="top-meta">
         <div class="brand-lockup">
           ${nicheSvg}
-          ${
-            isPortrait
-              ? ''
-              : `<div class="brand-titles"><div class="brand-ar">مِشْكَاة</div><div class="brand-en">MISHKAAH</div></div>`
-          }
+          <div class="brand-titles">
+            <span class="brand-ar">مِشْكَاة</span>
+            <span class="brand-en">MISHKAAH</span>
+          </div>
         </div>
-        <div class="kicker-pill">
+        <div class="eyebrow">
+          <span class="eyebrow-diamond"></span>
           <span>${kickerAr}</span>
-          <span class="kicker-dot"></span>
-          <span class="kicker-en">${kickerEn}</span>
+          <span class="eyebrow-en">${kickerEn}</span>
+        </div>
+      </div>
+      <h1 class="headline">${headlineAr}</h1>
+      ${sublineAr ? `<p class="subline">${sublineAr}</p>` : ''}
+    </header>
+
+    <div class="cmp-stage">
+      ${backPhone}
+      ${frontPhone}
+    </div>
+
+    <footer class="frosted-footer">
+      <div>
+        <div class="footer-slogan">نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون</div>
+        <div class="footer-status">${footerNoteAr}</div>
+      </div>
+      <div class="footer-link-block">
+        <span class="footer-url">${footerUrl}</span>
+        <span class="footer-sep"></span>
+        <span class="footer-handle">@mishkaah_org</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>`;
+  }
+
+  // Landscape 1200x675 — copy right (~44%), overlapping phones left (~56%) with clean separation
+  const backPhone = buildPhoneFrameHtml({
+    asset: secondaryAsset,
+    widthPx: 274,
+    bezelPx: 7.5,
+    outerRadiusPx: 40,
+    compactStatus: true,
+    extraClass: 'cmp-back-l',
+    labelHtml: `<span dir="${secondaryDir}" class="pair-badge ${secondaryAsset.theme === 'light' ? 'pair-badge-light' : 'pair-badge-dark'}" style="font-size:12px;top:-36px;padding:5px 13px;">${secondaryLabel}</span>`,
+  });
+  const frontPhone = buildPhoneFrameHtml({
+    asset: primaryAsset,
+    widthPx: 288,
+    bezelPx: 8,
+    outerRadiusPx: 42,
+    compactStatus: true,
+    extraClass: 'cmp-front-l',
+    labelHtml: `<span dir="${primaryDir}" class="pair-badge ${primaryAsset.theme === 'light' ? 'pair-badge-light' : 'pair-badge-dark'}" style="font-size:12px;top:-36px;padding:5px 13px;">${primaryLabel}</span>`,
+  });
+
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<style>
+${getSharedCss(fontCss, width, height)}
+.split {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+}
+.copy-col {
+  width: 536px;
+  padding: 46px 52px 40px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.brand-ar { font-size: 24px; }
+.brand-en { font-size: 9px; }
+.eyebrow { font-size: 15px; }
+.copy-main {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.headline {
+  font-family: 'Amiri', serif;
+  font-weight: 700;
+  font-size: 52px;
+  line-height: 1.38;
+  color: #F8F5EE;
+}
+.subline {
+  font-family: 'Noto Sans Arabic', sans-serif;
+  font-weight: 400;
+  font-size: 19.5px;
+  line-height: 1.58;
+  color: #C2BCB0;
+  max-width: 450px;
+}
+.metric-pill {
+  padding: 9px 20px;
+  margin-top: 4px;
+}
+.glass-pill-ar { font-size: 15.5px; }
+.glass-pill-en { font-size: 11.5px; }
+.copy-footer {
+  border-top: 1px solid rgba(229, 207, 160, 0.2);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+.footer-status { font-size: 13px; margin-top: 0; }
+.footer-url { font-size: 17px; }
+.footer-handle { font-size: 14px; }
+.devices-col {
+  position: relative;
+  flex: 1;
+}
+.cmp-back-l {
+  position: absolute !important;
+  left: 34px;
+  top: 114px;
+  transform: rotate(-3.5deg);
+  z-index: 6;
+}
+.cmp-front-l {
+  position: absolute !important;
+  left: 334px;
+  top: 78px;
+  transform: rotate(2deg);
+  z-index: 9;
+}
+.cmp-front-l .phone-shell {
+  box-shadow:
+    0 0 0 1px rgba(240, 220, 172, 0.44),
+    -26px 40px 72px rgba(0, 0, 0, 0.90),
+    0 14px 32px rgba(0, 0, 0, 0.65),
+    0 0 80px rgba(200, 169, 106, 0.14);
+}
+</style>
+</head>
+<body>
+  <div class="canvas">
+    ${ambientSvg}
+    <div class="noise-veil"></div>
+    <div class="split">
+      <div class="copy-col">
+        <div class="top-meta">
+          <div class="brand-lockup">
+            ${nicheSvg}
+            <div class="brand-titles">
+              <span class="brand-ar">مِشْكَاة</span>
+              <span class="brand-en">MISHKAAH</span>
+            </div>
+          </div>
+          <div class="eyebrow">
+            <span class="eyebrow-diamond"></span>
+            <span>${kickerAr}</span>
+          </div>
+        </div>
+
+        <main class="copy-main">
+          <h1 class="headline">${headlineAr}</h1>
+          ${sublineAr ? `<p class="subline">${sublineAr}</p>` : ''}
+          ${
+            metricAr
+              ? `<div class="glass-pill metric-pill">
+            <span class="glass-pill-dot"></span>
+            <span class="glass-pill-ar">${metricAr}</span>
+            ${metricEn ? `<span class="glass-pill-sep"></span><span class="glass-pill-en">${metricEn}</span>` : ''}
+          </div>`
+              : ''
+          }
+        </main>
+
+        <footer class="copy-footer">
+          <div class="footer-link-block">
+            <span class="footer-url">${footerUrl}</span>
+            <span class="footer-sep"></span>
+            <span class="footer-handle">@mishkaah_org</span>
+          </div>
+          <div class="footer-status">${footerNoteAr}</div>
+        </footer>
+      </div>
+
+      <div class="devices-col">
+        ${backPhone}
+        ${frontPhone}
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+}
+
+function buildEditorialQuoteHtml(post, spec, fontCss) {
+  const { width, height, orientation } = spec;
+  const isPortrait = orientation === 'portrait';
+  const vc = post.visual_card || {};
+
+  const kickerAr = escapeHtml(vc.kicker_ar || 'عهد مِشْكَاة');
+  const kickerEn = escapeHtml(vc.kicker_en || 'THE COVENANT');
+  const headlineAr = escapeHtml(vc.headline_ar || post.id).replaceAll('\n', '<br />');
+  const headlineEn = escapeHtml(vc.headline_en || '');
+  const sublineAr = escapeHtml(vc.subline_ar || vc.body_ar || '');
+  const footerNoteAr = formatInlineDots(
+    escapeHtml(vc.footer_note_ar || 'اقرأ عهد الخصوصية كاملاً')
+  );
+  const footerUrl = escapeHtml(vc.footer_url || 'mishkaah.org/privacy');
+
+  const rawPillars = Array.isArray(vc.pillars) && vc.pillars.length > 0 ? vc.pillars : null;
+  const pillarsHtml = rawPillars
+    ? `<div class="pillars">
+      ${rawPillars
+        .slice(0, 3)
+        .map(
+          (p, idx) => `<div class="pillar-row">
+        <span class="pillar-num">${escapeHtml(p.num || String(idx + 1).padStart(2, '0'))}</span>
+        <div class="pillar-copy">
+          <div class="pillar-ar">${escapeHtml(p.ar || '')}</div>
+          ${p.en ? `<div class="pillar-en">${escapeHtml(p.en)}</div>` : ''}
+        </div>
+      </div>`
+        )
+        .join('\n      ')}
+    </div>`
+    : sublineAr
+      ? `<p class="editorial-sub">${sublineAr}</p>`
+      : '';
+
+  const nicheSvg = buildNicheMarkSvg(isPortrait ? 58 : 48, `${post.id}-${orientation}`);
+  const ambientSvg = buildAmbientArchSvg(width, height, 'editorial');
+
+  if (isPortrait) {
+    return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<style>
+${getSharedCss(fontCss, width, height)}
+.poster {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  padding: 74px 78px 66px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(229, 207, 160, 0.22);
+}
+.brand-ar { font-size: 28px; }
+.brand-en { font-size: 10px; }
+.eyebrow { font-size: 19px; }
+.eyebrow-en { font-size: 12px; }
+.main-block {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: right;
+  padding: 20px 0;
+}
+.quote-ornament {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+.orn-diamond {
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #F5E4B8, #B89655);
+  box-shadow: 0 0 18px rgba(229, 207, 160, 0.45);
+}
+.orn-line {
+  width: 84px;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(229, 207, 160, 0), rgba(229, 207, 160, 0.72));
+}
+.headline {
+  font-family: 'Amiri', serif;
+  font-weight: 700;
+  font-size: 82px;
+  line-height: 1.38;
+  color: #F8F5EE;
+  max-width: 860px;
+}
+.headline-en {
+  margin-top: 22px;
+  font-family: 'Newsreader', serif;
+  font-weight: 400;
+  font-size: 29px;
+  line-height: 1.35;
+  color: #D4B575;
+  direction: ltr;
+  text-align: left;
+  align-self: flex-start;
+}
+.gold-rule {
+  width: 96px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #E5CFA0);
+  margin: 46px 0 38px;
+}
+.pillars {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.pillar-row {
+  display: flex;
+  align-items: baseline;
+  gap: 28px;
+  padding: 24px 0;
+  border-top: 1px solid rgba(229, 207, 160, 0.16);
+}
+.pillar-row:last-child {
+  border-bottom: 1px solid rgba(229, 207, 160, 0.16);
+}
+.pillar-num {
+  font-family: 'Newsreader', 'Inter', serif;
+  font-weight: 500;
+  font-size: 24px;
+  color: #D4B575;
+  letter-spacing: 0.04em;
+  direction: ltr;
+  flex-shrink: 0;
+  width: 38px;
+}
+.pillar-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pillar-ar {
+  font-family: 'Noto Sans Arabic', sans-serif;
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.5;
+  color: #ECE7DC;
+}
+.pillar-en {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  color: #9C968A;
+  direction: ltr;
+  text-align: left;
+}
+.editorial-sub {
+  font-family: 'Noto Sans Arabic', sans-serif;
+  font-size: 29px;
+  line-height: 1.72;
+  color: #D4CEC2;
+  max-width: 780px;
+}
+.poster-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 26px;
+  border-top: 1px solid rgba(229, 207, 160, 0.22);
+}
+.footer-slogan { font-size: 27px; }
+.footer-status { font-size: 16px; }
+.footer-url { font-size: 22px; }
+.footer-handle { font-size: 17px; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    ${ambientSvg}
+    <div class="noise-veil"></div>
+    <div class="poster">
+      <header class="top-meta">
+        <div class="brand-lockup">
+          ${nicheSvg}
+          <div class="brand-titles">
+            <span class="brand-ar">مِشْكَاة</span>
+            <span class="brand-en">MISHKAAH</span>
+          </div>
+        </div>
+        <div class="eyebrow">
+          <span class="eyebrow-diamond"></span>
+          <span>${kickerAr}</span>
+          <span class="eyebrow-en">${kickerEn}</span>
         </div>
       </header>
 
-      <main class="hero">
-        <h1 class="headline-ar">${headlineArHtml}</h1>
-        ${headlineEn ? `<p class="headline-en">${headlineEn}</p>` : ''}
-        <div class="divider">
-          <span class="divider-line"></span>
-          <span class="divider-diamond"></span>
-          <span class="divider-line"></span>
+      <main class="main-block">
+        <div class="quote-ornament" aria-hidden="true">
+          <span class="orn-diamond"></span>
+          <span class="orn-line"></span>
         </div>
-        <p class="body-ar">${bodyAr}</p>
-        ${
-          metricAr
-            ? `<div class="metric-box">
-          <span class="metric-ar">${metricAr}</span>
-          ${metricEn ? `<span class="metric-sep"></span><span class="metric-en">${metricEn}</span>` : ''}
-        </div>`
-            : ''
-        }
+        <h1 class="headline">${headlineAr}</h1>
+        ${headlineEn ? `<p class="headline-en">${headlineEn}</p>` : ''}
+        <div class="gold-rule"></div>
+        ${pillarsHtml}
       </main>
 
-      <footer class="footer">
-        <div class="footer-right">
-          <div class="slogan-ar">نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون</div>
-          <div class="status-note">${footerNoteAr}</div>
+      <footer class="poster-footer">
+        <div>
+          <div class="footer-slogan">نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون</div>
+          <div class="footer-status">${footerNoteAr}</div>
         </div>
-        <div class="footer-left">
-          <div class="footer-url">${footerUrl}</div>
-          <div class="footer-handle">@mishkaah_org</div>
+        <div class="footer-link-block">
+          <span class="footer-url">${footerUrl}</span>
+          <span class="footer-sep"></span>
+          <span class="footer-handle">@mishkaah_org</span>
         </div>
       </footer>
     </div>
   </div>
 </body>
 </html>`;
+  }
+
+  // Landscape 1200x675 — Asymmetric gallery poster (monumental quote RIGHT, hairline + 3 pillars LEFT)
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<style>
+${getSharedCss(fontCss, width, height)}
+.poster-l {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  padding: 52px 68px 46px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(229, 207, 160, 0.2);
+}
+.brand-ar { font-size: 25px; }
+.brand-en { font-size: 9.5px; }
+.eyebrow { font-size: 16px; }
+.eyebrow-en { font-size: 11px; }
+.grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.28fr 1fr;
+  gap: 54px;
+  align-items: center;
+  padding: 16px 0;
+}
+.quote-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.quote-ornament {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.orn-diamond {
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #F5E4B8, #B89655);
+  box-shadow: 0 0 14px rgba(229, 207, 160, 0.42);
+}
+.orn-line {
+  width: 68px;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(229, 207, 160, 0), rgba(229, 207, 160, 0.68));
+}
+.headline {
+  font-family: 'Amiri', serif;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 1.38;
+  color: #F8F5EE;
+}
+.headline-en {
+  margin-top: 16px;
+  font-family: 'Newsreader', serif;
+  font-size: 24px;
+  color: #D4B575;
+  direction: ltr;
+  text-align: left;
+  align-self: flex-start;
+}
+.pillars-col {
+  border-right: 1px solid rgba(229, 207, 160, 0.22);
+  padding-right: 40px;
+}
+.pillars {
+  display: flex;
+  flex-direction: column;
+}
+.pillar-row {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(229, 207, 160, 0.14);
+}
+.pillar-row:first-child { border-top: none; }
+.pillar-num {
+  font-family: 'Newsreader', 'Inter', serif;
+  font-size: 20px;
+  color: #D4B575;
+  direction: ltr;
+  flex-shrink: 0;
+  width: 30px;
+}
+.pillar-copy { display: flex; flex-direction: column; gap: 4px; }
+.pillar-ar {
+  font-family: 'Noto Sans Arabic', sans-serif;
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.48;
+  color: #ECE7DC;
+}
+.pillar-en {
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  color: #9C968A;
+  direction: ltr;
+  text-align: left;
+}
+.editorial-sub {
+  font-family: 'Noto Sans Arabic', sans-serif;
+  font-size: 22px;
+  line-height: 1.7;
+  color: #D4CEC2;
+}
+.poster-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 18px;
+  border-top: 1px solid rgba(229, 207, 160, 0.2);
+}
+.footer-left-wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.footer-slogan { font-size: 22px; }
+.footer-status { font-size: 14px; margin-top: 0; }
+.footer-url { font-size: 18px; }
+.footer-handle { font-size: 15px; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    ${ambientSvg}
+    <div class="noise-veil"></div>
+    <div class="poster-l">
+      <header class="top-meta">
+        <div class="brand-lockup">
+          ${nicheSvg}
+          <div class="brand-titles">
+            <span class="brand-ar">مِشْكَاة</span>
+            <span class="brand-en">MISHKAAH</span>
+          </div>
+        </div>
+        <div class="eyebrow">
+          <span class="eyebrow-diamond"></span>
+          <span>${kickerAr}</span>
+          <span class="eyebrow-en">${kickerEn}</span>
+        </div>
+      </header>
+
+      <div class="grid">
+        <div class="quote-col">
+          <div class="quote-ornament" aria-hidden="true">
+            <span class="orn-diamond"></span>
+            <span class="orn-line"></span>
+          </div>
+          <h1 class="headline">${headlineAr}</h1>
+          ${headlineEn ? `<p class="headline-en">${headlineEn}</p>` : ''}
+        </div>
+        <div class="pillars-col">
+          ${pillarsHtml}
+        </div>
+      </div>
+
+      <footer class="poster-footer">
+        <div class="footer-left-wrap">
+          <span class="footer-slogan">نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون</span>
+          <span class="footer-status">${footerNoteAr}</span>
+        </div>
+        <div class="footer-link-block">
+          <span class="footer-url">${footerUrl}</span>
+          <span class="footer-sep"></span>
+          <span class="footer-handle">@mishkaah_org</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>`;
+}
+
+export function buildCardHtml(post, formatSpec) {
+  const fontCss = buildFontFaceCss();
+  const layout = post?.visual_card?.layout || 'device_hero';
+  switch (layout) {
+    case 'comparison_split':
+      return buildComparisonSplitHtml(post, formatSpec, fontCss);
+    case 'editorial_quote':
+      return buildEditorialQuoteHtml(post, formatSpec, fontCss);
+    case 'device_hero':
+    default:
+      return buildDeviceHeroHtml(post, formatSpec, fontCss);
+  }
 }
 
 function findChromeBinary() {
@@ -522,7 +1731,7 @@ async function loadSharp() {
       const mod = await import(pathToFileURL(LANDING_SHARP_PATH).href);
       return mod.default || mod;
     } catch {
-      // Fall through to standard resolution or magick
+      // Fall through
     }
   }
   try {
@@ -564,15 +1773,15 @@ async function renderCard(post, formatName, outPath, chromeBin, sharpLib, magick
         '--no-sandbox',
         '--disable-dev-shm-usage',
         '--hide-scrollbars',
-        '--default-background-color=ff09090b',
+        '--default-background-color=ff08080a',
         `--user-data-dir=${userDataDir}`,
         `--force-device-scale-factor=${scale}`,
         `--window-size=${spec.width},${spec.height}`,
-        '--virtual-time-budget=2500',
+        '--virtual-time-budget=3000',
         `--screenshot=${rawPngPath}`,
         pathToFileURL(htmlPath).href,
       ],
-      { stdio: 'pipe', timeout: 30000 }
+      { stdio: 'pipe', timeout: 35000 }
     );
 
     if (!existsSync(rawPngPath)) {
@@ -594,9 +1803,12 @@ async function renderCard(post, formatName, outPath, chromeBin, sharpLib, magick
       writeFileSync(outPath, readFileSync(rawPngPath));
     }
 
+    const layout = post?.visual_card?.layout || 'device_hero';
     const sizeKb = (statSync(outPath).size / 1024).toFixed(1);
     const engine = sharpLib ? 'sharp' : magickBin ? 'magick' : 'chrome-raw';
-    process.stdout.write(`Rendered ${outPath} (${spec.width}x${spec.height}, ${sizeKb} KB, engine=${engine})\n`);
+    process.stdout.write(
+      `Rendered ${outPath} (${spec.width}x${spec.height}, layout=${layout}, ${sizeKb} KB, engine=${engine})\n`
+    );
   } finally {
     rmSync(workDir, { recursive: true, force: true });
   }
