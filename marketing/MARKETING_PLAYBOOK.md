@@ -32,6 +32,7 @@ Every draft in `content_queue.json` and every rendered promo card must look and 
 3. **Visual Card Billboard Rule:**
    - **Headline:** `<= 7 words` Arabic. Bold, editorial, effortless to read in 1 second on a phone feed.
    - **Subline:** `<= 14 words`. Single quiet supporting line—never a paragraph.
+   - **Anti-Punchline & Dignified Voice Rule:** Mishkaah is a flagship Islamic knowledge and research app—never an ad campaign. Write in classical, unhurried Fusha Arabic and restrained editorial English: clear, factual, grounded descriptions that let authentic sources and craftsmanship speak. **Strictly ban** colloquial ad-copy, rhyming taglines, dramatic ellipsis punchlines, and gimmicky hooks including: `على مقاس عينك`, `مقاس عينك`, `انتقل للوضع الليلي لقيام الليل`, `لقيام الليل`, `خفّف وردك دون تأنيب`, `دون تأنيب`, `اكتب ما في خاطرك`, `تقرأ أفكارك`, `يرتاح له بصرك`, and gimmicky overuse of `في رفٍّ واحد` (prefer `في مكتبةٍ واحدة` or `في موضعٍ واحد`).
    - **Real App Screenshots Mandatory for Feature Cards:** Feature posts must use `device_hero` (single beveled Obsidian/Titanium phone frame with a real WebP screenshot from `landing/public/screens/`) or `comparison_split` (two overlapping dark/light devices for contrast moments like Arabic `«الكرسي»` vs English `"Cave"`). Reserve `editorial_quote` (asymmetric gallery poster, no boxed templates) strictly for covenant/philosophy posts such as `عهد مِشْكَاة`.
    - **Single Clean Status Bar:** Never stack an OS bar over a screenshot that already has one, and never cover key UI verses or headlines with floating badges.
 4. **Logo Lockup, Kasra Clearance & Strict Monolingual Rule (Brand System v2.4):**
@@ -107,7 +108,7 @@ Mishkaah already contains a zero-friction, respectful organic distribution mecha
 
 ### Script 3 — Bilingual Instant Search (`Cave` / `Kahf` / `الأعمال بالنيات`)
 - **Duration:** 18s
-- **Arabic Hook (0–3s):** «ابحث بالعربية أو الإنجليزية.. يصل بك مباشرة إلى المقصود من المصادر الموثّقة.»
+- **Arabic Hook (0–3s):** «البحث بالعربية أو الإنجليزية يصل بك مباشرةً إلى الموضع الموثّق.»
 - **English Hook (0–3s):** "Type `Cave`, `Kahf`, or `الأعمال بالنيات`—land straight on the verified source."
 - **Screen Flow to Record:**
   1. Press `⌘K` / open **البحث / Search**.
@@ -118,7 +119,7 @@ Mishkaah already contains a zero-friction, respectful organic distribution mecha
 
 ### Script 4 — 400% Tahajjud Zoom & 8 Mutawatir Quran Riwayat
 - **Duration:** 22s
-- **Arabic Hook (0–3s):** «للقراءة في قيام الليل أو التعليم: تكبير حتى ٤٠٠٪ مع ٨ روايات متواترة.»
+- **Arabic Hook (0–3s):** «تكبيرٌ واضح حتى ٤٠٠٪ للقراءة عن بُعد أو التعليم، مع ٨ روايات متواترة.»
 - **English Hook (0–3s):** "Built for night prayer and study: 400% Tahajjud Zoom across 8 Quran Riwayat."
 - **Screen Flow to Record:**
   1. Open the Mushaf on a tablet/desktop in Dark Obsidian (`#09090B`) mode.
@@ -138,7 +139,7 @@ Mishkaah already contains a zero-friction, respectful organic distribution mecha
 
 ### Script 6 — Linked Verse Study: Tafseer, Word Lens & Revelation Context
 - **Duration:** 24s
-- **Arabic Hook (0–3s):** «اضغط على أي آية.. فينفتح أمامك التفسير وسياق النزول وعدسة الكلمة.»
+- **Arabic Hook (0–3s):** «التفسير وسياق النزول وعدسة الكلمة مرتبطةٌ بكل آية في موضعها.»
 - **English Hook (0–3s):** "Tap any verse—Tafseer, revelation context, and word-by-word lens rise smoothly."
 - **Screen Flow to Record:**
   1. Tap a verse in the Mushaf; show the synchronized verse bloom and rising study sheet.
@@ -231,7 +232,7 @@ Honest operational split between what runs deterministically inside this reposit
 | **X (Twitter) publishing** | **Requires Owner Action / External Credentials** | Manual posting, Buffer/Typefully, or X API | X API **Basic tier is paid (USD 200/mo)**; Free tier has strict write-only limits and fragile app reviews. **Recommendation:** Keep X manual (copy from `content_queue.json` + attach rendered `1200×675` PNG) or use a low-cost scheduler like Buffer until stable launch. |
 | **Instagram & Threads publishing** | **Requires Owner Action / External Credentials** | Meta Business Suite (manual) or Meta Graph API | Programmatic API requires a **Meta Business Account**, Facebook Page linkage, Meta App Review, and long-lived Graph API tokens. **Recommendation:** Upload rendered `1080×1350` PNGs manually via Meta Business Suite (5 min/week). |
 | **YouTube Shorts & TikTok uploads** | **Requires Owner Action / External Credentials** | YouTube Studio / TikTok Studio (manual) | Requires channel creation, OAuth verification (YouTube Data API audits unverified apps to private-only uploads), and authentic screen-recorded clips. |
-| **Live screen-demo reels (`9:16` `1080×1920`)** | **Automated today** | `brand/marketing/scripts/generate_live_reel.mjs` | Orchestrates deterministic live app capture and composited vertical video packaging across 5 flagship scenarios; optional manual recording remains available via QuickTime / iOS Simulator. |
+| **Live screen-demo reels (`9:16` `1080×1920`, `60fps`)** | **Automated today** | `brand/marketing/scripts/generate_live_reel.mjs` + `_record_native_ios_demo.py` (native iOS Simulator default) / `_record_live_demo.py` (Playwright web fallback) | Defaults to `--target ios --fps 60` for authentic native iOS Simulator capture with smooth compositor motion; pass `--target web` when Playwright web recording is preferred. Optional manual recording remains available via QuickTime. |
 | **Google Search Console & Bing Webmaster verification** | **Manual Owner Action** | Cloudflare DNS + GSC / Bing dashboards | One-time owner DNS `TXT` verification on `mishkaah.org` and submission of `https://mishkaah.org/sitemap.xml`. |
 | **Waitlist Stable-Launch Email Blast** | **Manual Owner Action** (Phase 4 only) | Resend / Postmark / Cloudflare Email Routing | Requires verified sending domain (`DKIM`/`SPF`/`DMARC` on `mishkaah.org`) and explicit owner trigger when Stable launches. |
 
@@ -260,17 +261,18 @@ Every post in `brand/marketing/content_queue.json` carries full bilingual AR + E
 
 ### 6.2 Live Demo Reel Pipeline (`generate_live_reel.mjs`)
 
-For authentic, high-trust vertical demos (`9:16`, `1080×1920`) showcasing real in-app interactions, use `brand/marketing/scripts/generate_live_reel.mjs`:
+For authentic, high-trust vertical demos (`9:16`, `1080×1920`) showcasing real in-app interactions, use `brand/marketing/scripts/generate_live_reel.mjs`. By default, live reels record directly from the native iOS Simulator at `60fps` via `_record_native_ios_demo.py`, with Playwright web capture (`_record_live_demo.py`) available via `--target web`:
 
 ```bash
-node scripts/generate_live_reel.mjs --scenario <name|all> [--lang ar|en] [--fps 30] [--audio <path>] [--out-dir <dir>] [--skip-record]
+node scripts/generate_live_reel.mjs --scenario <name|all> [--target ios|web] [--lang ar|en] [--fps 60] [--audio <path>] [--out-dir <dir>] [--skip-record]
 ```
 
 | Flag | Purpose | Default / Options |
 | :--- | :--- | :--- |
 | `--scenario <name\|all>` | Select one flagship scenario or render all 5 scenarios | Required scenario slug or `all` |
+| `--target ios\|web` | Capture engine: native iOS Simulator (`_record_native_ios_demo.py`) or Playwright web fallback (`_record_live_demo.py`) | `ios` (default) |
 | `--lang ar\|en` | Select monolingual caption & chrome language | `ar` (or `en`) |
-| `--fps 30` | Target frame rate for capture and output encode | `30` |
+| `--fps 60` | Target frame rate for native capture and output encode | `60` |
 | `--audio <path>` | Optional ambient audio track to mux into the reel | Silent if omitted |
 | `--out-dir <dir>` | Custom output directory for rendered MP4s & contact sheets | `brand/marketing/output/reels/` |
 | `--skip-record` | Reuse previously recorded raw frames and re-composite only | Disabled by default |

@@ -21,9 +21,9 @@
         "screen_theme": "light",
         "kicker_ar": "السنة النبوية",
         "kicker_en": "HADITH",
-        "headline_ar": "الحديث الواحد..\nبكلّ رواياته أمامك",
-        "headline_en": "Every narration. One calm page.",
-        "subline_ar": "اطوِ الإسناد للخشوع، أو افتحه للتحقيق بلمسة واحدة.",
+        "headline_ar": "الحديث الواحد\nبرواياته وأسانيده",
+        "headline_en": "One Hadith.\nAll its narrations.",
+        "subline_ar": "اطوِ الإسناد عند القراءة، أو افتحه للتحقيق بلمسة واحدة.",
         "subline_en": "Fold the chain for reflection, or unfold it for verification.",
         "highlight_metric_ar": "+٧٢ ألف حديث · ١٤ ديواناً",
         "highlight_metric_en": "72k+ Hadiths · 14 Collections",
@@ -58,10 +58,10 @@
         "screen_theme": "dark",
         "kicker_ar": "المكتبة الشرعية",
         "kicker_en": "LIBRARY",
-        "headline_ar": "مكتبتك الشرعية كلها..\nفي رفٍّ واحد",
-        "headline_en": "Your whole shelf. One quiet room.",
+        "headline_ar": "المكتبة الشرعية\nفي موضعٍ واحد",
+        "headline_en": "Your classical library.\nIn one place.",
         "subline_ar": "أكثر من ٦٠ كتاباً تراثياً و١٤ ديواناً للحديث، مرتّبة بلا تشتّت.",
-        "subline_en": "60+ classical books and 14 Hadith collections on one shelf.",
+        "subline_en": "60+ classical books and 14 Hadith collections.",
         "highlight_metric_ar": "١٢ علماً · ٩ تفاسير · ٧ معاجم",
         "highlight_metric_en": "12 Sciences · 9 Tafseers · 7 Lexicons",
         "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
@@ -71,11 +71,11 @@
       "body_ar": "بين تطبيقٍ للمصحف، وآخر للتفسير، وثالثٍ للحديث، ورابعٍ للمتون، يتبعثر وقتك قبل أن تبدأ قراءة صفحة واحدة.\n\nمكتبة مِشْكَاة تجمع شتات القراءة في مكانٍ واحد: أكثر من ٦٠ كتاباً تراثياً في ١٢ علماً شرعياً، إلى جانب ١٤ ديواناً للحديث و٩ تفاسير و٧ معاجم — مع فهرس أبواب واضح، وتمييز الفقرات التي توقفت عندها، وعودة فورية لنفس السطر في كل مرة.\n\nتصفّح المكتبة عبر الويب الآن: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
       "body_en": "One app for the Mushaf, another for Tafseer, another for Hadith, another for classical texts—by the time you open what you need, the moment is gone.\n\nMishkaah puts your whole shelf in one place: 60+ classical works across 12 Islamic sciences, 14 Hadith collections, 9 Tafseers, and 7 lexicons, returning you to the exact passage every time.\n\nOpen the web preview at https://web.mishkaah.org · Mobile apps are in closed preview (@mishkaah_org).",
       "variants": {
-        "telegram_ar": "<b>تفتح تطبيقاً للمصحف، وآخر للتفسير، وثالثاً للحديث.. فيضيع تركيزك قبل أول صفحة.</b>\n\nفي مكتبة <b>مِشْكَاة</b> تجد رفَّك العلمي كاملاً في موضعٍ واحد: أكثر من ٦٠ كتاباً تراثياً في ١٢ علماً شرعياً، و١٤ ديواناً للحديث، و٩ تفاسير، و٧ معاجم — بفهرس أبواب واضح، وتمييز لما يهمّك، وعودة دقيقة إلى نفس السطر.\n\nتصفّحها الآن عبر الويب: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · <a href=\"https://mishkaah.org\">سجّل للإصدار المستقر</a>",
-        "x_ar": "تفتح تطبيقاً للمصحف، وآخر للتفسير، وثالثاً للحديث.. فيضيع تركيزك قبل أول سطر.\n\nفي مِشْكَاة: أكثر من ٦٠ كتاباً تراثياً في ١٢ علماً + ١٤ ديواناً للحديث + ٩ تفاسير + ٧ معاجم في رفٍّ واحد.\n\nhttps://web.mishkaah.org · @mishkaah_org",
-        "x_en": "Switching between five apps shouldn't be part of reading Quran, Tafseer, and Hadith.\n\nMishkaah brings 60+ classical books across 12 sciences, 14 Hadith collections, 9 Tafseers, and 7 lexicons onto one quiet shelf.\n\nhttps://web.mishkaah.org",
-        "instagram_ar": "بدل خمسة تطبيقات متفرقة.. مكتبتك الشرعية كلها في رفٍّ واحد.\n\nأكثر من ٦٠ كتاباً تراثياً في ١٢ علماً شرعياً و١٤ ديواناً للحديث، مع عودة دقيقة لنفس السطر في كل مرة.\n\nمتاح الآن عبر الويب: web.mishkaah.org · الجوال في تجربة مغلقة.",
-        "instagram_en": "Stop juggling five apps to study one question.\n\n60+ classical books, 14 Hadith collections, 9 Tafseers, and 7 lexicons — unified on web.mishkaah.org (mobile in closed preview)."
+        "telegram_ar": "<b>تفتح تطبيقاً للمصحف، وآخر للتفسير، وثالثاً للحديث.. فيضيع تركيزك قبل أول صفحة.</b>\n\nفي مكتبة <b>مِشْكَاة</b> تجد مكتبتك العلمية كاملةً في موضعٍ واحد: أكثر من ٦٠ كتاباً تراثياً في ١٢ علماً شرعياً، و١٤ ديواناً للحديث، و٩ تفاسير، و٧ معاجم — بفهرس أبواب واضح، وتمييز لما يهمّك، وعودة دقيقة إلى نفس السطر.\n\nتصفّحها الآن عبر الويب: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · <a href=\"https://mishkaah.org\">سجّل للإصدار المستقر</a>",
+        "x_ar": "تفتح تطبيقاً للمصحف، وآخر للتفسير، وثالثاً للحديث، فيتشتّت تركيزك قبل أول سطر.\n\nفي مِشْكَاة: أكثر من ٦٠ كتاباً تراثياً في ١٢ علماً، و١٤ ديواناً للحديث، و٩ تفاسير، و٧ معاجم في مكتبةٍ واحدة.\n\nhttps://web.mishkaah.org · @mishkaah_org",
+        "x_en": "Switching between five apps shouldn't be part of reading Quran, Tafseer, and Hadith.\n\nMishkaah brings 60+ classical books across 12 sciences, 14 Hadith collections, 9 Tafseers, and 7 lexicons into one library.\n\nhttps://web.mishkaah.org",
+        "instagram_ar": "مكتبتك الشرعية كاملةً في موضعٍ واحد، بدل خمسة تطبيقات متفرقة.\n\nأكثر من ٦٠ كتاباً تراثياً في ١٢ علماً شرعياً و١٤ ديواناً للحديث، مع عودة دقيقة لنفس السطر في كل مرة.\n\nمتاح الآن عبر الويب: web.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_en": "60+ classical books, 14 Hadith collections, 9 Tafseers, and 7 lexicons — unified in one library on web.mishkaah.org (mobile in closed preview)."
       },
       "verified_fact_source": [
         "landing/src/i18n/copy.ts",
@@ -104,23 +104,23 @@
         },
         "kicker_ar": "البحث الفوري",
         "kicker_en": "SEARCH",
-        "headline_ar": "اكتب ما في خاطرك..\nتصل للمصدر فوراً",
-        "headline_en": "Type how you remember it.\nLand on the source.",
-        "subline_ar": "بالعربية أو الإنجليزية أو بالجذر — من النصوص الموثّقة وحدها.",
-        "subline_en": "Arabic, English, or root — grounded only in verified texts.",
+        "headline_ar": "البحث في المصادر الموثّقة\nبالعربية والإنجليزية",
+        "headline_en": "Search verified sources.\nArabic and English.",
+        "subline_ar": "بحثٌ مباشرٌ وبالجذر من النصوص الموثّقة.",
+        "subline_en": "Direct jumps and root search — grounded in verified texts.",
         "highlight_metric_ar": "١١٤ سورة · +١٣٠ مدخلاً مشهوراً",
         "highlight_metric_en": "114 Surahs · 130+ Direct Jumps",
         "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
         "footer_note_en": "Live Web Preview · Mobile in closed preview",
         "footer_url": "web.mishkaah.org"
       },
-      "body_ar": "يوم الجمعة تتذكّر معناها وتكتب «Cave» أو «Kahf»، وفي المساء تكتب «الكرسي» أو شطراً من حديث — فتأتيك نتائج طويلة لا تصيب المقصود، أو إجابات لا تدري من أين أُخذت.\n\nالبحث في مِشْكَاة يفهم ما تبحث عنه بالعربية والإنجليزية ويصل بك فوراً إلى السورة أو الآية أو الحديث من مصدره المحقّق، مع البحث بالجذر اللغوي في القرآن الكريم كله — بلا توليدٍ ولا نصوص مؤلَّفة.\n\nجرّبه الآن على الويب: https://web.mishkaah.org · وتابعنا على @mishkaah_org.",
+      "body_ar": "يوم الجمعة تتذكّر معناها وتكتب «Cave» أو «Kahf»، وفي المساء تكتب «الكرسي» أو شطراً من حديث — فتأتيك نتائج طويلة لا تصيب المقصود، أو إجابات لا تدري من أين أُخذت.\n\nالبحث في مِشْكَاة يربط الكلمات بالعربية والإنجليزية ويصل بك مباشرةً إلى السورة أو الآية أو الحديث من مصدره المحقّق، مع البحث بالجذر اللغوي في القرآن الكريم كله — بلا توليدٍ ولا نصوص مؤلَّفة.\n\nجرّبه الآن على الويب: https://web.mishkaah.org · وتابعنا على @mishkaah_org.",
       "body_en": "On Friday you type \"Cave\" looking for Al-Kahf. At night you type \"الكرسي\" or half a Hadith you remember. Most apps hand you noise—or worse, unverified guesses.\n\nMishkaah Search maps Arabic, English, and famous entries straight to the verified Surah, Ayah, or Hadith, paired with full Quran root concordance—never invented text.\n\nTry it live at https://web.mishkaah.org · Mobile apps are in closed preview (@mishkaah_org).",
       "variants": {
-        "telegram_ar": "<b>تتذكّر شطر آية أو تكتب «Cave» يوم الجمعة.. فتُفاجَأ بنتائج بعيدة عن مقصودك.</b>\n\nفي <b>مِشْكَاة</b>، اكتب «الكرسي» أو «Cave» أو «الأعمال بالنيات» ليفتح أمامك الموضع الصحيح فوراً من بين ١١٤ سورة وأكثر من ١٣٠ مدخلاً مشهوراً، مع بحث بالجذر اللغوي عبر القرآن الكريم — كل ذلك من النصوص الموثّقة وحدها دون أي اختلاق.\n\nجرّب البحث الآن: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · @mishkaah_org",
-        "x_ar": "تكتب «الكرسي» بالعربية، أو «Cave» يوم الجمعة بالإنجليزية — يصل بك مِشْكَاة فوراً إلى المصدر المحقّق دون أي إجابات مؤلَّفة، مع بحث بالجذر عبر القرآن كله.\n\nجرّبه الآن: https://web.mishkaah.org · @mishkaah_org",
+        "telegram_ar": "<b>تبحث عن شطر آية أو تكتب «Cave» يوم الجمعة، فتظهر نتائج بعيدة عن المقصود.</b>\n\nفي <b>مِشْكَاة</b>، اكتب «الكرسي» أو «Cave» أو «الأعمال بالنيات» ليفتح أمامك الموضع الصحيح مباشرةً من بين ١١٤ سورة وأكثر من ١٣٠ مدخلاً مشهوراً، مع بحث بالجذر اللغوي عبر القرآن الكريم — من النصوص الموثّقة وحدها دون أي اختلاق.\n\nجرّب البحث الآن: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · @mishkaah_org",
+        "x_ar": "تكتب «الكرسي» بالعربية، أو «Cave» يوم الجمعة بالإنجليزية — يصل بك مِشْكَاة مباشرةً إلى المصدر المحقّق دون أي إجابات مؤلَّفة، مع بحث بالجذر عبر القرآن كله.\n\nجرّبه الآن: https://web.mishkaah.org · @mishkaah_org",
         "x_en": "Type \"الكرسي\" in Arabic or \"Cave\" in English—Mishkaah lands you straight on the authentic Surah or verse in milliseconds, with root search and zero invented answers.\n\nhttps://web.mishkaah.org",
-        "instagram_ar": "بالعربية «الكرسي».. أو بالإنجليزية «Cave».\n\nبحثٌ يفهم ما تبحث عنه ويصل بك فوراً إلى المصدر الموثّق، مع البحث بالجذر اللغوي — بلا توليدٍ ولا تخمين.\n\nمتاح الآن على web.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_ar": "البحث في المصادر الموثّقة بالعربية والإنجليزية.\n\nمن «الكرسي» إلى «Cave»، بحثٌ مباشرٌ وبالجذر اللغوي من النصوص المحقّقة وحدها، بلا توليدٍ ولا تخمين.\n\nمتاح الآن على web.mishkaah.org · الجوال في تجربة مغلقة.",
         "instagram_en": "Search \"الكرسي\" in Arabic or \"Cave\" in English and land straight on the verified source—with Arabic root concordance and zero guesswork.\n\nweb.mishkaah.org · Mobile in closed preview."
       },
       "verified_fact_source": [
@@ -142,24 +142,24 @@
         "screen_theme": "light",
         "kicker_ar": "المصحف المدمج",
         "kicker_en": "MUSHAF",
-        "headline_ar": "خطٌّ واضح في قيام الليل\nحتى ٤٠٠٪",
-        "headline_en": "Read clearly in Tahajjud. Up to 400%.",
-        "subline_ar": "٨ روايات متواترة و١١ تخطيطاً أصيلاً بصفحة صافية بلا إعلانات.",
-        "subline_en": "8 Mutawatir Riwayat and 11 layouts on a serene, ad-free page.",
+        "headline_ar": "تكبيرٌ واضح حتى ٤٠٠٪\nمع ٨ روايات متواترة",
+        "headline_en": "Clear magnification up to 400%.\nEight Mutawatir Riwayat.",
+        "subline_ar": "١١ تخطيطاً معتمداً و٦ خطوط عربية أصيلة بلا إعلانات.",
+        "subline_en": "11 verified layouts and 6 classic scripts, free of ads.",
         "highlight_metric_ar": "٨ روايات · ٦ خطوط أصيلة",
         "highlight_metric_en": "8 Riwayat · 6 Classic Scripts",
         "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
         "footer_note_en": "Live Web Preview · Mobile in closed preview",
         "footer_url": "web.mishkaah.org"
       },
-      "body_ar": "في جوف الليل تقف للصلاة وأمامك الشاشة على بُعد ذراع، فتضطر إلى الاقتراب أو التحديق لتقرأ آية واحدة — وفي صباح آخر تبحث عن مصحفك برواية ورش أو قالون فلا تجده بالرسم الذي اعتدته.\n\nالمصحف المدمج في مِشْكَاة يمنحك تكبيراً يصل حتى ٤٠٠٪ على الشاشات الكبيرة لقيام الليل والتعليم، مع ٨ روايات متواترة و١١ تخطيطاً دقيقاً و٦ خطوط عربية أصيلة، دون ازدحام أو إعلانات.\n\nافتح المصحف الآن عبر الويب: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
-      "body_en": "Standing in night prayer with a tablet an arm's length away shouldn't make you squint. And switching between Hafs, Warsh, or Qaloon shouldn't break the script your eyes know by heart.\n\nMishkaah's built-in Mushaf scales up to 400% Tahajjud Zoom on wide screens across 8 Mutawatir Riwayat, 11 verified layouts, and 6 authentic Arabic scripts—completely ad-free.\n\nOpen the Mushaf at https://web.mishkaah.org · Mobile apps are in closed preview (@mishkaah_org).",
+      "body_ar": "حين تكون الشاشة على بُعد ذراعٍ أثناء الصلاة أو التعليم، تحتاج إلى خطٍّ واضح يغنيك عن الاقتراب أو التحديق — وحين تقرأ برواية ورش أو قالون، تحتاج إلى الرسم الذي اعتدته.\n\nالمصحف المدمج في مِشْكَاة يمنحك تكبيراً يصل حتى ٤٠٠٪ على الشاشات الكبيرة، مع ٨ روايات متواترة و١١ تخطيطاً دقيقاً و٦ خطوط عربية أصيلة، دون ازدحام أو إعلانات.\n\nافتح المصحف الآن عبر الويب: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
+      "body_en": "Reading from a screen at arm's length during prayer or teaching calls for clear, generous type—and switching between Hafs, Warsh, or Qaloon should preserve the script you know.\n\nMishkaah's built-in Mushaf scales up to 400% on wide screens across 8 Mutawatir Riwayat, 11 verified layouts, and 6 authentic Arabic scripts—completely ad-free.\n\nOpen the Mushaf at https://web.mishkaah.org · Mobile apps are in closed preview (@mishkaah_org).",
       "variants": {
-        "telegram_ar": "<b>في قيام الليل تكون الشاشة على بُعد ذراع.. فلا يليق أن تُجهد عينيك لتقرأ آية واحدة.</b>\n\nفي المصحف المدمج داخل <b>مِشْكَاة</b> يمكنك التكبير حتى <b>٤٠٠٪ (وضع التهجّد)</b> على الشاشات الكبيرة بوضوحٍ تام، والتبديل بين ٨ روايات متواترة و١١ تخطيطاً دقيقاً و٦ خطوط أصيلة — بصفحةٍ صافية خالية من أي إعلانات.\n\nافتح المصحف الآن: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · <a href=\"https://mishkaah.org\">قائمة الإصدار المستقر</a>",
-        "x_ar": "في قيام الليل تكون الشاشة بعيدة عن عينيك.\n\nمصحف مِشْكَاة يمنحك تكبيراً حتى ٤٠٠٪ على الشاشات الكبيرة، مع ٨ روايات متواترة و١١ تخطيطاً و٦ خطوط أصيلة بلا أي إعلانات.\n\nhttps://web.mishkaah.org · @mishkaah_org",
-        "x_en": "Night prayer with a screen at arm's length shouldn't mean squinting.\n\nMishkaah's Mushaf zooms up to 400% for Tahajjud across 8 Mutawatir Riwayat, 11 verified layouts, and 6 classic scripts—ad-free.\n\nhttps://web.mishkaah.org",
-        "instagram_ar": "خطٌّ واضح في قيام الليل.. حتى ٤٠٠٪.\n\nمصحف مدمج في مِشْكَاة بـ ٨ روايات متواترة و١١ تخطيطاً دقيقاً و٦ خطوط أصيلة، دون إعلانات أو ازدحام.\n\nجرّبه عبر الويب: web.mishkaah.org · الجوال في تجربة مغلقة.",
-        "instagram_en": "400% Tahajjud Zoom for night prayer, paired with 8 Mutawatir Riwayat, 11 verified layouts, and 6 authentic scripts.\n\nOpen now on web.mishkaah.org · Mobile in closed preview."
+        "telegram_ar": "<b>عند القراءة عن بُعد في الصلاة أو التعليم، يصبح وضوح الخطّ ضرورةً لا كمالاً.</b>\n\nفي المصحف المدمج داخل <b>مِشْكَاة</b> يمكنك التكبير حتى <b>٤٠٠٪</b> على الشاشات الكبيرة بوضوحٍ تام، والتبديل بين ٨ روايات متواترة و١١ تخطيطاً دقيقاً و٦ خطوط أصيلة — بصفحةٍ صافية خالية من أي إعلانات.\n\nافتح المصحف الآن: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · <a href=\"https://mishkaah.org\">قائمة الإصدار المستقر</a>",
+        "x_ar": "مصحف مِشْكَاة يمنحك تكبيراً واضحاً حتى ٤٠٠٪ على الشاشات الكبيرة، مع ٨ روايات متواترة و١١ تخطيطاً و٦ خطوط أصيلة بلا أي إعلانات.\n\nhttps://web.mishkaah.org · @mishkaah_org",
+        "x_en": "Mishkaah's Mushaf magnifies clearly up to 400% on wide screens, with 8 Mutawatir Riwayat, 11 verified layouts, and 6 classic scripts—ad-free.\n\nhttps://web.mishkaah.org",
+        "instagram_ar": "تكبيرٌ واضح حتى ٤٠٠٪ مع ٨ روايات متواترة.\n\nمصحف مدمج في مِشْكَاة بـ ١١ تخطيطاً دقيقاً و٦ خطوط عربية أصيلة، دون إعلانات أو ازدحام.\n\nجرّبه عبر الويب: web.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_en": "Clear magnification up to 400%, paired with 8 Mutawatir Riwayat, 11 verified layouts, and 6 authentic scripts.\n\nOpen now on web.mishkaah.org · Mobile in closed preview."
       },
       "verified_fact_source": [
         "app/apps/mishkaah/CHANGELOG.md",
@@ -178,8 +178,8 @@
         "screen_theme": "dark",
         "kicker_ar": "بلا تسجيل دخول",
         "kicker_en": "PRIVATE SYNC",
-        "headline_ar": "انقل ختمتك وملاحظاتك..\nبلا حسابٍ ولا سحابة",
-        "headline_en": "Sync your Khatma. Skip the account.",
+        "headline_ar": "نقل الختمة والملاحظات\nبلا حسابٍ ولا سحابة",
+        "headline_en": "Move your Khatma.\nNo account required.",
         "subline_ar": "رابطٌ خاص يبقى محتواه على أجهزتك وحدها ولا يمرّ بأي خادم.",
         "subline_en": "A private link that moves directly between your devices.",
         "highlight_metric_ar": "بلا حساب · دمجٌ آمن",
@@ -194,7 +194,7 @@
         "telegram_ar": "<b>تريد فقط إكمال ختمتك على جهازك الآخر.. فيُجبرك التطبيق على إنشاء حساب وكلمة مرور.</b>\n\nفي <b>مِشْكَاة</b> لا نطلب منك حساباً أصلاً: أنشئ رابط مزامنة خاصاً ينقل ختمتك وحفظك وملاحظاتك بين أجهزتك مباشرةً، دون أن يُرسَل محتواه إلى أي خادم — مع معاينة واضحة قبل الدمج.\n\nجرّب نسخة الويب الآن: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nاقرأ عهد الخصوصية: <a href=\"https://mishkaah.org/privacy\">mishkaah.org/privacy</a>",
         "x_ar": "لماذا يُطلب منك بريد إلكتروني وكلمة مرور لمجرد إكمال ختمتك على جهاز آخر؟\n\nفي مِشْكَاة: انقل ختمتك وملاحظاتك برابط مزامنة خاص لا يمرّ محتواه بأي خادم — بلا حسابٍ ولا سحابة.\n\nhttps://web.mishkaah.org · @mishkaah_org",
         "x_en": "You shouldn't need an email and password just to continue your Khatma on another device.\n\nMishkaah creates a private sync link that carries your progress directly between devices—zero login, never sent to any server.\n\nhttps://web.mishkaah.org",
-        "instagram_ar": "انقل ختمتك وملاحظاتك بين أجهزتك.. بلا حسابٍ ولا كلمة مرور.\n\nرابط مزامنة خاص في مِشْكَاة يبقى محتواه على جهازك وحده ولا يُرسَل لأي خادم، مع معاينة ودمج آمن.\n\nمتاح الآن عبر الويب: web.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_ar": "نقل الختمة والملاحظات بين أجهزتك بلا حسابٍ ولا كلمة مرور.\n\nرابط مزامنة خاص في مِشْكَاة يبقى محتواه على جهازك وحده ولا يُرسَل لأي خادم، مع معاينة ودمج آمن.\n\nمتاح الآن عبر الويب: web.mishkaah.org · الجوال في تجربة مغلقة.",
         "instagram_en": "Zero-login sync: move your Khatma, bookmarks, and notes with a private link that never touches a server.\n\nLive on web.mishkaah.org · Mobile in closed preview."
       },
       "verified_fact_source": [
@@ -262,9 +262,9 @@
         "screen_theme": "dark",
         "kicker_ar": "دراسة الآية",
         "kicker_en": "VERSE STUDY",
-        "headline_ar": "اضغط على أي آية..\nيتّضح المعنى والسياق",
-        "headline_en": "Tap any verse. Context rises beneath it.",
-        "subline_ar": "ابن كثير والسعدي مدمجان، مع سياق النزول وعدسة الكلمة.",
+        "headline_ar": "التفسير وسياق النزول\nمرتبطان بكل آية",
+        "headline_en": "Tafseer and context.\nLinked to every verse.",
+        "subline_ar": "تفسير ابن كثير والسعدي مدمجان بلا تنزيل، مع عدسة الكلمة.",
         "subline_en": "Built-in Tafseer, revelation context, and Word Lens.",
         "highlight_metric_ar": "بلا تنزيل · حفظٌ بالمصدر",
         "highlight_metric_en": "Offline · Sourced Notes",
@@ -278,7 +278,7 @@
         "telegram_ar": "<b>تستوقفك آيةٌ وسط وردك.. ولو خرجت تبحث عن معناها وسياقها انقطعت تلاوتك.</b>\n\nفي <b>مِشْكَاة</b>، اضغط على أي آية ليظهر لك تفسير ابن كثير والسعدي مدمجَين بلا تنزيل، مع بطاقة سياق النزول الموثّق وعدسة الكلمة — واحفظ أي فقرة بمصدرها داخل محفوظاتك دون مغادرة صفحتك.\n\nافتح المصحف الآن: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · <a href=\"https://mishkaah.org\">قائمة الإصدار المستقر</a>",
         "x_ar": "تستوقفك آيةٌ وسط وردك؟ لا تخرج من صفحتك.\n\nفي مِشْكَاة: لمسة واحدة تكشف تفسير ابن كثير والسعدي المدمجين، وسياق النزول بمصدره، وعدسة الكلمة — مع حفظ أي فائدة بتوثيقها.\n\nhttps://web.mishkaah.org · @mishkaah_org",
         "x_en": "A verse stops you mid-page—you shouldn't have to leave the Mushaf to understand it.\n\nTap any Ayah in Mishkaah for built-in Ibn Kathir & Al-Saadi, sourced revelation context, and Word Lens.\n\nhttps://web.mishkaah.org",
-        "instagram_ar": "اضغط على أي آية.. يتّضح التفسير وسياق النزول وعدسة الكلمة دون مغادرة صفحتك.\n\nابن كثير والسعدي مدمجان بلا تنزيل، مع حفظ أي فقرة بمصدرها في محفوظاتك.\n\nمتاح الآن عبر الويب: web.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_ar": "التفسير وسياق النزول وعدسة الكلمة مرتبطة بكل آية دون مغادرة صفحتك.\n\nابن كثير والسعدي مدمجان بلا تنزيل، مع حفظ أي فقرة بمصدرها في محفوظاتك.\n\nمتاح الآن عبر الويب: web.mishkaah.org · الجوال في تجربة مغلقة.",
         "instagram_en": "Tap any verse for offline Ibn Kathir & Al-Saadi Tafseer, sourced revelation context, and Word Lens—without ever leaving your page.\n\nweb.mishkaah.org · Mobile in closed preview."
       },
       "video_script": {
@@ -290,8 +290,8 @@
           "telegram"
         ],
         "visual_style": "Dark Obsidian real screen capture, zero intro logo slate, silent or ambient silence, crisp Arabic + English captions.",
-        "hook_ar": "لمسة واحدة على الآية.. يرتفع التفسير وسياق النزول فوراً.",
-        "hook_en": "One tap on a verse—Tafseer and context rise instantly.",
+        "hook_ar": "عند اختيار الآية، يُعرض التفسير وسياق النزول الموثّق مباشرةً.",
+        "hook_en": "Select any verse to read Tafseer and revelation context in place.",
         "beats": [
           {
             "time": "0-2s",
@@ -340,7 +340,7 @@
         "screen_theme": "light",
         "kicker_ar": "الأذكار اليومية",
         "kicker_en": "ADHKAR",
-        "headline_ar": "أذكارك اليومية..\nبخطّ مصحفك وتخريجها",
+        "headline_ar": "الأذكار اليومية\nبخطّ المصحف وتخريجها",
         "headline_en": "Daily Adhkar in your\nMushaf script.",
         "subline_ar": "٢١ باباً من حصن المسلم، بعدّاد مستقل للصباح والمساء.",
         "subline_en": "21 Hisn al-Muslim chapters with separate Morning & Evening counters.",
@@ -356,7 +356,7 @@
         "telegram_ar": "<b>أول ما تقرؤه بعد الفجر وقبل نومك يستحقّ صفحةً صافية، بلا إعلانات ولا خلط بين عدّاد الصباح والمساء.</b>\n\nفي <b>مِشْكَاة</b> تجد ٢١ باباً و٢٥٧ ذكراً من حصن المسلم بعدّاد مستقلّ للصباح والمساء، ورسمٍ قرآني يطابق خطّ مصحفك، وتخريجٍ حديثي صحيح وفضلٍ مأثور يظهر لك بلمسة واحدة.\n\nافتح الأذكار الآن: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · <a href=\"https://mishkaah.org\">قائمة الإصدار المستقر</a>",
         "x_ar": "أذكار الصباح والمساء لا ينبغي أن تُحاصرها الإعلانات أو يختلط عدّادها.\n\nفي مِشْكَاة: ٢١ باباً و٢٥٧ ذكراً من حصن المسلم بعدّاد مستقل للصباح عن المساء، وبرسم مصحفك مع التخريج الصحيح والفضل المأثور.\n\nhttps://web.mishkaah.org · @mishkaah_org",
         "x_en": "Your Morning and Evening Adhkar shouldn't be wrapped in ads or lose count between sunrise and dusk.\n\nMishkaah pairs 257 verified Hisn al-Muslim Adhkar with separate counters, your exact Mushaf script, and one-tap Hadith sources.\n\nhttps://web.mishkaah.org",
-        "instagram_ar": "أذكارك اليومية.. بخطّ مصحفك وتخريجها الصحيح، وبلا إعلانات.\n\n٢١ باباً و٢٥٧ ذكراً من حصن المسلم بعدّاد مستقل للصباح والمساء.\n\nمتاح الآن عبر الويب: web.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_ar": "الأذكار اليومية بخطّ المصحف وتخريجها الصحيح، وبلا إعلانات.\n\n٢١ باباً و٢٥٧ ذكراً من حصن المسلم بعدّاد مستقل للصباح والمساء.\n\nمتاح الآن عبر الويب: web.mishkaah.org · الجوال في تجربة مغلقة.",
         "instagram_en": "21 categories and 257 daily Adhkar from Hisn al-Muslim—separate Morning & Evening counters, your Mushaf script, and authentic Hadith sourcing.\n\nweb.mishkaah.org · Mobile in closed preview."
       },
       "video_script": {
@@ -368,8 +368,8 @@
           "telegram"
         ],
         "visual_style": "Crisp Alabaster light-mode capture, zero intro logo slate, calm tap timing, crisp Arabic + English captions.",
-        "hook_ar": "أذكار الصباح والمساء بخطّ مصحفك.. وبلا إعلان واحد.",
-        "hook_en": "Daily Adhkar in your exact Mushaf script — zero ads.",
+        "hook_ar": "أذكار الصباح والمساء من حصن المسلم بخطّ المصحف وتخريجها الصحيح.",
+        "hook_en": "Morning and Evening Adhkar from Hisn al-Muslim in your Mushaf script.",
         "beats": [
           {
             "time": "0-2s",
@@ -418,9 +418,9 @@
         "screen_theme": "light",
         "kicker_ar": "الختمات والحفظ",
         "kicker_en": "KHATMA & HIFZ",
-        "headline_ar": "ختماتك وحفظك..\nكلٌّ في مساره المستقل",
-        "headline_en": "Every Khatma & Hifz.\nIts own quiet track.",
-        "subline_ar": "بدّل بين الختمة والحفظ بلمسة، وتابع تقدّمك دون تداخل.",
+        "headline_ar": "الختمات ومسارات الحفظ\nكلٌّ بتقدّمه المستقل",
+        "headline_en": "Khatma and Hifz plans.\nEach tracked separately.",
+        "subline_ar": "تبديلٌ مباشر من الرئيسية مع حفظ موضع كل مسار على حدة.",
         "subline_en": "Switch between recitation and Hifz plans in one tap.",
         "highlight_metric_ar": "ملفات متعدّدة · تقدّم مستقل",
         "highlight_metric_en": "Multiple Profiles · Live Progress",
@@ -434,7 +434,7 @@
         "telegram_ar": "<b>ختمة التلاوة صباحاً، ومراجعة الحفظ عصراً، وقراءة سورةٍ أخرى مساءً.. فتضيع علامتك بين المسارات.</b>\n\nفي <b>مِشْكَاة</b> لكل ختمةٍ وملف حفظٍ مساره وعلامته وتقدّمه المستقل: بدّل بينها من الرئيسية بلمسة واحدة، ويعيدك زرّ «متابعة القراءة» إلى آخر موضعٍ توقّفت عنده — بلا حساباتٍ ولا إعلانات.\n\nافتح نسخة الويب الآن: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · <a href=\"https://mishkaah.org\">قائمة الإصدار المستقر</a>",
         "x_ar": "ختمة التلاوة، ومراجعة الحفظ، وقراءة التعليم — لماذا تضيع العلامة بينها في تطبيق واحد؟\n\nفي مِشْكَاة: لكل ختمة وملف حفظ مساره وتقدّمه المستقل، مع تبديل فوري من الرئيسية وعودة دقيقة لآخر سطر.\n\nhttps://web.mishkaah.org · @mishkaah_org",
         "x_en": "Your daily Khatma, Hifz revision, and evening recitation shouldn't fight over one bookmark.\n\nMishkaah gives every Khatma & Hifz profile its own live progress and page—switch in one tap from Home.\n\nhttps://web.mishkaah.org",
-        "instagram_ar": "ختماتك وحفظك.. كلٌّ في مساره المستقل.\n\nبدّل بين ختمة التلاوة ومسارات الحفظ من الرئيسية بلمسة واحدة، وتابع تقدّمك دون تداخل وبلا حساب.\n\nمتاح الآن عبر الويب: web.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_ar": "الختمات ومسارات الحفظ، كلٌّ بتقدّمه المستقل.\n\nبدّل بين ختمة التلاوة ومسارات الحفظ من الرئيسية بلمسة واحدة، وتابع تقدّمك دون تداخل وبلا حساب.\n\nمتاح الآن عبر الويب: web.mishkaah.org · الجوال في تجربة مغلقة.",
         "instagram_en": "Give every Khatma plan and Hifz profile its own independent bookmark and live progress—switch right from Home in one tap.\n\nweb.mishkaah.org · Mobile in closed preview."
       },
       "verified_fact_source": [
@@ -466,8 +466,8 @@
         },
         "kicker_ar": "تخصيص المصحف",
         "kicker_en": "MUSHAF THEMES",
-        "headline_ar": "مصحفٌ يرتاح له بصرك..\nليلاً ونهاراً",
-        "headline_en": "Tuned to your eyes.\nDay and night.",
+        "headline_ar": "المصحف بتخصيصٍ متكامل\nنهاراً وليلاً",
+        "headline_en": "Shaped for study.\nDay and night.",
         "subline_ar": "٤ لوحات لونية بالفاتح والداكن، مع ٦ خطوط أصيلة وتخصيص أطراف الصفحة.",
         "subline_en": "4 dual light/dark palettes, 6 classic scripts, and customizable page chrome.",
         "highlight_metric_ar": "٤ مظاهر مزدوجة · ٦ خطوط أصيلة",
@@ -476,13 +476,13 @@
         "footer_note_en": "Live Web Preview · Mobile in closed preview",
         "footer_url": "web.mishkaah.org"
       },
-      "body_ar": "القراءة بعد الفجر تحت ضوء الصباح تختلف عن القراءة قبل النوم في غرفة معتمة — ومع ذلك تجبرك كثير من التطبيقات على لونٍ واحد وخطٍّ واحد وتزاحمٍ حول الآيات لا تحتاجه.\n\nفي مِشْكَاة، تختار المظهر الذي يريح عينيك من ٤ لوحات لونية (دافئ، ذهبي، بنفسجي، أحادي) لكلٍّ منها نسخة فاتحة وداكنة، مع ٦ خطوط عربية أصيلة و٤ أشكال لفاصل الآية تشمل الرمز العثماني، وتخصيص خانات رأس الصفحة وتذييلها أو عرض صفحتين متقابلتين.\n\nافتح المصحف الآن عبر الويب: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
+      "body_ar": "القراءة بعد الفجر تحت ضوء الصباح تختلف عن القراءة قبل النوم في غرفة معتمة — ومع ذلك تجبرك كثير من التطبيقات على لونٍ واحد وخطٍّ واحد وتزاحمٍ حول الآيات لا تحتاجه.\n\nفي مِشْكَاة، تختار المظهر الذي يناسب قراءتك من ٤ لوحات لونية (دافئ، ذهبي، بنفسجي، أحادي) لكلٍّ منها نسخة فاتحة وداكنة، مع ٦ خطوط عربية أصيلة و٤ أشكال لفاصل الآية تشمل الرمز العثماني، وتخصيص خانات رأس الصفحة وتذييلها أو عرض صفحتين متقابلتين.\n\nافتح المصحف الآن عبر الويب: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
       "body_en": "Reading at Fajr in bright daylight feels nothing like reading before sleep in a dim room—yet most Quran apps lock you into one harsh palette, one script, and cluttered page chrome.\n\nMishkaah pairs 4 curated palettes (Warm, Golden, Obsidian Purple, Monochrome) with dedicated Light and Dark modes, 6 authentic Arabic scripts, 4 ayah-end symbols including the true Uthmani rosette, customizable header/footer slots, and single or two-page spread layouts.\n\nOpen the Mushaf at https://web.mishkaah.org · Mobile apps are in closed preview (@mishkaah_org).",
       "variants": {
         "telegram_ar": "<b>القراءة في ضوء الفجر تختلف عن القراءة في ظلمة الليل.. ومع ذلك تجبرك أغلب التطبيقات على شكلٍ واحد.</b>\n\nفي مصحف <b>مِشْكَاة</b> تختار بين ٤ لوحات لونية (دافئ، ذهبي، بنفسجي، أحادي) بنسختين فاتحة وداكنة، مع ٦ خطوط عربية أصيلة، و٤ أشكال لفاصل الآية، وتخصيص رأس الصفحة وتذييلها بـ ٥ تخطيطات جاهزة.\n\nافتح المصحف الآن: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · <a href=\"https://mishkaah.org\">قائمة الإصدار المستقر</a>",
         "x_ar": "قراءتك تحت ضوء الفجر تختلف عن قراءتك قبل النوم.\n\nفي مصحف مِشْكَاة: ٤ لوحات لونية بالفاتح والداكن، و٦ خطوط أصيلة، و٤ فواصل للآيات، وتخصيص كامل لأطراف الصفحة أو وضع صفحتين متقابلتين.\n\nhttps://web.mishkaah.org · @mishkaah_org",
         "x_en": "Fajr light and midnight study deserve different pages.\n\nMishkaah's Mushaf offers 4 dual light/dark palettes, 6 authentic Arabic scripts, 4 ayah-end symbols, and customizable page chrome.\n\nhttps://web.mishkaah.org",
-        "instagram_ar": "مصحفٌ يرتاح له بصرك.. ليلاً ونهاراً.\n\n٤ لوحات لونية بنسختين فاتحة وداكنة، مع ٦ خطوط عربية أصيلة وتخصيص أطراف الصفحة وعرض صفحتين متقابلتين.\n\nمتاح الآن عبر الويب: web.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_ar": "المصحف بتخصيصٍ متكامل نهاراً وليلاً.\n\n٤ لوحات لونية بنسختين فاتحة وداكنة، مع ٦ خطوط عربية أصيلة وتخصيص أطراف الصفحة وعرض صفحتين متقابلتين.\n\nمتاح الآن عبر الويب: web.mishkaah.org · الجوال في تجربة مغلقة.",
         "instagram_en": "4 curated dual light/dark palettes, 6 authentic Arabic scripts, Uthmani ayah rosettes, and customizable header/footer slots.\n\nweb.mishkaah.org · Mobile in closed preview."
       },
       "verified_fact_source": [

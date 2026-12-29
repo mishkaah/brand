@@ -50,30 +50,64 @@ const MARKETING_DIR = resolve(__dirname, '..');
 const BRAND_ROOT = resolve(MARKETING_DIR, '..');
 const MISHKAAH_ROOT = resolve(BRAND_ROOT, '..');
 const DEFAULT_OUT_DIR = join(MARKETING_DIR, 'output', 'reels');
-const RECORD_SCRIPT = join(__dirname, '_record_live_demo.py');
+const RECORD_WEB_SCRIPT = join(__dirname, '_record_live_demo.py');
+const RECORD_IOS_SCRIPT = join(__dirname, '_record_native_ios_demo.py');
 const EMBLEM_SVG_PATH = join(BRAND_ROOT, 'logos', 'niche-emblem-dark.svg');
 const SLOGANS_PATH = join(BRAND_ROOT, 'tokens', 'slogans.json');
 const FONTSOURCE_DIR = join(MISHKAAH_ROOT, 'landing', 'node_modules', '@fontsource');
 
 const VIDEO_W = 1080;
 const VIDEO_H = 1920;
-const HOOK_DUR = 2.8;
-const STING_DUR = 3.0;
+const HOOK_DUR = 1.8;
+const STING_DUR = 2.8;
 const XFADE_DUR = 0.35;
 
-// Exact phone geometry strictly inside Reels/Shorts safe zones (top>=180, bottom<=1600, sides>=96)
-const PHONE_SHELL_X = 287;
-const PHONE_SHELL_Y = 436;
-const PHONE_SHELL_W = 506;
-const PHONE_SHELL_H = 1118; // 10 + 44 + 1054 + 10
-const SCREEN_X = PHONE_SHELL_X + 10; // 297
-const SCREEN_Y = PHONE_SHELL_Y + 10; // 446
-const SCREEN_W = 486;
-const ISLAND_H = 44;
-const APP_X = SCREEN_X; // 297
-const APP_Y = SCREEN_Y + ISLAND_H; // 490
-const APP_W = 486;
-const APP_H = 1054; // 486/1054 = 0.46110 vs 393/852 = 0.46127 (99.96% exact!)
+// Phone geometry stays strictly inside Reels/Shorts safe zones (top>=180, bottom<=1600, sides>=96)
+function computePhoneGeometry({ source, recW = 1206, recH = 2622 }) {
+  const isNative = source === 'ios-simulator' || source === 'android-emulator';
+  const bezelPad = 10;
+  const maxAppH = isNative ? 1084 : 1054;
+  const targetAppW = 486;
+  const aspect = recW > 0 && recH > 0 ? recH / recW : (isNative ? 874 / 402 : 852 / 393);
+  let appW = targetAppW;
+  let appH = Math.round(appW * aspect);
+  if (appH > maxAppH) {
+    appH = maxAppH;
+    appW = Math.round(appH / aspect);
+  }
+  const islandH = isNative ? 0 : 44; // Native simulator already includes real 9:41 status bar + safe area!
+  const shellW = appW + bezelPad * 2;
+  const shellH = bezelPad + islandH + appH + bezelPad;
+  const shellX = Math.round((VIDEO_W - shellW) / 2);
+  // Center vertically between callout bottom (426) and Reels bottom safe zone (1600)
+  const availTop = 438;
+  const availBottom = 1584;
+  const shellY = Math.round(availTop + (availBottom - availTop - shellH) / 2);
+  const screenX = shellX + bezelPad;
+  const screenY = shellY + bezelPad;
+  const appX = screenX;
+  const appY = screenY + islandH;
+  return {
+    source,
+    isNative,
+    bezelPad,
+    islandH,
+    shellX,
+    shellY,
+    shellW,
+    shellH,
+    screenX,
+    screenY,
+    screenW: appW,
+    screenH: islandH + appH,
+    appX,
+    appY,
+    appW,
+    appH,
+  };
+}
+
+const DEFAULT_PHONE_GEOM = computePhoneGeometry({ source: 'ios-simulator' });
 
 const FORBIDDEN_PHRASES = [
   'نَصٌّ مَصُون',
@@ -85,6 +119,14 @@ const FORBIDDEN_PHRASES = [
   'wave 1',
   'تصميم سكينة',
   'متابعة هادئة',
+  'مقاس عينك',
+  'على مقاس',
+  'لقيام الليل',
+  'دون تأنيب',
+  'خفّف وردك',
+  'في خاطرك',
+  'تقرأ أفكارك',
+  'يرتاح له بصرك',
 ];
 
 const AVAILABILITY_NOTE = {
@@ -95,62 +137,62 @@ const AVAILABILITY_NOTE = {
 const SCENARIO_META = {
   'live-search-mastery': {
     ar: {
-      kicker: 'البحث الفوري الموحّد',
-      hook: 'اكتب ما في خاطرك..\nتصل للمصدر فوراً',
-      subhook: 'تجربة حيّة من داخل مِشْكَاة.. من النصوص الموثّقة وحدها',
+      kicker: 'البحث الموحّد',
+      hook: 'البحث في المصادر الموثّقة',
+      subhook: 'القرآن الكريم · الحديث الشريف · المتون العلمية',
     },
     en: {
-      kicker: 'Unified Instant Search',
-      hook: 'Type how you remember it.\nLand on the source.',
-      subhook: 'Live walkthrough inside Mishkaah — verified texts only.',
+      kicker: 'Unified Search',
+      hook: 'Search across verified sources',
+      subhook: 'Quran · Hadith · Classical Texts',
     },
   },
   'live-mushaf-customization': {
     ar: {
       kicker: 'المصحف والتفسير',
-      hook: 'مصحفك على مقاس عينك..\nوالتفسير تحت الآية',
-      subhook: 'تخصيص حيّ للخط وفواصل الآيات والوضع الليلي',
+      hook: 'المصحف ودراسة الآية',
+      subhook: 'القراءة، التفسير، والتخصيص في موضعٍ واحد',
     },
     en: {
-      kicker: 'Built-in Mushaf',
-      hook: 'Tailor every verse.\nStudy without leaving.',
-      subhook: 'Live script sizing, verse markers, tafsir & night mode.',
+      kicker: 'Mushaf & Study',
+      hook: 'Mushaf & Verse Study',
+      subhook: 'Reading, Tafsir, and typography in one quiet space',
     },
   },
   'live-khatma-hifz-contexts': {
     ar: {
       kicker: 'الختمات والحفظ',
-      hook: 'ختمتك وحفظك وحلقتك..\nفي مساراتٍ مستقلّة',
-      subhook: 'متابعة مرنة تراعي يومك المزدحم دون انقطاع',
+      hook: 'الختمات ومسارات الحفظ',
+      subhook: 'متابعة مستقلّة لكل ختمةٍ ولكل مسار حفظ',
     },
     en: {
-      kicker: 'Khatma & Hifz Hub',
-      hook: 'Your Khatma, your Hifz,\nyour circle — separate.',
-      subhook: 'Gentle pacing built for real life and steady habits.',
+      kicker: 'Khatma & Hifz',
+      hook: 'Khatma & Hifz',
+      subhook: 'Independent tracking for recitation and memorization',
     },
   },
   'live-hadith-library-isnad': {
     ar: {
       kicker: 'الحديث والمكتبة',
-      hook: 'الحديث بكلّ رواياته..\nومكتبتك في رفٍّ واحد',
-      subhook: 'عرض حيّ لتوسيع الروايات وتصنيفات المكتبة الشرعية',
+      hook: 'السنة النبوية والمكتبة الشرعية',
+      subhook: 'الأحاديث برواياتها وأسانيدها، وكتب التراث في موضعٍ واحد',
     },
     en: {
       kicker: 'Hadith & Library',
-      hook: 'Every narration linked.\nYour whole shelf calm.',
-      subhook: 'Live walkthrough of parallel chains & curated books.',
+      hook: 'Hadith & Classical Library',
+      subhook: 'Narrations, chains, and classical works in one library',
     },
   },
   'live-adhkar-daily-ritual': {
     ar: {
       kicker: 'الأذكار اليومية',
-      hook: 'أذكار يومك كلها..\nبخطّ مصحفك وعدّادها',
-      subhook: '٢١ باباً موثّقاً من حصن المسلم بلا إعلانات',
+      hook: 'حصن المسلم والأذكار اليومية',
+      subhook: '٢١ باباً موثّقاً بالتخريج الصحيح والفضل المأثور',
     },
     en: {
       kicker: 'Daily Adhkar',
-      hook: 'Daily Adhkar in your\nexact Mushaf script.',
-      subhook: '21 verified chapters with calm tap counters, ad-free.',
+      hook: 'Hisn al-Muslim & Adhkar',
+      subhook: '21 verified chapters with authentic Hadith sourcing',
     },
   },
 };
@@ -446,7 +488,7 @@ window.__setTime(0);
 </script></body></html>`;
 }
 
-function buildStageBgHtml(fontCss) {
+function buildStageBgHtml(fontCss, geom = DEFAULT_PHONE_GEOM) {
   return `<!DOCTYPE html><html><head><meta charset="utf-8" /><style>
 ${fontCss}
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -465,18 +507,18 @@ html, body { width: ${VIDEO_W}px; height: ${VIDEO_H}px; overflow: hidden; backgr
 }
 .arch { position: absolute; left: 50%; top: 50%; width: 940px; height: 1260px; margin: -630px 0 0 -470px; }
 .floor-shadow {
-  position: absolute; left: ${PHONE_SHELL_X + 42}px; top: ${PHONE_SHELL_Y + PHONE_SHELL_H - 18}px;
-  width: ${PHONE_SHELL_W - 84}px; height: 68px; border-radius: 999px;
+  position: absolute; left: ${geom.shellX + 42}px; top: ${geom.shellY + geom.shellH - 18}px;
+  width: ${geom.shellW - 84}px; height: 68px; border-radius: 999px;
   background: radial-gradient(ellipse at center, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 74%); filter: blur(14px);
 }
 .phone-drop-glow {
-  position: absolute; left: ${PHONE_SHELL_X - 20}px; top: ${PHONE_SHELL_Y - 20}px;
-  width: ${PHONE_SHELL_W + 40}px; height: ${PHONE_SHELL_H + 40}px; border-radius: 76px;
+  position: absolute; left: ${geom.shellX - 20}px; top: ${geom.shellY - 20}px;
+  width: ${geom.shellW + 40}px; height: ${geom.shellH + 40}px; border-radius: 76px;
   box-shadow: 0 54px 115px rgba(0,0,0,0.88), 0 0 110px rgba(200,169,106,0.18);
   background: transparent;
 }
 .progress-track {
-  position: absolute; left: 96px; right: 96px; top: 184px; height: 2px;
+  position: absolute; left: 96px; right: 96px; top: 184px; height: 3px;
   background: rgba(229,207,160,0.16); border-radius: 2px;
 }
 </style></head><body><div class="stage">
@@ -492,15 +534,65 @@ html, body { width: ${VIDEO_W}px; height: ${VIDEO_H}px; overflow: hidden; backgr
 }
 
 /**
- * Renders a 1080x1920 RGBA bezel overlay using SVG mask so the inner 486x1054
- * live app window is 100% transparent with crisp rounded bottom corners, and
- * the single 44px Dynamic Island top bezel matches theme ('light' or 'dark').
- * ZERO fake OS clock/battery/wifi — zero double status bar!
+ * Renders a 1080x1920 RGBA bezel overlay using SVG mask.
+ *   - For native iOS Simulator (`geom.source === 'ios-simulator'`):
+ *     Full-bleed rounded-corner screen cutout showing Apple's real 9:41 status bar
+ *     with a sleek centered Dynamic Island pill INSIDE the native safe area.
+ *     NO extra 44px strip above the video, NO double status bar!
+ *   - For native Android Emulator (`geom.source === 'android-emulator'`):
+ *     Full-bleed rounded-corner screen cutout with zero synthetic status bar.
+ *   - For legacy Web fallback (`geom.source === 'web'`):
+ *     Single theme-matched 44px top bezel strip + Dynamic Island.
  */
-function buildBezelOverlayHtml(theme) {
+function buildBezelOverlayHtml(theme, geom = DEFAULT_PHONE_GEOM) {
   const isLight = theme === 'light';
   const stripBg = isLight ? '#FFFFFF' : '#0E0E11';
   const stripDivider = isLight ? 'rgba(9,9,11,0.06)' : 'rgba(255,255,255,0.06)';
+  const cornerR = 48;
+  const cutoutPath = geom.isNative
+    ? `M ${geom.appX + cornerR},${geom.appY}
+       H ${geom.appX + geom.appW - cornerR}
+       Q ${geom.appX + geom.appW},${geom.appY} ${geom.appX + geom.appW},${geom.appY + cornerR}
+       V ${geom.appY + geom.appH - cornerR}
+       Q ${geom.appX + geom.appW},${geom.appY + geom.appH} ${geom.appX + geom.appW - cornerR},${geom.appY + geom.appH}
+       H ${geom.appX + cornerR}
+       Q ${geom.appX},${geom.appY + geom.appH} ${geom.appX},${geom.appY + geom.appH - cornerR}
+       V ${geom.appY + cornerR}
+       Q ${geom.appX},${geom.appY} ${geom.appX + cornerR},${geom.appY}
+       Z`
+    : `M ${geom.appX},${geom.appY}
+       H ${geom.appX + geom.appW}
+       V ${geom.appY + geom.appH - 46}
+       Q ${geom.appX + geom.appW},${geom.appY + geom.appH} ${geom.appX + geom.appW - 46},${geom.appY + geom.appH}
+       H ${geom.appX + 46}
+       Q ${geom.appX},${geom.appY + geom.appH} ${geom.appX},${geom.appY + geom.appH - 46}
+       Z`;
+
+  const topStripHtml = geom.isNative
+    ? ''
+    : `<path d="
+        M ${geom.screenX + 48},${geom.screenY}
+        H ${geom.screenX + geom.screenW - 48}
+        Q ${geom.screenX + geom.screenW},${geom.screenY} ${geom.screenX + geom.screenW},${geom.screenY + 48}
+        V ${geom.appY}
+        H ${geom.screenX}
+        V ${geom.screenY + 48}
+        Q ${geom.screenX},${geom.screenY} ${geom.screenX + 48},${geom.screenY}
+        Z" fill="${stripBg}"/>
+      <line x1="${geom.screenX}" y1="${geom.appY - 1}" x2="${geom.screenX + geom.screenW}" y2="${geom.appY - 1}" stroke="${stripDivider}" stroke-width="1"/>`;
+
+  // iOS Simulator recordVideo already renders Apple's real Dynamic Island + 9:41 status bar.
+  // Only draw a synthetic Dynamic Island for legacy web-fallback recordings.
+  const islandW = 116;
+  const islandPillH = 26;
+  const islandX = geom.screenX + (geom.screenW - islandW) / 2;
+  const islandY = geom.screenY + 9;
+  const islandHtml = geom.isNative
+    ? ''
+    : `<rect x="${islandX}" y="${islandY}" width="${islandW}" height="${islandPillH}" rx="${islandPillH / 2}" fill="#000000"/>
+       <rect x="${islandX + 0.5}" y="${islandY + 0.5}" width="${islandW - 1}" height="${islandPillH - 1}" rx="${(islandPillH - 1) / 2}" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+       <circle cx="${islandX + islandW - 16}" cy="${islandY + islandPillH / 2}" r="4.4" fill="url(#camLens)" stroke="rgba(255,255,255,0.16)" stroke-width="0.7"/>`;
+
   return `<!DOCTYPE html><html><head><meta charset="utf-8" /><style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: ${VIDEO_W}px; height: ${VIDEO_H}px; overflow: hidden; background: transparent; }
@@ -525,53 +617,32 @@ svg { display: block; width: ${VIDEO_W}px; height: ${VIDEO_H}px; }
       <stop offset="62%" stop-color="#090D15"/>
       <stop offset="100%" stop-color="#000000"/>
     </radialGradient>
-    <!-- Cut out ONLY the live app viewport rectangle with rounded bottom corners -->
     <mask id="cutout">
       <rect x="0" y="0" width="${VIDEO_W}" height="${VIDEO_H}" fill="white"/>
-      <path d="
-        M ${APP_X},${APP_Y}
-        H ${APP_X + APP_W}
-        V ${APP_Y + APP_H - 46}
-        Q ${APP_X + APP_W},${APP_Y + APP_H} ${APP_X + APP_W - 46},${APP_Y + APP_H}
-        H ${APP_X + 46}
-        Q ${APP_X},${APP_Y + APP_H} ${APP_X},${APP_Y + APP_H - 46}
-        Z" fill="black"/>
+      <path d="${cutoutPath}" fill="black"/>
     </mask>
   </defs>
 
   <!-- Hardware side buttons -->
-  <rect x="${PHONE_SHELL_X - 4}" y="${PHONE_SHELL_Y + 148}" width="4" height="46" rx="2" fill="#463E33"/>
-  <rect x="${PHONE_SHELL_X - 4}" y="${PHONE_SHELL_Y + 230}" width="4" height="82" rx="2" fill="#39332D"/>
-  <rect x="${PHONE_SHELL_X - 4}" y="${PHONE_SHELL_Y + 332}" width="4" height="82" rx="2" fill="#39332D"/>
-  <rect x="${PHONE_SHELL_X + PHONE_SHELL_W}" y="${PHONE_SHELL_Y + 266}" width="4" height="122" rx="2" fill="#463E33"/>
+  <rect x="${geom.shellX - 4}" y="${geom.shellY + 148}" width="4" height="46" rx="2" fill="#463E33"/>
+  <rect x="${geom.shellX - 4}" y="${geom.shellY + 230}" width="4" height="82" rx="2" fill="#39332D"/>
+  <rect x="${geom.shellX - 4}" y="${geom.shellY + 332}" width="4" height="82" rx="2" fill="#39332D"/>
+  <rect x="${geom.shellX + geom.shellW}" y="${geom.shellY + 266}" width="4" height="122" rx="2" fill="#463E33"/>
 
-  <!-- Beveled phone shell + Dynamic Island top bezel, masked around app viewport -->
+  <!-- Beveled phone shell masked around live viewport -->
   <g mask="url(#cutout)">
-    <rect x="${PHONE_SHELL_X}" y="${PHONE_SHELL_Y}" width="${PHONE_SHELL_W}" height="${PHONE_SHELL_H}" rx="58" ry="58" fill="url(#titanium)"/>
-    <!-- Single clean theme-matched top bezel strip for Dynamic Island ONLY -->
-    <path d="
-      M ${SCREEN_X + 48},${SCREEN_Y}
-      H ${SCREEN_X + SCREEN_W - 48}
-      Q ${SCREEN_X + SCREEN_W},${SCREEN_Y} ${SCREEN_X + SCREEN_W},${SCREEN_Y + 48}
-      V ${APP_Y}
-      H ${SCREEN_X}
-      V ${SCREEN_Y + 48}
-      Q ${SCREEN_X},${SCREEN_Y} ${SCREEN_X + 48},${SCREEN_Y}
-      Z" fill="${stripBg}"/>
-    <!-- Subtle hairline separating island bezel from app header -->
-    <line x1="${SCREEN_X}" y1="${APP_Y - 1}" x2="${SCREEN_X + SCREEN_W}" y2="${APP_Y - 1}" stroke="${stripDivider}" stroke-width="1"/>
+    <rect x="${geom.shellX}" y="${geom.shellY}" width="${geom.shellW}" height="${geom.shellH}" rx="58" ry="58" fill="url(#titanium)"/>
+    ${topStripHtml}
   </g>
 
   <!-- Outer champagne-gold specular rim -->
-  <rect x="${PHONE_SHELL_X + 0.75}" y="${PHONE_SHELL_Y + 0.75}" width="${PHONE_SHELL_W - 1.5}" height="${PHONE_SHELL_H - 1.5}" rx="57.25" ry="57.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+  <rect x="${geom.shellX + 0.75}" y="${geom.shellY + 0.75}" width="${geom.shellW - 1.5}" height="${geom.shellH - 1.5}" rx="57.25" ry="57.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
 
   <!-- Inner screen lip stroke -->
-  <rect x="${SCREEN_X}" y="${SCREEN_Y}" width="${SCREEN_W}" height="${ISLAND_H + APP_H}" rx="48" ry="48" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+  <rect x="${geom.screenX}" y="${geom.screenY}" width="${geom.screenW}" height="${geom.screenH}" rx="${cornerR}" ry="${cornerR}" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
 
-  <!-- Single clean Dynamic Island pill + optical lens -->
-  <rect x="${SCREEN_X + (SCREEN_W - 116) / 2}" y="${SCREEN_Y + 9}" width="116" height="26" rx="13" fill="#000000"/>
-  <rect x="${SCREEN_X + (SCREEN_W - 116) / 2 + 0.5}" y="${SCREEN_Y + 9.5}" width="115" height="25" rx="12.5" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-  <circle cx="${SCREEN_X + (SCREEN_W + 116) / 2 - 14}" cy="${SCREEN_Y + 22}" r="4.2" fill="url(#camLens)" stroke="rgba(255,255,255,0.14)" stroke-width="0.7"/>
+  <!-- Hardware Dynamic Island / camera notch -->
+  ${islandHtml}
 </svg>
 </body></html>`;
 }
@@ -661,8 +732,8 @@ with sync_playwright() as p:
         total = max(1, round(fps * dur))
         cmd = [
             ffmpeg_bin, "-y",
-            "-f", "image2pipe", "-vcodec", "png", "-r", str(fps), "-i", "-",
-            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "medium",
+            "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(fps), "-i", "-",
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "fast",
             "-t", f"{dur:.3f}", vj["mp4"]
         ]
         ff = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
@@ -672,7 +743,7 @@ with sync_playwright() as p:
         for i in range(total):
             t = i / fps
             page.evaluate(f"window.__setTime({t:.6f})")
-            ff.stdin.write(page.screenshot(type="png", animations="allow"))
+            ff.stdin.write(page.screenshot(type="jpeg", quality=96, animations="allow"))
         ff.stdin.close()
         err = ff.stderr.read().decode("utf-8", errors="replace")
         if ff.wait() != 0:
@@ -692,20 +763,25 @@ with sync_playwright() as p:
   });
 }
 
-function buildContactSheet({ pythonBin, ffmpegBin, mp4Path, sheetPath, totalDur, cueData, scenario, lang, fontCssPath }) {
+function buildContactSheet({ pythonBin, ffmpegBin, mp4Path, sheetPath, totalDur, cueData, scenario, lang, fontCssPath, fps }) {
   // 8 evenly-spaced meaningful frames across hook, live cues, and sting
   const liveStart = HOOK_DUR - XFADE_DUR;
   const liveDur = cueData.duration_s;
   const stingStart = liveStart + liveDur - XFADE_DUR;
+  const srcLabel = cueData.source === 'ios-simulator'
+    ? 'native iOS Simulator'
+    : cueData.source === 'android-emulator'
+      ? 'native Android Emulator (release AOT)'
+      : 'live https://web.mishkaah.org';
   const sampleSpecs = [
-    { t: 1.4, lbl: 'Hook · 01' },
+    { t: Math.min(1.0, HOOK_DUR * 0.58), lbl: 'Hook · 01' },
     { t: Math.min(totalDur - 0.5, liveStart + 0.9), lbl: 'Live · 02' },
     { t: Math.min(totalDur - 0.5, liveStart + liveDur * 0.22), lbl: 'Live · 03' },
     { t: Math.min(totalDur - 0.5, liveStart + liveDur * 0.42), lbl: 'Live · 04' },
     { t: Math.min(totalDur - 0.5, liveStart + liveDur * 0.62), lbl: 'Live · 05' },
     { t: Math.min(totalDur - 0.5, liveStart + liveDur * 0.80), lbl: 'Live · 06' },
     { t: Math.min(totalDur - 0.5, liveStart + liveDur * 0.95), lbl: 'Live · 07' },
-    { t: Math.max(0.5, stingStart + 1.8), lbl: 'Sting · 08' },
+    { t: Math.max(0.5, stingStart + Math.min(1.6, STING_DUR * 0.6)), lbl: 'Sting · 08' },
   ];
 
   const py = `
@@ -787,14 +863,14 @@ finally:
         font_css_path: fontCssPath,
         samples: sampleSpecs,
         title: `${scenario} · ${lang.toUpperCase()}`,
-        subtitle: `1080×1920 · ${totalDur.toFixed(1)}s · live https://web.mishkaah.org`,
+        subtitle: `1080×1920 · ${fps}fps · ${totalDur.toFixed(1)}s · ${srcLabel}`,
       })
     );
     child.stdin.end();
   });
 }
 
-async function renderOneScenario({ scenario, lang, fps, audio, outDir, skipRecord, url, ffmpegBin, pythonBin, emblem, slogans, fontCss }) {
+async function renderOneScenario({ scenario, lang, target, fps, audio, outDir, skipRecord, url, ffmpegBin, pythonBin, emblem, slogans, fontCss }) {
   const meta = SCENARIO_META[scenario]?.[lang];
   if (!meta) throw new Error(`Unknown scenario "${scenario}" for lang "${lang}"`);
   assertNoForbiddenPhrases(meta, `${scenario}:${lang}`);
@@ -806,18 +882,32 @@ async function renderOneScenario({ scenario, lang, fps, audio, outDir, skipRecor
 
   if (!skipRecord || !existsSync(appMp4) || !existsSync(cuesPath)) {
     mkdirSync(recDir, { recursive: true });
-    process.stdout.write(`\n[1/4] Recording live demo: ${scenario} (${lang}) ...\n`);
-    await runCmd(
-      pythonBin,
-      [RECORD_SCRIPT, '--scenario', scenario, '--lang', lang, '--out-dir', recDir, '--url', url],
-      `_record_live_demo.py (${scenario}:${lang})`
-    );
+    process.stdout.write(`\n[1/4] Recording ${target} live demo: ${scenario} (${lang}) ...\n`);
+    if (target === 'web') {
+      await runCmd(
+        pythonBin,
+        [RECORD_WEB_SCRIPT, '--scenario', scenario, '--lang', lang, '--out-dir', recDir, '--url', url],
+        `_record_live_demo.py (${scenario}:${lang})`
+      );
+    } else {
+      await runCmd(
+        pythonBin,
+        [RECORD_IOS_SCRIPT, '--scenario', scenario, '--lang', lang, '--out-dir', recDir, '--fps', String(fps)],
+        `_record_native_ios_demo.py (${scenario}:${lang})`
+      );
+    }
   } else {
     process.stdout.write(`\n[1/4] Reusing cached live recording: ${appMp4}\n`);
   }
 
   const cueData = JSON.parse(readFileSync(cuesPath, 'utf8'));
   assertNoForbiddenPhrases(cueData.cues, `cues ${scenario}:${lang}`);
+  const source = cueData.source || (target === 'web' ? 'web' : 'ios-simulator');
+  const geom = computePhoneGeometry({
+    source,
+    recW: Number(cueData.width) || (source === 'web' ? 786 : 1206),
+    recH: Number(cueData.height) || (source === 'web' ? 1704 : 2622),
+  });
   const liveDur = Number(cueData.duration_s);
   const cues = Array.isArray(cueData.cues) ? cueData.cues : [];
   const themeEvents = Array.isArray(cueData.theme_events) && cueData.theme_events.length > 0
@@ -829,7 +919,7 @@ async function renderOneScenario({ scenario, lang, fps, audio, outDir, skipRecor
   writeFileSync(fontCssPath, fontCss, 'utf8');
 
   try {
-    process.stdout.write(`[2/4] Rendering brand hook, sting, bezels & ${cues.length} cue callouts ...\n`);
+    process.stdout.write(`[2/4] Rendering brand hook (${HOOK_DUR}s), sting (${STING_DUR}s), ${source} bezels & ${cues.length} cue callouts ...\n`);
     const hookHtml = join(workDir, 'hook.html');
     const stingHtml = join(workDir, 'sting.html');
     const bgHtml = join(workDir, 'stage_bg.html');
@@ -838,9 +928,9 @@ async function renderOneScenario({ scenario, lang, fps, audio, outDir, skipRecor
 
     writeFileSync(hookHtml, buildHookHtml({ lang, meta, emblem, fontCss }), 'utf8');
     writeFileSync(stingHtml, buildStingHtml({ lang, slogan: slogans[lang], emblem, fontCss }), 'utf8');
-    writeFileSync(bgHtml, buildStageBgHtml(fontCss), 'utf8');
-    writeFileSync(bezelLightHtml, buildBezelOverlayHtml('light'), 'utf8');
-    writeFileSync(bezelDarkHtml, buildBezelOverlayHtml('dark'), 'utf8');
+    writeFileSync(bgHtml, buildStageBgHtml(fontCss, geom), 'utf8');
+    writeFileSync(bezelLightHtml, buildBezelOverlayHtml('light', geom), 'utf8');
+    writeFileSync(bezelDarkHtml, buildBezelOverlayHtml('dark', geom), 'utf8');
 
     const stageBgPng = join(workDir, 'stage_bg.png');
     const bezelLightPng = join(workDir, 'bezel_light.png');
@@ -872,9 +962,8 @@ async function renderOneScenario({ scenario, lang, fps, audio, outDir, skipRecor
       ],
     });
 
-    process.stdout.write(`[3/4] Compositing live showcase + transitions via FFmpeg ...\n`);
+    process.stdout.write(`[3/4] Compositing ${fps}fps live showcase + animated gold progress bar via FFmpeg ...\n`);
     const showcaseMp4 = join(workDir, 'showcase.mp4');
-    // Build FFmpeg filter_complex for the live showcase segment (duration = liveDur)
     // Inputs: 0=stage_bg, 1=app_recording, 2=bezel_light, 3=bezel_dark, 4..=callout_i
     const scArgs = [
       '-y',
@@ -888,15 +977,15 @@ async function renderOneScenario({ scenario, lang, fps, audio, outDir, skipRecor
     }
 
     const filters = [];
-    // Scale live app recording cleanly with lanczos to exact 486x1054 viewport
-    filters.push(`[1:v]fps=${fps},scale=${APP_W}:${APP_H}:flags=lanczos,format=rgba,trim=0:${liveDur.toFixed(3)},setpts=PTS-STARTPTS[app]`);
+    // Scale live app recording cleanly with lanczos to exact phone viewport
+    filters.push(`[1:v]fps=${fps},scale=${geom.appW}:${geom.appH}:flags=lanczos,format=rgba,trim=0:${liveDur.toFixed(3)},setpts=PTS-STARTPTS[app]`);
     filters.push(`[0:v]fps=${fps},format=rgba[bg]`);
-    filters.push(`[bg][app]overlay=${APP_X}:${APP_Y}:shortest=1[v_app]`);
+    filters.push(`[bg][app]overlay=${geom.appX}:${geom.appY}:shortest=1[v_app]`);
 
     // Determine bezel theme (light -> dark morph support if theme_events switches mid-video)
     const initialTheme = themeEvents[0]?.theme === 'dark' ? 'dark' : 'light';
     const switchEv = themeEvents.find((e) => e.t > 0.2 && e.theme !== initialTheme);
-    if (switchEv) {
+    if (switchEv && !geom.isNative) {
       const baseIdx = initialTheme === 'dark' ? 3 : 2;
       const nextIdx = initialTheme === 'dark' ? 2 : 3;
       const st = Math.max(0.1, Number(switchEv.t));
@@ -910,14 +999,26 @@ async function renderOneScenario({ scenario, lang, fps, audio, outDir, skipRecor
       filters.push(`[v_app][bz_base]overlay=0:0:shortest=1[v_bz]`);
     }
 
-    // Overlay animated callouts strictly synchronized to cue_points.json timestamps
-    let cur = 'v_bz';
+    // Animated champagne-gold progress bar moving cleanly across top track (x=96..984, y=184)
+    const progW = 888;
+    const isAr = lang === 'ar';
+    const progExpr = isAr
+      ? `${progW}-${progW}*min(1,t/${liveDur.toFixed(3)})`
+      : `-${progW}+${progW}*min(1,t/${liveDur.toFixed(3)})`;
+    filters.push(`color=c=0x000000@0.0:s=${progW}x3:r=${fps}:d=${liveDur.toFixed(3)},format=rgba[ptrack]`);
+    filters.push(`color=c=0xDFC48A@0.92:s=${progW}x3:r=${fps}:d=${liveDur.toFixed(3)},format=rgba[pbar]`);
+    filters.push(`[ptrack][pbar]overlay=x='${progExpr}':y=0:eval=frame[panim]`);
+    filters.push(`[v_bz][panim]overlay=96:184:shortest=1[v_pb]`);
+
+    // Overlay animated callouts strictly synchronized to cue_points.json timestamps (zero overlap!)
+    let cur = 'v_pb';
     for (let i = 0; i < cues.length; i++) {
       const inpIdx = 4 + i;
-      const tStart = Math.max(0.0, Number(cues[i].t));
-      const tEnd = i < cues.length - 1 ? Math.max(tStart + 0.5, Number(cues[i + 1].t)) : liveDur;
-      const fadeInD = Math.min(0.32, (tEnd - tStart) * 0.25);
-      const fadeOutD = i < cues.length - 1 ? Math.min(0.28, (tEnd - tStart) * 0.22) : 0.25;
+      const tStart = Math.max(0.0, Number(cues[i].t) + (i === 0 ? 0.0 : 0.06));
+      const rawEnd = i < cues.length - 1 ? Math.max(tStart + 0.5, Number(cues[i + 1].t) - 0.06) : liveDur;
+      const tEnd = Math.min(liveDur, rawEnd);
+      const fadeInD = Math.min(0.24, (tEnd - tStart) * 0.22);
+      const fadeOutD = i < cues.length - 1 ? Math.min(0.22, (tEnd - tStart) * 0.20) : 0.22;
       const lbl = `c${i}`;
       const nextV = `v_c${i}`;
       filters.push(
@@ -993,13 +1094,14 @@ async function renderOneScenario({ scenario, lang, fps, audio, outDir, skipRecor
       scenario,
       lang,
       fontCssPath,
+      fps,
     });
 
     const sizeMb = (statSync(finalMp4).size / (1024 * 1024)).toFixed(2);
     const sheetKb = (statSync(sheetPng).size / 1024).toFixed(1);
-    process.stdout.write(`DONE: ${finalMp4} (${sizeMb} MB, ${totalDur.toFixed(2)}s)\n`);
+    process.stdout.write(`DONE: ${finalMp4} (${sizeMb} MB, ${totalDur.toFixed(2)}s, ${fps}fps, ${source})\n`);
     process.stdout.write(`SHEET: ${sheetPng} (${sheetKb} KB)\n`);
-    return { scenario, lang, finalMp4, sheetPng, totalDur, sizeMb };
+    return { scenario, lang, finalMp4, sheetPng, totalDur, sizeMb, fps, source };
   } finally {
     rmSync(workDir, { recursive: true, force: true });
   }
@@ -1009,7 +1111,8 @@ function parseArgs(argv) {
   const args = {
     scenario: '',
     lang: 'ar',
-    fps: 30,
+    target: 'ios',
+    fps: null,
     audio: '',
     outDir: DEFAULT_OUT_DIR,
     url: 'https://web.mishkaah.org',
@@ -1022,6 +1125,7 @@ function parseArgs(argv) {
     switch (tok) {
       case '--scenario': args.scenario = next(); break;
       case '--lang': args.lang = next().toLowerCase(); break;
+      case '--target': args.target = next().toLowerCase(); break;
       case '--fps': args.fps = Number(next()); break;
       case '--audio': args.audio = resolve(next()); break;
       case '--out-dir': args.outDir = resolve(next()); break;
@@ -1032,6 +1136,9 @@ function parseArgs(argv) {
       default: break;
     }
   }
+  if (args.fps == null || !Number.isFinite(args.fps) || args.fps <= 0) {
+    args.fps = args.target === 'web' ? 30 : 60;
+  }
   return args;
 }
 
@@ -1039,7 +1146,7 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.help || !args.scenario) {
     process.stdout.write(
-      `Usage: node generate_live_reel.mjs --scenario <name|all> [--lang ar|en] [--fps 30] [--audio <path>] [--out-dir <dir>] [--skip-record] [--url <url>]\n` +
+      `Usage: node generate_live_reel.mjs --scenario <name|all> [--lang ar|en] [--target ios|web] [--fps 60|30] [--audio <path>] [--out-dir <dir>] [--skip-record] [--url <url>]\n` +
       `Scenarios: ${Object.keys(SCENARIO_META).join(', ')}\n`
     );
     if (!args.help) process.exitCode = 1;
@@ -1047,6 +1154,9 @@ async function main() {
   }
   if (args.lang !== 'ar' && args.lang !== 'en') {
     throw new Error(`Invalid --lang "${args.lang}". Must be "ar" or "en".`);
+  }
+  if (args.target !== 'ios' && args.target !== 'web') {
+    throw new Error(`Invalid --target "${args.target}". Must be "ios" or "web".`);
   }
   if (args.audio && !existsSync(args.audio)) {
     throw new Error(`Audio file not found: ${args.audio}`);
@@ -1066,6 +1176,7 @@ async function main() {
     await renderOneScenario({
       scenario,
       lang: args.lang,
+      target: args.target,
       fps: args.fps,
       audio: args.audio,
       outDir: args.outDir,
