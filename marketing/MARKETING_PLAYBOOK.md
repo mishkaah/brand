@@ -231,6 +231,58 @@ Honest operational split between what runs deterministically inside this reposit
 | **X (Twitter) publishing** | **Requires Owner Action / External Credentials** | Manual posting, Buffer/Typefully, or X API | X API **Basic tier is paid (USD 200/mo)**; Free tier has strict write-only limits and fragile app reviews. **Recommendation:** Keep X manual (copy from `content_queue.json` + attach rendered `1200×675` PNG) or use a low-cost scheduler like Buffer until stable launch. |
 | **Instagram & Threads publishing** | **Requires Owner Action / External Credentials** | Meta Business Suite (manual) or Meta Graph API | Programmatic API requires a **Meta Business Account**, Facebook Page linkage, Meta App Review, and long-lived Graph API tokens. **Recommendation:** Upload rendered `1080×1350` PNGs manually via Meta Business Suite (5 min/week). |
 | **YouTube Shorts & TikTok uploads** | **Requires Owner Action / External Credentials** | YouTube Studio / TikTok Studio (manual) | Requires channel creation, OAuth verification (YouTube Data API audits unverified apps to private-only uploads), and authentic screen-recorded clips. |
-| **Recording screen-demo video clips** | **Manual Owner Action** | macOS Screen Recording / QuickTime / iOS Simulator | Real, unhurried human touch/scroll timing makes Mishkaah's spring motion and typography shine far better than robotic scripts. |
+| **Live screen-demo reels (`9:16` `1080×1920`)** | **Automated today** | `brand/marketing/scripts/generate_live_reel.mjs` | Orchestrates deterministic live app capture and composited vertical video packaging across 5 flagship scenarios; optional manual recording remains available via QuickTime / iOS Simulator. |
 | **Google Search Console & Bing Webmaster verification** | **Manual Owner Action** | Cloudflare DNS + GSC / Bing dashboards | One-time owner DNS `TXT` verification on `mishkaah.org` and submission of `https://mishkaah.org/sitemap.xml`. |
 | **Waitlist Stable-Launch Email Blast** | **Manual Owner Action** (Phase 4 only) | Resend / Postmark / Cloudflare Email Routing | Requires verified sending domain (`DKIM`/`SPF`/`DMARC` on `mishkaah.org`) and explicit owner trigger when Stable launches. |
+
+---
+
+## 6. Asset Production Catalog & Live Reel Pipeline
+
+### 6.1 Complete 10-Post Static Promo Card Catalog
+
+Every post in `brand/marketing/content_queue.json` carries full bilingual AR + EN copy and renders cleanly offline via `brand/marketing/scripts/generate_promo_card.mjs` (Brand System v2.4 standalone Arch Niche Emblem, canonical slogans, strict monolingual mode).
+
+| # | Slug (`id`) | Layout | Screen / Mode | Rendered Languages | Output Sizes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | `hadith-riwayat-isnad` | `device_hero` | `library` (light) | AR | `1080×1350`, `1200×675` |
+| 2 | `unified-library-60-books` | `device_hero` | `library` (dark) | AR + EN | `1080×1350`, `1200×675` |
+| 3 | `bilingual-fast-search` | `comparison_split` | `search` (dark) + `en/search-light.webp` | AR + EN | `1080×1350`, `1200×675` |
+| 4 | `tahajjud-zoom-8-riwayat` | `device_hero` | `mushaf` (light) | AR | `1080×1350`, `1200×675` |
+| 5 | `zero-login-sync-links` | `device_hero` | `home` (dark) | AR | `1080×1350`, `1200×675` |
+| 6 | `mishkaah-covenant-privacy` | `editorial_quote` | Typographic poster (no phone) | AR | `1080×1350`, `1200×675` |
+| 7 | `linked-verse-study-context` | `device_hero` | `mushaf` (dark) | AR + EN | `1080×1350`, `1200×675` |
+| 8 | `hisn-adhkar-daily-sources` | `device_hero` | `adhkar` (light) | AR + EN | `1080×1350`, `1200×675` |
+| 9 | `khatma-hifz-multi-profiles` | `device_hero` | `home` (light) | AR + EN | `1080×1350`, `1200×675` |
+| 10 | `mushaf-customization-themes` | `comparison_split` | `mushaf` (dark) + `mushaf-light.webp` | AR + EN | `1080×1350`, `1200×675` |
+
+> **On-demand EN renders:** Posts #1, #4, #5, and #6 already include complete English copy in `content_queue.json` and can be rendered anytime with `--lang en` (e.g., `node scripts/generate_promo_card.mjs --id hadith-riwayat-isnad --format both --lang en`).
+
+### 6.2 Live Demo Reel Pipeline (`generate_live_reel.mjs`)
+
+For authentic, high-trust vertical demos (`9:16`, `1080×1920`) showcasing real in-app interactions, use `brand/marketing/scripts/generate_live_reel.mjs`:
+
+```bash
+node scripts/generate_live_reel.mjs --scenario <name|all> [--lang ar|en] [--fps 30] [--audio <path>] [--out-dir <dir>] [--skip-record]
+```
+
+| Flag | Purpose | Default / Options |
+| :--- | :--- | :--- |
+| `--scenario <name\|all>` | Select one flagship scenario or render all 5 scenarios | Required scenario slug or `all` |
+| `--lang ar\|en` | Select monolingual caption & chrome language | `ar` (or `en`) |
+| `--fps 30` | Target frame rate for capture and output encode | `30` |
+| `--audio <path>` | Optional ambient audio track to mux into the reel | Silent if omitted |
+| `--out-dir <dir>` | Custom output directory for rendered MP4s & contact sheets | `brand/marketing/output/reels/` |
+| `--skip-record` | Reuse previously recorded raw frames and re-composite only | Disabled by default |
+
+**Flagship 5-Live-Reel Index:**
+
+| # | Scenario Slug | Showcase Focus | Format & Target Channels |
+| :--- | :--- | :--- | :--- |
+| 1 | `live-search-mastery` | Bilingual Arabic/English instant search, direct Surah/Ayah jumps, and root concordance | `1080×1920` (`9:16`) · Shorts, Reels, Telegram |
+| 2 | `live-mushaf-customization` | Dual light/dark themes, 4 palettes, script selection, and page chrome customization | `1080×1920` (`9:16`) · Shorts, Reels, Telegram |
+| 3 | `live-khatma-hifz-contexts` | Switching between independent Khatma & Hifz profiles and tracking live progress | `1080×1920` (`9:16`) · Shorts, Reels, Telegram |
+| 4 | `live-hadith-library-isnad` | Browsing the unified library, opening Hadith collections, and folding/unfolding Isnad chains | `1080×1920` (`9:16`) · Shorts, Reels, Telegram |
+| 5 | `live-adhkar-daily-ritual` | Separate Morning & Evening Adhkar counters, Mushaf script consistency, and Hadith sources | `1080×1920` (`9:16`) · Shorts, Reels, Telegram |
+
+> **Editorial reminder:** Never start a live reel with a logo slate or title card. Open directly on the first real interaction (`0–2s`) and verify rendered frames against the contact sheet before sharing.

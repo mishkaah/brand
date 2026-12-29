@@ -265,7 +265,7 @@
         "headline_ar": "اضغط على أي آية..\nيتّضح المعنى والسياق",
         "headline_en": "Tap any verse. Context rises beneath it.",
         "subline_ar": "ابن كثير والسعدي مدمجان، مع سياق النزول وعدسة الكلمة.",
-        "subline_en": "Built-in Tafseer, revelation context, and instant word meanings.",
+        "subline_en": "Built-in Tafseer, revelation context, and Word Lens.",
         "highlight_metric_ar": "بلا تنزيل · حفظٌ بالمصدر",
         "highlight_metric_en": "Offline · Sourced Notes",
         "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
@@ -404,6 +404,92 @@
         "app/apps/mishkaah/lib/features/adhkar/adhkar_virtues_catalog.dart",
         "app/apps/mishkaah/CHANGELOG.md",
         "landing/src/i18n/copy.ts"
+      ]
+    },
+    {
+      "id": "khatma-hifz-multi-profiles",
+      "status": "draft",
+      "channel": "telegram_x_instagram",
+      "scheduled_phase": "phase_1_closed_preview",
+      "pillar": "khatma_hifz",
+      "visual_card": {
+        "layout": "device_hero",
+        "screen_id": "home",
+        "screen_theme": "light",
+        "kicker_ar": "الختمات والحفظ",
+        "kicker_en": "KHATMA & HIFZ",
+        "headline_ar": "ختماتك وحفظك..\nكلٌّ في مساره المستقل",
+        "headline_en": "Every Khatma & Hifz.\nIts own quiet track.",
+        "subline_ar": "بدّل بين الختمة والحفظ بلمسة، وتابع تقدّمك دون تداخل.",
+        "subline_en": "Switch between recitation and Hifz plans in one tap.",
+        "highlight_metric_ar": "ملفات متعدّدة · تقدّم مستقل",
+        "highlight_metric_en": "Multiple Profiles · Live Progress",
+        "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
+        "footer_url": "web.mishkaah.org"
+      },
+      "body_ar": "تقرأ ورد ختمتك صباحاً، وتراجع موضع حفظك عصراً، وتفتح سورةً لتعليم أبنائك مساءً — وفي كل مرةٍ تضيع العلامة بين هذه المسارات فيتوقّف أحدها على حساب الآخر.\n\nفي مِشْكَاة، تبقى ختمة التلاوة وملفات الحفظ لكلٍّ منها مساره وعلامته ونسبة تقدّمه المستقلة: بدّل بينها من الرئيسية بلمسة واحدة، ليعود بك زرّ «متابعة القراءة» إلى آخر سطرٍ وقفت عنده بالضبط — بلا حسابٍ ولا إعلانات.\n\nجرّبها الآن عبر الويب: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
+      "body_en": "You read your daily Khatma in the morning, revise your memorization in the afternoon, and open another Surah with family at night—and one shared bookmark keeps wiping out the other two.\n\nIn Mishkaah, every Khatma plan and Hifz profile tracks its own bookmark, page, and live progress independently. Switch right from Home in one tap, and Continue Reading returns you to the exact last line—no account, no ads.\n\nOpen the web preview at https://web.mishkaah.org · Mobile apps are in closed preview (@mishkaah_org).",
+      "variants": {
+        "telegram_ar": "<b>ختمة التلاوة صباحاً، ومراجعة الحفظ عصراً، وقراءة سورةٍ أخرى مساءً.. فتضيع علامتك بين المسارات.</b>\n\nفي <b>مِشْكَاة</b> لكل ختمةٍ وملف حفظٍ مساره وعلامته وتقدّمه المستقل: بدّل بينها من الرئيسية بلمسة واحدة، ويعيدك زرّ «متابعة القراءة» إلى آخر موضعٍ توقّفت عنده — بلا حساباتٍ ولا إعلانات.\n\nافتح نسخة الويب الآن: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · <a href=\"https://mishkaah.org\">قائمة الإصدار المستقر</a>",
+        "x_ar": "ختمة التلاوة، ومراجعة الحفظ، وقراءة التعليم — لماذا تضيع العلامة بينها في تطبيق واحد؟\n\nفي مِشْكَاة: لكل ختمة وملف حفظ مساره وتقدّمه المستقل، مع تبديل فوري من الرئيسية وعودة دقيقة لآخر سطر.\n\nhttps://web.mishkaah.org · @mishkaah_org",
+        "x_en": "Your daily Khatma, Hifz revision, and evening recitation shouldn't fight over one bookmark.\n\nMishkaah gives every Khatma & Hifz profile its own live progress and page—switch in one tap from Home.\n\nhttps://web.mishkaah.org",
+        "instagram_ar": "ختماتك وحفظك.. كلٌّ في مساره المستقل.\n\nبدّل بين ختمة التلاوة ومسارات الحفظ من الرئيسية بلمسة واحدة، وتابع تقدّمك دون تداخل وبلا حساب.\n\nمتاح الآن عبر الويب: web.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_en": "Give every Khatma plan and Hifz profile its own independent bookmark and live progress—switch right from Home in one tap.\n\nweb.mishkaah.org · Mobile in closed preview."
+      },
+      "verified_fact_source": [
+        "app/apps/mishkaah/lib/features/home/widgets/home_khatma_card.dart",
+        "app/apps/mishkaah/lib/features/khatma/khatma_screen.dart",
+        "app/apps/mishkaah/lib/features/hifz/hifz_providers.dart",
+        "app/apps/mishkaah/CHANGELOG.md"
+      ]
+    },
+    {
+      "id": "mushaf-customization-themes",
+      "status": "draft",
+      "channel": "telegram_x_instagram",
+      "scheduled_phase": "phase_1_closed_preview",
+      "pillar": "mushaf_customization",
+      "visual_card": {
+        "layout": "comparison_split",
+        "screen_id": "mushaf",
+        "screen_theme": "dark",
+        "primary_label": "الوضع الداكن · ليلي",
+        "primary_label_ar": "الوضع الداكن · ليلي",
+        "primary_label_en": "Dark Mode · Night",
+        "secondary_screen": {
+          "path": "mushaf-light.webp",
+          "label": "الوضع الفاتح · نهاري",
+          "label_ar": "الوضع الفاتح · نهاري",
+          "label_en": "Light Mode · Day",
+          "theme": "light"
+        },
+        "kicker_ar": "تخصيص المصحف",
+        "kicker_en": "MUSHAF THEMES",
+        "headline_ar": "مصحفٌ يرتاح له بصرك..\nليلاً ونهاراً",
+        "headline_en": "Tuned to your eyes.\nDay and night.",
+        "subline_ar": "٤ لوحات لونية بالفاتح والداكن، مع ٦ خطوط أصيلة وتخصيص أطراف الصفحة.",
+        "subline_en": "4 dual light/dark palettes, 6 classic scripts, and customizable page chrome.",
+        "highlight_metric_ar": "٤ مظاهر مزدوجة · ٦ خطوط أصيلة",
+        "highlight_metric_en": "4 Dual Palettes · 6 Classic Scripts",
+        "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
+        "footer_url": "web.mishkaah.org"
+      },
+      "body_ar": "القراءة بعد الفجر تحت ضوء الصباح تختلف عن القراءة قبل النوم في غرفة معتمة — ومع ذلك تجبرك كثير من التطبيقات على لونٍ واحد وخطٍّ واحد وتزاحمٍ حول الآيات لا تحتاجه.\n\nفي مِشْكَاة، تختار المظهر الذي يريح عينيك من ٤ لوحات لونية (دافئ، ذهبي، بنفسجي، أحادي) لكلٍّ منها نسخة فاتحة وداكنة، مع ٦ خطوط عربية أصيلة و٤ أشكال لفاصل الآية تشمل الرمز العثماني، وتخصيص خانات رأس الصفحة وتذييلها أو عرض صفحتين متقابلتين.\n\nافتح المصحف الآن عبر الويب: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
+      "body_en": "Reading at Fajr in bright daylight feels nothing like reading before sleep in a dim room—yet most Quran apps lock you into one harsh palette, one script, and cluttered page chrome.\n\nMishkaah pairs 4 curated palettes (Warm, Golden, Obsidian Purple, Monochrome) with dedicated Light and Dark modes, 6 authentic Arabic scripts, 4 ayah-end symbols including the true Uthmani rosette, customizable header/footer slots, and single or two-page spread layouts.\n\nOpen the Mushaf at https://web.mishkaah.org · Mobile apps are in closed preview (@mishkaah_org).",
+      "variants": {
+        "telegram_ar": "<b>القراءة في ضوء الفجر تختلف عن القراءة في ظلمة الليل.. ومع ذلك تجبرك أغلب التطبيقات على شكلٍ واحد.</b>\n\nفي مصحف <b>مِشْكَاة</b> تختار بين ٤ لوحات لونية (دافئ، ذهبي، بنفسجي، أحادي) بنسختين فاتحة وداكنة، مع ٦ خطوط عربية أصيلة، و٤ أشكال لفاصل الآية، وتخصيص رأس الصفحة وتذييلها بـ ٥ تخطيطات جاهزة.\n\nافتح المصحف الآن: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · <a href=\"https://mishkaah.org\">قائمة الإصدار المستقر</a>",
+        "x_ar": "قراءتك تحت ضوء الفجر تختلف عن قراءتك قبل النوم.\n\nفي مصحف مِشْكَاة: ٤ لوحات لونية بالفاتح والداكن، و٦ خطوط أصيلة، و٤ فواصل للآيات، وتخصيص كامل لأطراف الصفحة أو وضع صفحتين متقابلتين.\n\nhttps://web.mishkaah.org · @mishkaah_org",
+        "x_en": "Fajr light and midnight study deserve different pages.\n\nMishkaah's Mushaf offers 4 dual light/dark palettes, 6 authentic Arabic scripts, 4 ayah-end symbols, and customizable page chrome.\n\nhttps://web.mishkaah.org",
+        "instagram_ar": "مصحفٌ يرتاح له بصرك.. ليلاً ونهاراً.\n\n٤ لوحات لونية بنسختين فاتحة وداكنة، مع ٦ خطوط عربية أصيلة وتخصيص أطراف الصفحة وعرض صفحتين متقابلتين.\n\nمتاح الآن عبر الويب: web.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_en": "4 curated dual light/dark palettes, 6 authentic Arabic scripts, Uthmani ayah rosettes, and customizable header/footer slots.\n\nweb.mishkaah.org · Mobile in closed preview."
+      },
+      "verified_fact_source": [
+        "app/apps/mishkaah/CHANGELOG.md",
+        "landing/src/i18n/copy.ts",
+        "landing/public/screens/mushaf-dark.webp",
+        "landing/public/screens/mushaf-light.webp"
       ]
     }
   ]

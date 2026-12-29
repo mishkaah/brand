@@ -4,4 +4,5 @@ node_modules/
 dist/
 .cache/
 marketing/output/reels/*.mp4
+marketing/output/reels/_recordings/
 
