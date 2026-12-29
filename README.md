@@ -9,7 +9,7 @@
 ### **نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون**
 ### **Preserved Text. Trusted Knowledge.**
 
-[![Brand Status](https://img.shields.io/badge/Brand-System%20v2.2-C8A96A?style=flat-square)](./docs/brand-guidelines.md)
+[![Brand Status](https://img.shields.io/badge/Brand-System%20v2.3-C8A96A?style=flat-square)](./docs/brand-guidelines.md)
 [![Design Tokens](https://img.shields.io/badge/Tokens-CSS%20%7C%20TS%20%7C%20Dart-09090B?style=flat-square)](./tokens/README.md)
 [![License](https://img.shields.io/badge/License-CC%20BY--SA%204.0-F6F3EC?style=flat-square&logoColor=09090B)](https://creativecommons.org/licenses/by-sa/4.0/)
 
@@ -23,8 +23,12 @@ The **`mishkaah/brand`** repository maintains the official visual identity, vect
 
 The identity draws inspiration from the Verse of Light (*Ayat al-Nur*, Surah Al-Nur 24:35). The visual mark embodies an architectural niche (*mishkah*) housing classical Islamic learning through reverent, museum-grade Arabic calligraphy.
 
+- **Refined Arch Niche Emblem (`v2.3`)**: Clean concentric architectural *mishkah* niche with a tapering gradient rim and **no inner circle**, unified across App, Landing, Studio, and Favicons.
 - **Primary Calligraphic Mark**: The full name **مِشْكَاة** rendered in classical master *Diwan Thuluth* calligraphy. Used across all primary headers, documents, and standard surfaces.
 - **Secondary Monogram**: The initial letterform **مـ** (*Meem*) in *Diwan Thuluth*, engineered for compact spaces (<= 48px), favicons, and circular avatars.
+- **Bespoke Vector Icon Families**:
+  - **`MishkaahModuleNicheIcon`**: 4 Home doorway glyphs framed inside the architectural niche — open Mushaf on a *Rehal*, classical scholarly bookshelf, minimalist Brain Hifz icon, and *Hilal* crescent with lamp-spark.
+  - **`MishkaahNavIcon`**: 9-icon unified vector navigation family across mobile bottom bars, desktop navigation rails, and utility controls.
 
 ---
 
@@ -34,7 +38,7 @@ The identity draws inspiration from the Verse of Light (*Ayat al-Nur*, Surah Al-
 | :--- | :--- | :--- | :--- |
 | [**`logos/`**](./logos/README.md) | Primary Calligraphic Marks, Horizontal Lockups, and *Meem* Monograms | `.svg`, `.png`, `.webp` | [Logos Guide](./logos/README.md) |
 | [**`app-icons/`**](./app-icons/README.md) | iOS 18+ (Dark, Light, Tinted), Android Adaptive (Foreground, Monochrome, Backgrounds), Favicons | `.svg`, `.png`, `.ico` | [App Icons Guide](./app-icons/README.md) |
-| [**`banners/`**](./banners/README.md) | Social OpenGraph cards (1280×640), GitHub Org Hero (1600×500), 4 Repo Pillar Banners (1600×500) | `.svg`, `.png` | [Banners Guide](./banners/README.md) |
+| [**`banners/`**](./banners/README.md) | `1200×630` bilingual OG cards, Social OpenGraph cards (1280×640), GitHub Org Hero (1600×500), 4 Repo Pillar Banners (1600×500) | `.svg`, `.png` | [Banners Guide](./banners/README.md) |
 | [**`animations/`**](./animations/README.md) | Reveal & emergence motion: Animated SVGs, Lottie JSON, 60fps MP4/WebM videos (16:9, 9:16, 1:1) | `.svg`, `.lottie.json`, `.mp4`, `.webm` | [Animations Guide](./animations/README.md) |
 | [**`tokens/`**](./tokens/README.md) | Machine-readable color palettes, typography, motion curves, and generated CSS/TS/Dart bundles | `.json`, `.css`, `.ts`, `.dart` | [Tokens Guide](./tokens/README.md) |
 | [**`docs/`**](./docs/README.md) | Comprehensive identity manuals: Brand Guidelines, Typography, Color Systems, and Motion Specs | `.md`, `.pdf` | [Documentation](./docs/README.md) |
