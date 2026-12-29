@@ -4,12 +4,12 @@
 
 # Mishkaah Mobile Application Icons
 
-### **نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون**
-### **Preserved Text. Trusted Knowledge.**
+### **مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة**
+### **Your home for trusted Islamic knowledge**
 
 [![iOS 18 Ready](https://img.shields.io/badge/iOS%2018%2B-Dark%20%7C%20Light%20%7C%20Tinted-09090B?style=flat-square)](../docs/brand-guidelines.md)
 [![Android Adaptive](https://img.shields.io/badge/Android-Adaptive%20%26%20Monochrome-10B981?style=flat-square)](../tokens/README.md)
-[![Safe Zone](https://img.shields.io/badge/Safe%20Zone-R%20%3D%20244.7px%20%28Android%2066dp%29-C8A96A?style=flat-square)](../docs/brand-guidelines.md)
+[![Brand System](https://img.shields.io/badge/Arch%20Niche-v2.4%20(No%20Inner%20Circle)-C8A96A?style=flat-square)](../docs/brand-guidelines.md)
 
 </div>
 
@@ -27,14 +27,15 @@ The **`app-icons/`** directory provides launcher icons and web favicons for the 
 
 ---
 
-## Safe-Zone Geometry & Mathematical Invariants
+## Arch Niche Geometry & Safe-Zone Invariants (`v2.4`)
 
-Launcher icons operate under distinct physical constraints compared to document brandmarks:
+All launcher icons and web favicons ship the unified **Arch Niche Identity Symbol** with **strictly zero inner circles**:
 
-1. **Omission of Outer Celestial Orbit**: On document brandmarks, the hairline orbit ring (`r = 360`) conveys architectural containment. On application launcher icons, this ring is intentionally omitted. Mobile operating systems apply arbitrary masking shapes (iOS continuous squircle, Android circle, squircle, pebble, and rounded square). An outer hairline circle inevitably clips or produces awkward moire clashes with OS masks.
-2. **Optical Glyph Radius (`R = 244.7px`)**: The full sovereign calligraphic mark **مِشْكَاة** is scaled to an optical radius of `R = 244.7px` centered on the `1024×1024` canvas within the `66dp` safe zone (while the *Meem* monogram `مـ` is reserved for ultra-small `<= 32px` favicons, loaders, and compact badges).
-3. **Android Adaptive Safe Zone (`66dp / R = 312px`)**: Android adaptive icons require all critical visual content to remain within a centered `66dp` diameter circle on a `108dp` canvas (proportional to `R = 312px` on a `1024×1024` grid). Our optical radius of `244.7px` provides a generous safety buffer, guaranteeing that the sovereign calligraphic letterforms will never be clipped on any OEM launcher mask (Google Pixel, Samsung One UI, Xiaomi HyperOS, OnePlus OxygenOS).
-4. **Apple HIG Optical Margins**: The icon maintains balanced negative space matching Apple HIG grid standards, preventing visual crowding on iOS home screens and dock carousels.
+1. **Zero Inner Circular Rings**: Neither the hairline orbit ring nor any inner concentric circle appears inside launcher icons or favicons. Mobile OS masks (iOS continuous squircle, Android circle/squircle/pebble) frame the outer niche cleanly without moire clashes.
+2. **Full Calligraphy Everywhere (`م` Monogram Retired)**: Every icon — down to `favicon-48.png` and `favicon.ico` — carries the full *Diwan Thuluth* **مِشْكَاة** wordmark. The single-letter `"م"` (*Meem*) monogram is **deprecated** and never used.
+3. **iOS 18+ Nested Arch Niche (`[72, 952]`, `rBottom=184`)**: Opaque `1024×1024` sRGB PNG24 master with the warm niche gradient, top-center lamp glow, tapering inner-clipped rim, and full calligraphy hugging Apple's continuous squircle arc.
+4. **Android 13+ Adaptive Safe Zone (`[236, 788]`, `rBottom=144`)**: Centered inside the `66dp` circular safe zone (`r = 341px` on `1024×1024`; outer niche corner max radius `330.7px < 341.3px`), ensuring zero clipping across Google Pixel, Samsung One UI, Xiaomi HyperOS, and OnePlus launchers.
+5. **Standalone Web Favicon (`512×512` viewBox)**: Transparent-exterior canonical contour `M 8,256 A 248,248 0 0 1 504,256 L 504,376 A 128,128 0 0 1 376,504 L 136,504 A 128,128 0 0 1 8,376 Z`, synced directly from `landing/public/brand/favicon.svg`.
 
 ---
 
@@ -42,13 +43,14 @@ Launcher icons operate under distinct physical constraints compared to document 
 
 | Variant | Target Platform | Canvas Size | Key Assets | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| **iOS Dark Mode** | iOS 18+, iPadOS, macOS | 1024×1024 | [`ios-dark.png`](./ios-dark.png), [`ios-dark.svg`](./ios-dark.svg) | Matte obsidian `#09090B` canvas with full sovereign Champagne Gold calligraphic mark |
-| **iOS Light Mode** | iOS 18+, iPadOS, macOS | 1024×1024 | [`ios-light.png`](./ios-light.png), [`ios-light.svg`](./ios-light.svg) | Warm alabaster `#F6F3EC` parchment canvas with full sovereign Umber Bronze calligraphic mark |
-| **iOS Tinted Mode** | iOS 18+ Customized Home | 1024×1024 | [`ios-tinted.png`](./ios-tinted.png), [`ios-tinted.svg`](./ios-tinted.svg) | Monochrome luminance-mapped alpha mask adapting to user tint selections |
-| **Android Foreground** | Android 13+ Adaptive | 1024×1024 | [`android-adaptive-foreground.svg`](./android-adaptive-foreground.svg), [`android-adaptive-foreground.png`](./android-adaptive-foreground.png) | Transparent vector layer containing the centered Champagne Gold sovereign calligraphic mark |
-| **Android Background (Dark)** | Android Adaptive Layer | 1024×1024 | [`android-adaptive-background-dark.svg`](./android-adaptive-background-dark.svg) | Solid matte obsidian `#09090B` background layer |
-| **Android Background (Light)** | Android Adaptive Layer | 1024×1024 | [`android-adaptive-background-light.svg`](./android-adaptive-background-light.svg) | Solid warm alabaster `#F6F3EC` background layer |
-| **Favicons & Web Touch** | Web Browsers, PWAs | Variable | [`favicon.svg`](./favicon.svg), [`apple-touch-icon.png`](./apple-touch-icon.png) | Vector SVG favicon for high-DPI browser tabs and Safari pinned tabs |
+| **iOS Dark Mode** | iOS 18+, iPadOS, macOS | 1024×1024 | [`ios-dark.png`](./ios-dark.png), [`ios-dark.svg`](./ios-dark.svg) | Obsidian `#09090B` canvas with dark Arch Niche, gold rim, and `مِشْكَاة` calligraphy |
+| **iOS Light Mode** | iOS 18+, iPadOS, macOS | 1024×1024 | [`ios-light.png`](./ios-light.png), [`ios-light.svg`](./ios-light.svg) | Warm alabaster `#F6F3EC` canvas with alabaster Arch Niche and Umber Bronze calligraphy |
+| **iOS Tinted Mode** | iOS 18+ Customized Home | 1024×1024 | [`ios-tinted.png`](./ios-tinted.png), [`ios-tinted.svg`](./ios-tinted.svg) | Pure `#000000` canvas with crisp `#FFFFFF` Arch Niche outline and calligraphy silhouette |
+| **Android Foreground** | Android 13+ Adaptive | 1024×1024 | [`android-adaptive-foreground.svg`](./android-adaptive-foreground.svg), [`android-adaptive-foreground.png`](./android-adaptive-foreground.png) | Transparent layer with nested dark Arch Niche inside `66dp` safe zone |
+| **Android Monochrome** | Android 13+ Themed | 1024×1024 | [`android-adaptive-monochrome.svg`](./android-adaptive-monochrome.svg), [`android-adaptive-monochrome.png`](./android-adaptive-monochrome.png) | Transparent `#FFFFFF` Arch Niche silhouette for Material You themed icons |
+| **Android Background (Dark)** | Android Adaptive Layer | 1024×1024 | [`android-adaptive-background-dark.svg`](./android-adaptive-background-dark.svg), [`android-adaptive-background-dark.png`](./android-adaptive-background-dark.png) | Subtle radial dark obsidian background (`#1A1712` → `#09090B`) |
+| **Android Background (Light)** | Android Adaptive Layer | 1024×1024 | [`android-adaptive-background-light.svg`](./android-adaptive-background-light.svg), [`android-adaptive-background-light.png`](./android-adaptive-background-light.png) | Subtle radial warm alabaster background (`#F8F3E8` → `#ECE4D3`) |
+| **Favicons & Web Touch** | Web Browsers, PWAs | Variable | [`favicon.svg`](./favicon.svg), [`favicon.png`](./favicon.png), [`favicon-48.png`](./favicon-48.png), [`favicon.ico`](./favicon.ico), [`apple-touch-icon.png`](./apple-touch-icon.png) | Canonical shipped v2.4 Arch Niche favicons synced from `landing/public/` |
 
 ---
 

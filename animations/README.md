@@ -4,8 +4,8 @@
 
 # Mishkaah Motion & Animation Suite
 
-### **نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون**
-### **Preserved Text. Trusted Knowledge.**
+### **مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة**
+### **Your home for trusted Islamic knowledge**
 
 [![Motion Specification](https://img.shields.io/badge/Motion-Choreographed%20Bezier-C8A96A?style=flat-square)](../tokens/README.md)
 [![Framerate](https://img.shields.io/badge/Framerate-60%20FPS-09090B?style=flat-square)](../docs/motion-and-animation-spec.md)

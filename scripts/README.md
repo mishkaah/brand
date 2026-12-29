@@ -4,8 +4,8 @@
 
 # Mishkaah Brand Automation & Build Scripts
 
-### **نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون**
-### **Preserved Text. Trusted Knowledge.**
+### **مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة**
+### **Your home for trusted Islamic knowledge**
 
 [![Runtime](https://img.shields.io/badge/Runtime-Bun%201.0%2B-09090B?style=flat-square)](https://bun.sh)
 [![Build Target](https://img.shields.io/badge/Targets-CSS%20%7C%20TS%20%7C%20Dart-C8A96A?style=flat-square)](../tokens/README.md)

@@ -1,6 +1,6 @@
 {
   "name": "@mishkaah/brand",
-  "version": "2.2.0",
+  "version": "2.4.0",
   "description": "Visual identity, vector marks, mobile app icons, design tokens, and motion system for the Mishkaah Open Islamic Corpus",
   "type": "module",
   "scripts": {

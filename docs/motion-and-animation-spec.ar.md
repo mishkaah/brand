@@ -4,8 +4,8 @@
 
 # معايير فيزياء الحركة وتصميم الرسوم لمِشْكَاة
 
-### **نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون**
-### **Preserved Text. Trusted Knowledge.**
+### **مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة**
+### **Your home for trusted Islamic knowledge**
 
 [![معدل الإطارات](https://img.shields.io/badge/معدل%20الإطارات-60%20إطار%20ثابت-09090B?style=flat-square)](../animations/README.ar.md)
 [![نموذج التوقيت](https://img.shields.io/badge/المشهد-الظهور%20المهيب%20(4%20مراحل)-C8A96A?style=flat-square)](../tokens/motion.json)

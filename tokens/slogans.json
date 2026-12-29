@@ -1,35 +1,35 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "Mishkaah Design Tokens - Slogans",
-  "version": "1.0.0",
+  "version": "2.4.0",
   "master": {
-    "ar": "نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون",
-    "en": "Preserved Text. Trusted Knowledge."
+    "ar": "مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة",
+    "en": "Your home for trusted Islamic knowledge"
   },
   "pillars": {
     "corpus": {
       "titleAr": "مُدَوَّنَةُ مِشْكَاة",
       "titleEn": "MISHKAAH CORPUS",
-      "ar": "نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون",
-      "en": "Preserved Text. Trusted Knowledge."
+      "ar": "مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة",
+      "en": "Your home for trusted Islamic knowledge"
     },
     "app": {
       "titleAr": "تَطْبِيقَاتُ مِشْكَاة",
       "titleEn": "MISHKAAH READER",
-      "ar": "نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون",
-      "en": "Preserved Text. Trusted Knowledge."
+      "ar": "مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة",
+      "en": "Your home for trusted Islamic knowledge"
     },
     "core": {
       "titleAr": "نَوَاةُ مِشْكَاة",
       "titleEn": "MISHKAAH CORE",
-      "ar": "نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون",
-      "en": "Preserved Text. Trusted Knowledge."
+      "ar": "مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة",
+      "en": "Your home for trusted Islamic knowledge"
     },
     "sdk": {
       "titleAr": "حُزْمَةُ مِشْكَاة",
       "titleEn": "MISHKAAH SDK",
-      "ar": "نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون",
-      "en": "Preserved Text. Trusted Knowledge."
+      "ar": "مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة",
+      "en": "Your home for trusted Islamic knowledge"
     }
   }
 }

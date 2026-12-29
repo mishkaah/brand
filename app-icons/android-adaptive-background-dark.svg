@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><rect width="1024" height="1024" fill="#09090B"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="adBgDark" gradientUnits="userSpaceOnUse" cx="512" cy="512" r="720">
+      <stop offset="0%" stop-color="#1A1712"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#adBgDark)"/>
+</svg>

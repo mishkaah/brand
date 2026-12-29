@@ -4,8 +4,8 @@
 
 # Mishkaah Typography & Calligraphy Specification
 
-### **نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون**
-### **Preserved Text. Trusted Knowledge.**
+### **مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة**
+### **Your home for trusted Islamic knowledge**
 
 [![Calligraphy](https://img.shields.io/badge/Script-Diwan%20Thuluth-C8A96A?style=flat-square)](../tokens/README.md)
 [![Quran Scripture](https://img.shields.io/badge/Scripture-KFGQPC%20Hafs%20Standard-09090B?style=flat-square)](../docs/README.md)

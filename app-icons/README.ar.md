@@ -4,12 +4,12 @@
 
 # أيقونات تطبيقات الهواتف الذكية لمِشْكَاة
 
-### **نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون**
-### **Preserved Text. Trusted Knowledge.**
+### **مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة**
+### **Your home for trusted Islamic knowledge**
 
 [![جاهز لنظام iOS 18](https://img.shields.io/badge/iOS%2018%2B-داكن%20%7C%20فاتح%20%7C%20ملوّن-09090B?style=flat-square)](../docs/brand-guidelines.ar.md)
 [![أيقونات أندرويد التكيفية](https://img.shields.io/badge/أندرويد-تكيفي%20%D9%88%D8%A3%D8%AD%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D9%84%D9%88%D9%86-10B981?style=flat-square)](../tokens/README.ar.md)
-[![المنطقة الآمنة](https://img.shields.io/badge/المنطقة%20الآمنة-R%20%3D%20244.7px%20%28Android%2066dp%29-C8A96A?style=flat-square)](../docs/brand-guidelines.ar.md)
+[![إصدار الهوية](https://img.shields.io/badge/المحراب-v2.4%20(دون%20دائرة%20داخلية)-C8A96A?style=flat-square)](../docs/brand-guidelines.ar.md)
 
 </div>
 
@@ -27,14 +27,15 @@
 
 ---
 
-## المعايير الهندسية والمنطقة الآمنة
+## هندسة المحراب والمنطقة الآمنة (`v2.4`)
 
-تخضع أيقونات تشغيل التطبيقات لقيود هندسية تختلف عن علامات الوثائق والمطبوعات:
+تعتمد كافة أيقونات التطبيقات وأيقونات الويب على **رمز المحراب المعماري الموحّد** دون أي **دائرة داخلية**:
 
-1. **استبعاد المدار الفلكي الخارجي عمداً**: في العلامات الخطية للوثائق، تمنح حلقة المدار الدقيقة (`r = 360`) إيحاءً بالاحتواء المعماري. أما في أيقونات إطلاق التطبيقات، فقد جرى استبعاد هذه الحلقة عمداً؛ وذلك لأن أنظمة تشغيل الهواتف تطبق أقنعة قص مختلفة (المربع فائق الاستدارة Squircle في iOS، والدوائر والمربعات والأشكال البيضاوية المتنوعة في Android). إن وجود حلقة دائرية رفيعة يؤدي حتماً إلى تداخل بصري غير منضبط مع حواف القناع وتشويه جمالية الأيقونة.
-2. **نصف القطر البصري للشعار (`R = 244.7px`)**: ضُبط الشعار الخطي الأساسي الكامل **مِشْكَاة** ليتوسط مساحة العمل `1024×1024` بنصف قطر بصري يبلغ `R = 244.7px` ضمن المنطقة الآمنة `66dp` (بينما يُخصص مونوغرام حرف الميم `مـ` للأيقونات المصغرة جداً `<= 32px` وشارات التحميل الدقيقة).
-3. **المنطقة الآمنة لنظام أندرويد التكيفي (`66dp / R = 312px`)**: تتطلب معايير أندرويد حصر المحتوى البصري الأساسي داخل دائرة مركزية بقطر `66dp` ضمن مساحة كلية تبلغ `108dp` (ما يعادل نصف قطر `R = 312px` على شبكة `1024×1024`). ويمنح نصف قطرنا البصري (`244.7px`) هامش أمان واسعاً يضمن عدم اقتطاع حروف الشعار أو ملامسة حوافها لأي قناع قص تعتمده الشركات المصنعة (Google Pixel, Samsung One UI, Xiaomi HyperOS, OnePlus OxygenOS).
-4. **التوازن البصري لشبكة آبل (Apple HIG)**: توفر الأيقونة مساحة فراغ محيطة متناسقة تماماً مع شبكة شاشات هواتف آبل وشريط التطبيقات الرئيسي، مما يحافظ على هدوء الواجهة ووقارها.
+1. **إلغاء الدوائر الداخلية تماماً**: لا توجد أي حلقة دائرية أو مدار رفيع داخل الأيقونات أو أيقونات التبويب، لتنسجم تماماً مع أقنعة أنظمة iOS وAndroid دون تداخل أو اقتطاع.
+2. **الكلمة الكاملة في جميع المقاسات (تقاعد مونوغرام `م`)**: تحمل جميع الأيقونات — حتى `favicon-48.png` و`favicon.ico` — كلمة **مِشْكَاة** الكاملة بخط الثلث الديواني. مونوغرام الحرف الواحد `"م"` **متقاعد** ويُحظر استخدامه.
+3. **أيقونات iOS 18+ (`[72, 952]`، `rBottom=184`)**: صور `1024×1024` غير شفافة (sRGB PNG24) بقوس محراب متدرج وتوهج مصباح علوي وحافة مدببة مقصوصة للداخل.
+4. **المنطقة الآمنة لأندرويد 13+ (`[236, 788]`، `rBottom=144`)**: يتوسط المحراب دائرة الأمان `66dp` (أقصى نصف قطر للزاوية السفلية `330.7px < 341.3px`) لمنع أي اقتطاع في Google Pixel وSamsung One UI وXiaomi HyperOS وOnePlus.
+5. **أيقونة الويب (`512×512` viewBox)**: خلفية خارجية شفافة بالمسار المعتمد `M 8,256 A 248,248 0 0 1 504,256 L 504,376 A 128,128 0 0 1 376,504 L 136,504 A 128,128 0 0 1 8,376 Z` متزامنة حرفياً مع `landing/public/brand/favicon.svg`.
 
 ---
 
@@ -42,13 +43,14 @@
 
 | النمط | المنصة المستهدفة | أبعاد مساحة العمل | الملفات الرئيسية | الوصف والخصائص |
 | :--- | :--- | :--- | :--- | :--- |
-| **نمط iOS الداكن** | iOS 18+, iPadOS, macOS | 1024×1024 | [`ios-dark.png`](./ios-dark.png)، [`ios-dark.svg`](./ios-dark.svg) | خلفية داكنة سبجية `#09090B` مع الشعار الخطي الكامل المفرغ بذهب شامبين |
-| **نمط iOS الفاتح** | iOS 18+, iPadOS, macOS | 1024×1024 | [`ios-light.png`](./ios-light.png)، [`ios-light.svg`](./ios-light.svg) | خلفية ورقية عاجية مرمرية `#F6F3EC` مع الشعار الخطي الكامل ببرونز كلاسيكي |
-| **نمط iOS الملوّن** | واجهات iOS 18 المخصصة | 1024×1024 | [`ios-tinted.png`](./ios-tinted.png)، [`ios-tinted.svg`](./ios-tinted.svg) | قناع أحادي اللون يعتمد على كثافة الإضاءة ليتوافق تلقائياً مع خيارات الألوان التي يحددها المستخدم |
-| **طبقة واجهة أندرويد (Foreground)** | Android 13+ التكيفي | 1024×1024 | [`android-adaptive-foreground.svg`](./android-adaptive-foreground.svg)، [`android-adaptive-foreground.png`](./android-adaptive-foreground.png) | طبقة متجهة شفافة تحتوي على الشعار الخطي الكامل بالذهب في المركز تماماً |
-| **خلفية أندرويد (الداكنة)** | طبقة خلفية أندرويد | 1024×1024 | [`android-adaptive-background-dark.svg`](./android-adaptive-background-dark.svg) | طبقة لونية مصمتة باللون الأسود السبجي المطفي `#09090B` |
-| **خلفية أندرويد (الفاتحة)** | طبقة خلفية أندرويد | 1024×1024 | [`android-adaptive-background-light.svg`](./android-adaptive-background-light.svg) | طبقة لونية مصمتة باللون العاجي المرمري الهادئ `#F6F3EC` |
-| **أيقونات الويب المصغرة** | متصفحات الويب وتطبيقات PWA | قياسات متعددة | [`favicon.svg`](./favicon.svg)، [`apple-touch-icon.png`](./apple-touch-icon.png) | أيقونة متجهة عالية الوضوح لعلامات تبويب المتصفحات ومفضلة سفاري |
+| **نمط iOS الداكن** | iOS 18+, iPadOS, macOS | 1024×1024 | [`ios-dark.png`](./ios-dark.png)، [`ios-dark.svg`](./ios-dark.svg) | خلفية سبجية `#09090B` مع محراب داكن وحافة ذهبية وكلمة `مِشْكَاة` |
+| **نمط iOS الفاتح** | iOS 18+, iPadOS, macOS | 1024×1024 | [`ios-light.png`](./ios-light.png)، [`ios-light.svg`](./ios-light.svg) | خلفية مرمرية `#F6F3EC` مع محراب فاتح وكلمة `مِشْكَاة` بالبرونز الداكن |
+| **نمط iOS الملوّن** | واجهات iOS 18 المخصصة | 1024×1024 | [`ios-tinted.png`](./ios-tinted.png)، [`ios-tinted.svg`](./ios-tinted.svg) | خلفية `#000000` نقية مع مخطط المحراب والكلمة باللون `#FFFFFF` |
+| **طبقة واجهة أندرويد (Foreground)** | Android 13+ التكيفي | 1024×1024 | [`android-adaptive-foreground.svg`](./android-adaptive-foreground.svg)، [`android-adaptive-foreground.png`](./android-adaptive-foreground.png) | طبقة شفافة تحتوي على المحراب الداكن داخل المنطقة الآمنة `66dp` |
+| **طبقة أندرويد الأحادية (Monochrome)** | Android 13+ الملوّن | 1024×1024 | [`android-adaptive-monochrome.svg`](./android-adaptive-monochrome.svg)، [`android-adaptive-monochrome.png`](./android-adaptive-monochrome.png) | مخطط المحراب الأبيض `#FFFFFF` الشفاف لأنظمة Material You |
+| **خلفية أندرويد (الداكنة)** | طبقة خلفية أندرويد | 1024×1024 | [`android-adaptive-background-dark.svg`](./android-adaptive-background-dark.svg)، [`android-adaptive-background-dark.png`](./android-adaptive-background-dark.png) | تدرج شعاعي سبجي داكن (`#1A1712` ← `#09090B`) |
+| **خلفية أندرويد (الفاتحة)** | طبقة خلفية أندرويد | 1024×1024 | [`android-adaptive-background-light.svg`](./android-adaptive-background-light.svg)، [`android-adaptive-background-light.png`](./android-adaptive-background-light.png) | تدرج شعاعي مرمري دافئ (`#F8F3E8` ← `#ECE4D3`) |
+| **أيقونات الويب المصغرة** | متصفحات الويب وتطبيقات PWA | قياسات متعددة | [`favicon.svg`](./favicon.svg)، [`favicon.png`](./favicon.png)، [`favicon-48.png`](./favicon-48.png)، [`favicon.ico`](./favicon.ico)، [`apple-touch-icon.png`](./apple-touch-icon.png) | أيقونات المحراب المعتمدة v2.4 المتزامنة مع `landing/public/` |
 
 ---
 

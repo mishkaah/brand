@@ -28,6 +28,7 @@
         "highlight_metric_ar": "+٧٢ ألف حديث · ١٤ ديواناً",
         "highlight_metric_en": "72k+ Hadiths · 14 Collections",
         "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
         "footer_url": "web.mishkaah.org"
       },
       "body_ar": "كم مرةٍ وقفت عند حديثٍ تريد قراءة متنه بسكون، ثم احتجت فجأة إلى مراجعة سنده أو مقارنة رواية أخرى فاضطررت إلى فتح ثلاث نوافذ؟\n\nفي مِشْكَاة، تجتمع أكثر من ٧٢ ألف رواية من ١٤ ديواناً موثّقاً في قارئٍ واحد: اطوِ الإسناد متى أردت صفاء القراءة، وأظهره بلمسة واحدة حين تريد التحقيق، مع عرض الروايات المرتبطة بجانبك دون أن تفقد موضعك.\n\nجرّبه الآن عبر الويب: https://web.mishkaah.org — وتطبيقات الجوال في تجربة مغلقة حالياً (@mishkaah_org).",
@@ -64,6 +65,7 @@
         "highlight_metric_ar": "١٢ علماً · ٩ تفاسير · ٧ معاجم",
         "highlight_metric_en": "12 Sciences · 9 Tafseers · 7 Lexicons",
         "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
         "footer_url": "web.mishkaah.org"
       },
       "body_ar": "بين تطبيقٍ للمصحف، وآخر للتفسير، وثالثٍ للحديث، ورابعٍ للمتون، يتبعثر وقتك قبل أن تبدأ قراءة صفحة واحدة.\n\nمكتبة مِشْكَاة تجمع شتات القراءة في مكانٍ واحد: أكثر من ٦٠ كتاباً تراثياً في ١٢ علماً شرعياً، إلى جانب ١٤ ديواناً للحديث و٩ تفاسير و٧ معاجم — مع فهرس أبواب واضح، وتمييز الفقرات التي توقفت عندها، وعودة فورية لنفس السطر في كل مرة.\n\nتصفّح المكتبة عبر الويب الآن: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
@@ -90,21 +92,26 @@
         "layout": "comparison_split",
         "screen_id": "search",
         "screen_theme": "dark",
-        "primary_label": "العربية · «الكرسي»",
+        "primary_label": "بحث بالعربية · «الكرسي»",
+        "primary_label_ar": "بحث بالعربية · «الكرسي»",
+        "primary_label_en": "Arabic · \"Al-Kursi\"",
         "secondary_screen": {
           "path": "en/search-light.webp",
-          "label": "English · \"Cave\"",
+          "label": "بحث بالإنجليزية · \"Cave\"",
+          "label_ar": "بحث بالإنجليزية · \"Cave\"",
+          "label_en": "English · \"Cave\"",
           "theme": "light"
         },
         "kicker_ar": "البحث الفوري",
         "kicker_en": "SEARCH",
         "headline_ar": "اكتب ما في خاطرك..\nتصل للمصدر فوراً",
-        "headline_en": "Type how you remember it. Land on the source.",
+        "headline_en": "Type how you remember it.\nLand on the source.",
         "subline_ar": "بالعربية أو الإنجليزية أو بالجذر — من النصوص الموثّقة وحدها.",
         "subline_en": "Arabic, English, or root — grounded only in verified texts.",
         "highlight_metric_ar": "١١٤ سورة · +١٣٠ مدخلاً مشهوراً",
         "highlight_metric_en": "114 Surahs · 130+ Direct Jumps",
         "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
         "footer_url": "web.mishkaah.org"
       },
       "body_ar": "يوم الجمعة تتذكّر معناها وتكتب «Cave» أو «Kahf»، وفي المساء تكتب «الكرسي» أو شطراً من حديث — فتأتيك نتائج طويلة لا تصيب المقصود، أو إجابات لا تدري من أين أُخذت.\n\nالبحث في مِشْكَاة يفهم ما تبحث عنه بالعربية والإنجليزية ويصل بك فوراً إلى السورة أو الآية أو الحديث من مصدره المحقّق، مع البحث بالجذر اللغوي في القرآن الكريم كله — بلا توليدٍ ولا نصوص مؤلَّفة.\n\nجرّبه الآن على الويب: https://web.mishkaah.org · وتابعنا على @mishkaah_org.",
@@ -142,6 +149,7 @@
         "highlight_metric_ar": "٨ روايات · ٦ خطوط أصيلة",
         "highlight_metric_en": "8 Riwayat · 6 Classic Scripts",
         "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
         "footer_url": "web.mishkaah.org"
       },
       "body_ar": "في جوف الليل تقف للصلاة وأمامك الشاشة على بُعد ذراع، فتضطر إلى الاقتراب أو التحديق لتقرأ آية واحدة — وفي صباح آخر تبحث عن مصحفك برواية ورش أو قالون فلا تجده بالرسم الذي اعتدته.\n\nالمصحف المدمج في مِشْكَاة يمنحك تكبيراً يصل حتى ٤٠٠٪ على الشاشات الكبيرة لقيام الليل والتعليم، مع ٨ روايات متواترة و١١ تخطيطاً دقيقاً و٦ خطوط عربية أصيلة، دون ازدحام أو إعلانات.\n\nافتح المصحف الآن عبر الويب: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
@@ -177,6 +185,7 @@
         "highlight_metric_ar": "بلا حساب · دمجٌ آمن",
         "highlight_metric_en": "Zero Login · Safe Merge",
         "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
         "footer_url": "web.mishkaah.org"
       },
       "body_ar": "تريد فقط أن تكمل ختمتك من الحاسوب إلى جهازك اللوحي، فيطالبك التطبيق ببريدٍ إلكتروني وكلمة مرور ومزامنة سحابية لسجلّ قراءتك.\n\nفي مِشْكَاة لا يوجد تسجيل دخول أصلاً: بضغطة واحدة تنشئ رابط مزامنة خاصاً يحمل ختمتك وحفظك ومجموعاتك وملاحظاتك، ويبقى محتواه على جهازك دون أن يُرسَل إلى أي خادم — لتدمجه على جهازك الآخر بأمان بعد المعاينة.\n\nجرّب نسخة الويب الآن: https://web.mishkaah.org · عهد الخصوصية: https://mishkaah.org/privacy.",
@@ -224,6 +233,7 @@
           }
         ],
         "footer_note_ar": "اقرأ عهد الخصوصية كاملاً",
+        "footer_note_en": "Read the full privacy pledge",
         "footer_url": "mishkaah.org/privacy"
       },
       "body_ar": "حين تبحث عن آيةٍ تمسّ قلبك أو تدوّن خاطرةً في جوف الليل، لا ينبغي أن يتحوّل ذلك إلى بياناتٍ تُباع أو تُحلَّل.\n\nلهذا يحكم مِشْكَاة عهدٌ ثابت لا نساوم عليه: كل نصٍّ من مصدره المحقّق، وبلا إعلانات ولا حسابات إجبارية، ونصوص بحثك وملاحظاتك وسجلّ قراءتك لا تغادر جهازك أبداً — مع شفافية كاملة تراجعها وتوقف أي إحصاءات اختيارية منها بضغطة واحدة.\n\nاقرأ العهد كاملاً: https://mishkaah.org/privacy · أو افتح الويب: https://web.mishkaah.org.",
@@ -259,6 +269,7 @@
         "highlight_metric_ar": "بلا تنزيل · حفظٌ بالمصدر",
         "highlight_metric_en": "Offline · Sourced Notes",
         "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
         "footer_url": "web.mishkaah.org"
       },
       "body_ar": "تقرأ صفحة من المصحف فتستوقفك كلمة أو آية؛ لو خرجت إلى كتاب تفسيرٍ ثم إلى معجمٍ ثم إلى أسباب النزول، انقطع وردك وضاعت روح التلاوة.\n\nفي مِشْكَاة، لمسة واحدة على الآية تكشف أمامك تفسير ابن كثير والسعدي مدمجَين دون تنزيل، مع سياق النزول الموثّق وعدسة الكلمة — ويمكنك حفظ أي فقرة بمصدرها الدقيق داخل محفوظاتك دون أن تفقد صفحتك.\n\nجرّبها الآن على الويب: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
@@ -330,12 +341,13 @@
         "kicker_ar": "الأذكار اليومية",
         "kicker_en": "ADHKAR",
         "headline_ar": "أذكارك اليومية..\nبخطّ مصحفك وتخريجها",
-        "headline_en": "Daily Adhkar in your Mushaf script.",
+        "headline_en": "Daily Adhkar in your\nMushaf script.",
         "subline_ar": "٢١ باباً من حصن المسلم، بعدّاد مستقل للصباح والمساء.",
         "subline_en": "21 Hisn al-Muslim chapters with separate Morning & Evening counters.",
         "highlight_metric_ar": "٢٥٧ ذكراً موثّقاً",
         "highlight_metric_en": "257 Verified Adhkar",
         "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
         "footer_url": "web.mishkaah.org"
       },
       "body_ar": "أول ما تفتحه في صباحك وآخر ما تقرؤه قبل نومك يستحقّ صفحةً صافية بلا إعلانات ولا أخطاء في الرسم، وبعدّاد لا يخلط بين أذكار الصباح والمساء.\n\nفي مِشْكَاة، تجد ٢١ باباً و٢٥٧ ذكراً من حصن المسلم بعدّاد مستقل للصباح والمساء، وآية الكرسي كاملة برسم مصحفك وخطّه الذي اعتدته، مع زرّ معلومات يكشف التخريج الصحيح والفضل المأثور لكل ذكر.\n\nافتح الأذكار الآن عبر الويب: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",

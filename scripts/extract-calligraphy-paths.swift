@@ -511,9 +511,9 @@ let latinWordmarkJSON = OutlinedTextJSON(
 print("  ✓ Latin wordmark outlined: bounds=\(latinWordmarkJSON.bounds.width)×\(latinWordmarkJSON.bounds.height).")
 
 // 4. Extract Master Slogans
-let masterArData = outlineString("نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون", fontName: "Damascus", fontSize: 52, tracking: 0.0)
+let masterArData = outlineString("مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة", fontName: "Damascus", fontSize: 52, tracking: 0.0)
 let masterArJSON = OutlinedTextJSON(
-    text: "نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون",
+    text: "مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة",
     fontName: "Damascus",
     fontSize: 52,
     fullPath: cgPathToSVG(masterArData.path),
@@ -521,9 +521,9 @@ let masterArJSON = OutlinedTextJSON(
     length: round(masterArData.length * 10) / 10
 )
 
-let masterEnData = outlineString("PRESERVED TEXT · TRUSTED KNOWLEDGE", fontName: "HelveticaNeue-Medium", fontSize: 18, tracking: 4.5)
+let masterEnData = outlineString("Your home for trusted Islamic knowledge", fontName: "HelveticaNeue-Medium", fontSize: 18, tracking: 2.0)
 let masterEnJSON = OutlinedTextJSON(
-    text: "PRESERVED TEXT · TRUSTED KNOWLEDGE",
+    text: "Your home for trusted Islamic knowledge",
     fontName: "HelveticaNeue-Medium",
     fontSize: 18,
     fullPath: cgPathToSVG(masterEnData.path),
@@ -538,29 +538,29 @@ let pillarsDef: [(key: String, titleAr: String, titleEn: String, sloganAr: Strin
         key: "corpus",
         titleAr: "مُدَوَّنَةُ مِشْكَاة",
         titleEn: "MISHKAAH CORPUS",
-        sloganAr: "نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون",
-        sloganEn: "PRESERVED TEXT · TRUSTED KNOWLEDGE"
+        sloganAr: "مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة",
+        sloganEn: "Your home for trusted Islamic knowledge"
     ),
     (
         key: "app",
         titleAr: "تَطْبِيقَاتُ مِشْكَاة",
         titleEn: "MISHKAAH READER",
-        sloganAr: "نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون",
-        sloganEn: "PRESERVED TEXT · TRUSTED KNOWLEDGE"
+        sloganAr: "مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة",
+        sloganEn: "Your home for trusted Islamic knowledge"
     ),
     (
         key: "core",
         titleAr: "نَوَاةُ مِشْكَاة",
         titleEn: "MISHKAAH CORE",
-        sloganAr: "نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون",
-        sloganEn: "PRESERVED TEXT · TRUSTED KNOWLEDGE"
+        sloganAr: "مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة",
+        sloganEn: "Your home for trusted Islamic knowledge"
     ),
     (
         key: "sdk",
         titleAr: "حُزْمَةُ مِشْكَاة",
         titleEn: "MISHKAAH SDK",
-        sloganAr: "نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون",
-        sloganEn: "PRESERVED TEXT · TRUSTED KNOWLEDGE"
+        sloganAr: "مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة",
+        sloganEn: "Your home for trusted Islamic knowledge"
     )
 ]
 
@@ -757,7 +757,7 @@ print("  ✓ All showcase labels outlined into pure Bezier paths.")
 
 // 7. Assemble and serialize to tokens/calligraphy-paths.json
 let output = CalligraphyOutputJSON(
-    version: "2.1.0",
+    version: "2.4.0",
     generatedAt: ISO8601DateFormatter().string(from: Date()),
     primaryMark: primaryMarkJSON,
     monogram: monogramJSON,

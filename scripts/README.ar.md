@@ -4,8 +4,8 @@
 
 # أدوات البناء والتحقق التلقائي لهوية مِشْكَاة
 
-### **نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون**
-### **Preserved Text. Trusted Knowledge.**
+### **مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة**
+### **Your home for trusted Islamic knowledge**
 
 [![بيئة التشغيل](https://img.shields.io/badge/بيئة%20التشغيل-Bun%201.0%2B-09090B?style=flat-square)](https://bun.sh)
 [![مخرجات البناء](https://img.shields.io/badge/المخرجات-CSS%20%7C%20TS%20%7C%20Dart-C8A96A?style=flat-square)](../tokens/README.ar.md)

@@ -1,6 +1,6 @@
 # Mishkaah — Marketing Strategy & Organic Growth Playbook
 
-> **Voice & Identity North Star:** *نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون* (*Preserved Text. Trusted Knowledge.*)
+> **Voice & Identity North Star:** *مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة* (*Your home for trusted Islamic knowledge*)
 > **Product Stage:** Open Web Preview (`https://web.mishkaah.org`) · Closed Mobile Preview (iOS/Android tester groups by email invite only) · Stable Waitlist (`https://mishkaah.org`) · Community Channel (`@mishkaah_org`).
 
 ---
@@ -23,7 +23,7 @@ Every post, video script, landing blurb, and community reply must obey these str
 Every draft in `content_queue.json` and every rendered promo card must look and read like a flagship product reveal—never a basic text-on-dark announcement or changelog dump.
 
 1. **Ban Changelog Bullet Dumps:**
-   - Never open or pad a social post with a checklist of feature specs, internal release notes, or `"Wave 1"` milestone phrasing.
+   - Never open or pad a social post with a checklist of feature specs or internal release-note milestone phrasing.
    - If a sentence reads like release notes, rewrite it around what the reader *feels* or *stops struggling with*.
 2. **Enforce 3-Beat Storytelling (Both Arabic & English):**
    - **Beat 1 — Lived Hook (Line 1):** Open on one relatable Muslim moment or real friction point (*opening five apps to check a verse, losing your place at Fajr, squinting in Tahajjud, forgetting where a narration came from*).
@@ -34,7 +34,13 @@ Every draft in `content_queue.json` and every rendered promo card must look and 
    - **Subline:** `<= 14 words`. Single quiet supporting line—never a paragraph.
    - **Real App Screenshots Mandatory for Feature Cards:** Feature posts must use `device_hero` (single beveled Obsidian/Titanium phone frame with a real WebP screenshot from `landing/public/screens/`) or `comparison_split` (two overlapping dark/light devices for contrast moments like Arabic `«الكرسي»` vs English `"Cave"`). Reserve `editorial_quote` (asymmetric gallery poster, no boxed templates) strictly for covenant/philosophy posts such as `عهد مِشْكَاة`.
    - **Single Clean Status Bar:** Never stack an OS bar over a screenshot that already has one, and never cover key UI verses or headlines with floating badges.
-4. **Short Video Hook Rule (0–2 Seconds):**
+4. **Logo Lockup, Kasra Clearance & Strict Monolingual Rule (Brand System v2.4):**
+   - **Standalone Emblem on Cards:** Always place **only** the standalone Arch Niche Emblem (`68px` portrait / `56px` landscape, exact `NicheMark` arch contour, zero inner circle, tapering Champagne Gold rim, full Diwan Thuluth `مِشْكَاة`). **Never** pair the Arch Niche Emblem next to the Arabic `مِشْكَاة` wordmark.
+   - **Kasra Clearance for Wordmark-Only Stacks:** If a wordmark-only bilingual stack (`مِشْكَاة` above `MISHKAAH`) is ever used outside promo cards, keep `>= 16px` clear vertical gap below the Arabic *kasra* so descenders/diacritics never collide with Latin caps.
+   - **Strict Monolingual Promo Cards (`--lang ar|en|both`, default `ar`):**
+     - `--lang ar` cards are **100% Arabic**: Arabic eyebrow (`◆ البحث الفوري`), Arabic headline/subline, Arabic metric pill, canonical Arabic slogan (`مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة`), Arabic footer, and BiDi-isolated comparison badges (`بحث بالعربية · «الكرسي»` / `بحث بالإنجليزية · "Cave"`). Zero stray English labels (`LIVE WEB PREVIEW`, `NO ADS · NO LOGIN`, English eyebrow tags, or English duplicate pills). Only canonical `web.mishkaah.org`, `@mishkaah_org`, and real in-screenshot UI text (such as `"Cave"`) may contain Latin.
+     - `--lang en` cards are **100% English (`dir="ltr"`)**: English eyebrow, `Newsreader`/`Inter` headline & subline, English metric pill, canonical English slogan (`Your home for trusted Islamic knowledge`), English footer (`Live Web Preview · Mobile in closed preview`), and English comparison badges (`Arabic · "Al-Kursi"` / `English · "Cave"`). Output files use `-en-1080x1350.png` and `-en-1200x675.png`.
+5. **Short Video Hook Rule (0–2 Seconds):**
    - Never start a Reel/Short on a logo, title card, or slow fade-in.
    - Open at `0–2s` on the **immediate visual payoff**: pinching smoothly to `400%` Tahajjud Zoom, typing `"Cave"` and landing straight on Surah Al-Kahf, tapping one verse to reveal Ibn Kathir + Revelation Context, or opening parallel Hadith narrations in a single tap.
 
@@ -222,7 +228,7 @@ Honest operational split between what runs deterministically inside this reposit
 | **Release announcement sync (Changelog → Telegram)** | **Automated today** | `app/tools/release/post_telegram_release.mjs` + Post-Release Content Pack recipe | Sanitizes highlights automatically; pairs with X/Instagram draft generation in `ANTIGRAVITY_WORKFLOWS.md`. |
 | **Studio analytics & waitlist weekly digest** | **Automated today** (local brief) | Antigravity Desktop Automation → `brand/marketing/digests/` | Summarizes Studio insights, waitlist growth, and tester feedback into a concise owner Markdown brief. |
 | **Final human approval of every public post** | **Manual Owner Action** | Owner review | Mandatory editorial gate—every post must pass human judgment for Islamic accuracy, tone, and restraint before `--send` or manual posting. |
-| **X (Twitter) publishing** | **Requires Owner Action / External Credentials** | Manual posting, Buffer/Typefully, or X API | X API **Basic tier is paid ($200/mo)**; Free tier has strict write-only limits and fragile app reviews. **Recommendation:** Keep X manual (copy from `content_queue.json` + attach rendered `1200×675` PNG) or use a low-cost scheduler like Buffer until stable launch. |
+| **X (Twitter) publishing** | **Requires Owner Action / External Credentials** | Manual posting, Buffer/Typefully, or X API | X API **Basic tier is paid (USD 200/mo)**; Free tier has strict write-only limits and fragile app reviews. **Recommendation:** Keep X manual (copy from `content_queue.json` + attach rendered `1200×675` PNG) or use a low-cost scheduler like Buffer until stable launch. |
 | **Instagram & Threads publishing** | **Requires Owner Action / External Credentials** | Meta Business Suite (manual) or Meta Graph API | Programmatic API requires a **Meta Business Account**, Facebook Page linkage, Meta App Review, and long-lived Graph API tokens. **Recommendation:** Upload rendered `1080×1350` PNGs manually via Meta Business Suite (5 min/week). |
 | **YouTube Shorts & TikTok uploads** | **Requires Owner Action / External Credentials** | YouTube Studio / TikTok Studio (manual) | Requires channel creation, OAuth verification (YouTube Data API audits unverified apps to private-only uploads), and authentic screen-recorded clips. |
 | **Recording screen-demo video clips** | **Manual Owner Action** | macOS Screen Recording / QuickTime / iOS Simulator | Real, unhurried human touch/scroll timing makes Mishkaah's spring motion and typography shine far better than robotic scripts. |

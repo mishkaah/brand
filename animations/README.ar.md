@@ -4,8 +4,8 @@
 
 # حزمة الحركة والرسوم المتحركة لمِشْكَاة
 
-### **نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون**
-### **Preserved Text. Trusted Knowledge.**
+### **مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة**
+### **Your home for trusted Islamic knowledge**
 
 [![مواصفات الحركة](https://img.shields.io/badge/الحركة-منحنيات%20بيزييه%20منضبطة-C8A96A?style=flat-square)](../tokens/README.ar.md)
 [![معدل الإطارات](https://img.shields.io/badge/معدل%20الإطارات-60%20إطار%20بالثانية-09090B?style=flat-square)](../docs/motion-and-animation-spec.ar.md)

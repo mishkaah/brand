@@ -482,7 +482,7 @@ async function renderBrandBookAndSheet(browser: Browser, brandRoot: string): Pro
   <div class="slide">
     <div class="slide-header">
       <h2>مِشْكَاة · دَلِيلُ الْهُوِيَّةِ الْبَصَرِيَّة</h2>
-      <span class="tag" dir="ltr">MISHKAAH BRAND IDENTITY SYSTEM · v2.2.0</span>
+      <span class="tag" dir="ltr">MISHKAAH BRAND IDENTITY SYSTEM · v2.4.0</span>
     </div>
     <div class="slide-body">
       <div class="cover-content">
@@ -653,23 +653,23 @@ async function renderBrandBookAndSheet(browser: Browser, brandRoot: string): Pro
       <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 24px; width:100%;">
         <div class="card">
           <h3>١. الشِّعَارُ السِّيَادِيُّ الأُمّ</h3>
-          <p style="font-size:18px; color:#F4F1EA; margin-bottom:6px;">«نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون»</p>
-          <p dir="ltr" style="letter-spacing:1px; color:#C8A96A; text-align:right;">Preserved Text. Trusted Knowledge.</p>
+          <p style="font-size:18px; color:#F4F1EA; margin-bottom:6px;">«مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة»</p>
+          <p dir="ltr" style="letter-spacing:0.5px; color:#C8A96A; text-align:right;">Your home for trusted Islamic knowledge</p>
         </div>
         <div class="card">
           <h3>٢. رُكْنُ الْمُدَوَّنَة (Corpus)</h3>
-          <p style="font-size:18px; color:#F4F1EA; margin-bottom:6px;">«نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون»</p>
-          <p dir="ltr" style="letter-spacing:1px; color:#C8A96A; text-align:right;">Preserved Text. Trusted Knowledge.</p>
+          <p style="font-size:18px; color:#F4F1EA; margin-bottom:6px;">«مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة»</p>
+          <p dir="ltr" style="letter-spacing:0.5px; color:#C8A96A; text-align:right;">Your home for trusted Islamic knowledge</p>
         </div>
         <div class="card">
           <h3>٣. رُكْنُ التَّطْبِيق (Reader App)</h3>
-          <p style="font-size:18px; color:#F4F1EA; margin-bottom:6px;">«نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون»</p>
-          <p dir="ltr" style="letter-spacing:1px; color:#C8A96A; text-align:right;">Preserved Text. Trusted Knowledge.</p>
+          <p style="font-size:18px; color:#F4F1EA; margin-bottom:6px;">«مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة»</p>
+          <p dir="ltr" style="letter-spacing:0.5px; color:#C8A96A; text-align:right;">Your home for trusted Islamic knowledge</p>
         </div>
         <div class="card">
           <h3>٤. رُكْنُ النَّوَاة وَالْحَقِيبَة (Core &amp; SDK)</h3>
-          <p style="font-size:18px; color:#F4F1EA; margin-bottom:6px;">«نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون»</p>
-          <p dir="ltr" style="letter-spacing:1px; color:#C8A96A; text-align:right;">Preserved Text. Trusted Knowledge.</p>
+          <p style="font-size:18px; color:#F4F1EA; margin-bottom:6px;">«مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة»</p>
+          <p dir="ltr" style="letter-spacing:0.5px; color:#C8A96A; text-align:right;">Your home for trusted Islamic knowledge</p>
         </div>
       </div>
     </div>
@@ -826,7 +826,7 @@ async function renderBrandBookAndSheet(browser: Browser, brandRoot: string): Pro
       </div>
     </div>
     <div class="slide-footer">
-      <span>مِشْكَاة: نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون</span>
+      <span>مِشْكَاة: مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة</span>
       <span dir="ltr">SLIDE 8 / 8</span>
     </div>
   </div>
@@ -927,7 +927,7 @@ async function renderBrandBookAndSheet(browser: Browser, brandRoot: string): Pro
   <header>
     <div>
       <h1>مِشْكَاة · لَوْحَةُ الْهُوِيَّةِ الْبَصَرِيَّةِ السِّيَادِيَّة</h1>
-      <p style="font-size:16px; color:#A1A1AA; margin-top:6px;">نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون</p>
+      <p style="font-size:16px; color:#A1A1AA; margin-top:6px;">مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة</p>
     </div>
     <div style="text-align:left;">
       <div class="header-sub" dir="ltr">MISHKAAH EXECUTIVE BRAND IDENTITY BOARD</div>

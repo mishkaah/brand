@@ -4,8 +4,8 @@
 
 # Mishkaah Repository & Social Banners
 
-### **نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون**
-### **Preserved Text. Trusted Knowledge.**
+### **مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة**
+### **Your home for trusted Islamic knowledge**
 
 [![Banner Status](https://img.shields.io/badge/Banners-4%20Pillars%20%2B%20Org%20Hero-C8A96A?style=flat-square)](../tokens/README.md)
 [![Vector Quality](https://img.shields.io/badge/Vector-SVG%20%2B%20High--Res%20PNG-09090B?style=flat-square)](../docs/brand-guidelines.md)
@@ -31,23 +31,25 @@ The **`banners/`** directory contains visual banners, OpenGraph social preview c
 
 Each pillar within the Mishkaah architecture features a dedicated banner with its accredited slogan:
 
+> **Note (`v2.4`):** Baked banner SVGs/PNGs currently on disk still contain pre-v2.4 tagline outlines and await a full CoreText re-extraction & rebuild.
+
 ```
 +---------------------------------------------------------------------------------------+
 |                                    MISHKAAH CORPUS                                    |
-|                         Preserved Text. Trusted Knowledge.                            |
-|                            نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون                               |
+|                      Your home for trusted Islamic knowledge                          |
+|                    مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة                      |
 +---------------------------------------------------------------------------------------+
 |                                     MISHKAAH CORE                                     |
-|                         Preserved Text. Trusted Knowledge.                            |
-|                            نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون                               |
+|                      Your home for trusted Islamic knowledge                          |
+|                    مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة                      |
 +---------------------------------------------------------------------------------------+
 |                                      MISHKAAH SDK                                     |
-|                         Preserved Text. Trusted Knowledge.                            |
-|                            نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون                               |
+|                      Your home for trusted Islamic knowledge                          |
+|                    مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة                      |
 +---------------------------------------------------------------------------------------+
 |                                    MISHKAAH READER                                    |
-|                         Preserved Text. Trusted Knowledge.                            |
-|                            نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون                               |
+|                      Your home for trusted Islamic knowledge                          |
+|                    مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة                      |
 +---------------------------------------------------------------------------------------+
 ```
 
@@ -59,10 +61,10 @@ Each pillar within the Mishkaah architecture features a dedicated banner with it
 | :--- | :--- | :--- | :--- | :--- |
 | **Organization Hero Banner** | 1600×500 | [`.svg`](./github-hero-dark.svg), [`.png`](./github-hero-dark.png) | GitHub Org Profile ([`mishkaah`](https://github.com/mishkaah)) | Centered master calligraphic mark, celestial orbit, master bilingual slogan |
 | **Social OpenGraph Card** | 1280×640 | [`.svg`](./social-og-dark.svg), [`.png`](./social-og-dark.png) | Twitter/X cards, LinkedIn previews, Discord/Slack unfurls | 2:1 aspect ratio, matte obsidian canvas, high-contrast gold typography |
-| **Repository Banner: Corpus** | 1600×500 | [`.svg`](./repo-banner-corpus.svg), [`.png`](./repo-banner-corpus.png) | [`mishkaah/corpus`](https://github.com/mishkaah/corpus) | *Preserved Text. Trusted Knowledge.* |
-| **Repository Banner: Core** | 1600×500 | [`.svg`](./repo-banner-core.svg), [`.png`](./repo-banner-core.png) | [`mishkaah/core`](https://github.com/mishkaah/core) | *Preserved Text. Trusted Knowledge.* |
-| **Repository Banner: SDK** | 1600×500 | [`.svg`](./repo-banner-sdk.svg), [`.png`](./repo-banner-sdk.png) | [`mishkaah/sdk`](https://github.com/mishkaah/sdk) | *Preserved Text. Trusted Knowledge.* |
-| **Repository Banner: App** | 1600×500 | [`.svg`](./repo-banner-app.svg), [`.png`](./repo-banner-app.png) | [`mishkaah/app`](https://github.com/mishkaah/app) | *Preserved Text. Trusted Knowledge.* |
+| **Repository Banner: Corpus** | 1600×500 | [`.svg`](./repo-banner-corpus.svg), [`.png`](./repo-banner-corpus.png) | [`mishkaah/corpus`](https://github.com/mishkaah/corpus) | *Your home for trusted Islamic knowledge* |
+| **Repository Banner: Core** | 1600×500 | [`.svg`](./repo-banner-core.svg), [`.png`](./repo-banner-core.png) | [`mishkaah/core`](https://github.com/mishkaah/core) | *Your home for trusted Islamic knowledge* |
+| **Repository Banner: SDK** | 1600×500 | [`.svg`](./repo-banner-sdk.svg), [`.png`](./repo-banner-sdk.png) | [`mishkaah/sdk`](https://github.com/mishkaah/sdk) | *Your home for trusted Islamic knowledge* |
+| **Repository Banner: App** | 1600×500 | [`.svg`](./repo-banner-app.svg), [`.png`](./repo-banner-app.png) | [`mishkaah/app`](https://github.com/mishkaah/app) | *Your home for trusted Islamic knowledge* |
 
 ---
 

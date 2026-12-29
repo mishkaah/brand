@@ -308,12 +308,12 @@ ${SVG_GRADIENTS}
       <path d="${calligraphy.latinWordmark.fullPath}" fill="${titleFill}" />
     </g>
 
-    <!-- 2. Master Slogan Arabic: نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون -->
+    <!-- 2. Master Slogan Arabic: مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة -->
     <g transform="translate(0, 76)">
       <path d="${calligraphy.masterSloganAr.fullPath}" fill="${sloganArFill}" />
     </g>
 
-    <!-- 3. Master Slogan English: PRESERVED TEXT · TRUSTED KNOWLEDGE -->
+    <!-- 3. Master Slogan English: Your home for trusted Islamic knowledge -->
     <g transform="translate(0, 186)">
       <path d="${calligraphy.masterSloganEn.fullPath}" fill="${sloganEnFill}" />
     </g>
@@ -434,12 +434,12 @@ ${SVG_GRADIENTS}
     <path d="${calligraphy.latinWordmark.fullPath}" fill="${titleFill}" />
   </g>
 
-  <!-- 4. Master Slogan Arabic: نَصٌّ مَصُون.. وَعِلْمٌ مَأْمُون -->
+  <!-- 4. Master Slogan Arabic: مِسَاحَتُكَ لِلعُلُومِ الإِسْلَامِيَّةِ المَوْثُوقَة -->
   <g transform="translate(${arTX.toFixed(2)}, 416)">
     <path d="${calligraphy.masterSloganAr.fullPath}" fill="${sloganArFill}" />
   </g>
 
-  <!-- 5. Master Slogan English: PRESERVED TEXT · TRUSTED KNOWLEDGE -->
+  <!-- 5. Master Slogan English: Your home for trusted Islamic knowledge -->
   <g transform="translate(${enTX.toFixed(2)}, 516)">
     <path d="${calligraphy.masterSloganEn.fullPath}" fill="${sloganEnFill}" />
   </g>
