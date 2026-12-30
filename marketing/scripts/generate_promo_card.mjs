@@ -13,8 +13,11 @@
  *     arch ornament, monumental headline, and unboxed numbered pillars (no boxes).
  *
  * Formats:
- *   - 1080x1350 (Telegram / Instagram 4:5 portrait)
- *   - 1200x675  (X / Twitter 16:9 landscape)
+ *   - 1080x1350 (telegram: Telegram / Instagram 4:5 portrait)
+ *   - 1200x675  (X / Twitter 16:9 landscape, legacy --format support)
+ *   - 1280x720  (youtube: YouTube thumbnail & landscape 16:9)
+ *   - 1080x1920 (story: Telegram Stories, WhatsApp Status & Shorts teaser 9:16,
+ *                safe zones: top >= 180px, bottom >= 320px, sides >= 96px)
  *
  * Languages (`--lang`, default `ar`, strict monolingual):
  *   - `ar`: 100% Arabic (`dir="rtl"`) -> `<id>-<format>.png`
@@ -38,10 +41,10 @@
  *   3. Downsamples cleanly with Lanczos3 via `sharp` (from landing/node_modules) or `magick`.
  *
  * Usage:
- *   node scripts/generate_promo_card.mjs --id bilingual-fast-search --format both --lang ar
- *   node scripts/generate_promo_card.mjs --id bilingual-fast-search --format both --lang en
+ *   node scripts/generate_promo_card.mjs --id bilingual-fast-search --sizes telegram,youtube,story --lang ar
+ *   node scripts/generate_promo_card.mjs --id bilingual-fast-search --size 1280x720 --lang en
  *   node scripts/generate_promo_card.mjs --id mishkaah-covenant-privacy --format 1080x1350
- *   node scripts/generate_promo_card.mjs --all --format both --lang both
+ *   node scripts/generate_promo_card.mjs --all --sizes telegram,youtube,story --lang ar
  */
 
 import { execFileSync } from 'node:child_process';
@@ -71,7 +74,62 @@ const LANDING_SHARP_PATH = join(REPO_ROOT, 'landing', 'node_modules', 'sharp', '
 const FORMATS = {
   '1080x1350': { width: 1080, height: 1350, orientation: 'portrait' },
   '1200x675': { width: 1200, height: 675, orientation: 'landscape' },
+  '1280x720': { width: 1280, height: 720, orientation: 'landscape' },
+  '1080x1920': { width: 1080, height: 1920, orientation: 'story' },
 };
+
+const SIZE_ALIASES = {
+  telegram: '1080x1350',
+  instagram: '1080x1350',
+  x: '1200x675',
+  youtube: '1280x720',
+  story: '1080x1920',
+  '1080x1350': '1080x1350',
+  '1200x675': '1200x675',
+  '1280x720': '1280x720',
+  '1080x1920': '1080x1920',
+};
+
+const DEFAULT_SIZES = ['1080x1350', '1280x720', '1080x1920'];
+
+const FORBIDDEN_PHRASES = [
+  'نَصٌّ مَصُون',
+  'نص مصون',
+  'وَعِلْمٌ مَأْمُون',
+  'وعلم مأمون',
+  'Preserved Text. Trusted Knowledge.',
+  'Wave 1',
+  'wave 1',
+  'تصميم سكينة',
+  'متابعة هادئة',
+  'مقاس عينك',
+  'على مقاس',
+  'لقيام الليل',
+  'دون تأنيب',
+  'خفّف وردك',
+  'في خاطرك',
+  'تقرأ أفكارك',
+  'يرتاح له بصرك',
+  'الانتقال السلس',
+  'تنقّل سلس',
+  'بسلاسة',
+  'حركة سلسة',
+  'smooth transitions',
+  'smoothly',
+  'fluid animations',
+];
+
+function assertNoForbiddenPhrases(payload, context) {
+  const raw = typeof payload === 'string' ? payload : JSON.stringify(payload ?? '');
+  const lower = raw.toLowerCase();
+  for (const phrase of FORBIDDEN_PHRASES) {
+    const isLatin = /[A-Za-z]/.test(phrase);
+    const matched = isLatin ? lower.includes(phrase.toLowerCase()) : raw.includes(phrase);
+    if (matched) {
+      throw new Error(`Forbidden phrase "${phrase}" detected in ${context}`);
+    }
+  }
+}
 
 const VALID_SCREEN_IDS = new Set(['home', 'library', 'search', 'mushaf', 'adhkar']);
 const VALID_LANGS = new Set(['ar', 'en']);
@@ -301,11 +359,12 @@ function buildPhoneFrameHtml({ asset, widthPx, bezelPx = 10, outerRadiusPx = 56,
 
 function buildAmbientArchSvg(width, height, variant = 'hero', lang = 'ar') {
   const isEn = lang === 'en';
+  const isStory = height > width && height >= 1800;
   if (variant === 'editorial') {
     const cx = width > height ? (isEn ? width - 170 : 170) : (isEn ? width - 120 : 120);
-    const w = width > height ? 540 : 760;
-    const h = width > height ? 780 : 1040;
-    const top = width > height ? 95 : 440;
+    const w = width > height ? 540 : isStory ? 820 : 760;
+    const h = width > height ? 780 : isStory ? 1320 : 1040;
+    const top = width > height ? 95 : isStory ? 540 : 440;
     const keyCx = width > height ? (isEn ? '24%' : '76%') : (isEn ? '18%' : '82%');
     return `<svg class="ambient-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true">
       <defs>
@@ -336,11 +395,11 @@ function buildAmbientArchSvg(width, height, variant = 'hero', lang = 'ar') {
   }
 
   // Subtle architectural arch crown framing the phone stage (never crossing behind headline/subline)
-  const archW = width > height ? 540 : 760;
+  const archW = width > height ? 540 : isStory ? 820 : 760;
   const archCx = width > height ? (isEn ? width * 0.77 : width * 0.25) : width * 0.5;
-  const archTop = width > height ? 78 : 422;
+  const archTop = width > height ? 78 : isStory ? 590 : 422;
   const glowCx = width > height ? (isEn ? '77%' : '26%') : '50%';
-  const glowCy = width > height ? '56%' : '64%';
+  const glowCy = width > height ? '56%' : isStory ? '58%' : '64%';
   const washCx = width > height ? (isEn ? '22%' : '78%') : '50%';
 
   return `<svg class="ambient-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true">
@@ -680,14 +739,154 @@ html, body {
 function buildDeviceHeroHtml(post, spec, fontCss, lang = 'ar') {
   const { width, height, orientation } = spec;
   const isPortrait = orientation === 'portrait';
+  const isStory = orientation === 'story';
   const vc = post.visual_card || {};
   const screenId = vc.screen_id || 'home';
   const screenTheme = vc.screen_theme || 'dark';
   const asset = resolveScreenAsset(vc.screen_path || screenId, screenTheme);
   const copy = resolveLangCopy(post, lang);
 
-  const nicheSvg = buildNicheMarkSvg(isPortrait ? 68 : 56, `${post.id}-${orientation}-${lang}`);
+  const nicheSvg = buildNicheMarkSvg(isStory ? 74 : isPortrait ? 68 : width >= 1260 ? 60 : 56, `${post.id}-${orientation}-${lang}`);
   const ambientSvg = buildAmbientArchSvg(width, height, 'hero', lang);
+
+  if (isStory) {
+    // 1080x1920 vertical billboard strictly inside safe zones: top >= 180px, bottom >= 320px, sides >= 96px
+    const phoneHtml = buildPhoneFrameHtml({
+      asset,
+      widthPx: 430,
+      bezelPx: 9.5,
+      outerRadiusPx: 54,
+      compactStatus: false,
+      extraClass: 'hero-phone-story',
+    });
+
+    return `<!DOCTYPE html>
+<html lang="${lang}" dir="${copy.dir}">
+<head>
+<meta charset="utf-8" />
+<style>
+${getSharedCss(fontCss, width, height)}
+.story-shell {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  padding: 184px 96px 324px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+.story-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.top-meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.eyebrow { font-size: ${copy.isEn ? '15px' : '21px'}; }
+.headline {
+  font-family: ${copy.isEn ? "'Newsreader', serif" : "'Amiri', serif"};
+  font-weight: ${copy.isEn ? 500 : 700};
+  font-size: ${copy.isEn ? '68px' : '76px'};
+  line-height: ${copy.isEn ? 1.12 : 1.38};
+  color: #F8F5EE;
+  letter-spacing: ${copy.isEn ? '-0.022em' : '-0.004em'};
+  max-width: 880px;
+  text-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+}
+.subline {
+  margin-top: 18px;
+  font-family: ${copy.isEn ? "'Inter', sans-serif" : "'Noto Sans Arabic', sans-serif"};
+  font-weight: 400;
+  font-size: ${copy.isEn ? '23px' : '25px'};
+  line-height: 1.5;
+  color: #C4BEB2;
+  max-width: 820px;
+}
+.inline-metric-pill {
+  margin-top: 20px;
+  padding: 10px 26px;
+}
+.glass-pill-text { font-size: ${copy.isEn ? '17px' : '19px'}; }
+.story-stage {
+  position: relative;
+  width: 100%;
+  height: 760px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+  padding-top: 8px;
+  margin-top: 10px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+}
+.story-footer {
+  width: 100%;
+  padding-top: 22px;
+  border-top: 1px solid rgba(229, 207, 160, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.footer-slogan { font-size: ${copy.isEn ? '23px' : '26px'}; }
+.footer-status { font-size: ${copy.isEn ? '15px' : '16.5px'}; margin-top: 0; }
+.footer-url { font-size: 22px; }
+.footer-handle { font-size: 18px; }
+</style>
+</head>
+<body>
+  <div class="canvas lang-${lang}">
+    ${ambientSvg}
+    <div class="noise-veil"></div>
+    <div class="story-shell">
+      <header class="story-header">
+        <div class="top-meta">
+          <div class="brand-emblem">${nicheSvg}</div>
+          <div class="eyebrow">
+            <span class="eyebrow-diamond"></span>
+            <span>${copy.kicker}</span>
+          </div>
+        </div>
+        <h1 class="headline">${copy.headline}</h1>
+        ${copy.subline ? `<p class="subline">${copy.subline}</p>` : ''}
+        ${
+          copy.metric
+            ? `<div class="glass-pill inline-metric-pill">
+          <span class="glass-pill-dot"></span>
+          <span class="glass-pill-text">${copy.metric}</span>
+        </div>`
+            : ''
+        }
+      </header>
+
+      <div class="story-stage">
+        ${phoneHtml}
+      </div>
+
+      <footer class="story-footer">
+        <div class="footer-slogan">${copy.slogan}</div>
+        <div class="footer-link-block">
+          <span class="footer-url">${copy.footerUrl}</span>
+          <span class="footer-sep"></span>
+          <span class="footer-handle">@mishkaah_org</span>
+        </div>
+        <div class="footer-status">${copy.footerNote}</div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>`;
+  }
 
   if (isPortrait) {
     const phoneHtml = buildPhoneFrameHtml({
@@ -804,12 +1003,13 @@ ${getSharedCss(fontCss, width, height)}
 </html>`;
   }
 
-  // Landscape 1200x675 — Golden-ratio split (RTL: copy RIGHT / phone LEFT; LTR: copy LEFT / phone RIGHT)
+  // Landscape 1200x675 / 1280x720 — Golden-ratio split (RTL: copy RIGHT / phone LEFT; LTR: copy LEFT / phone RIGHT)
+  const isYt = width >= 1260;
   const phoneHtml = buildPhoneFrameHtml({
     asset,
-    widthPx: 324,
-    bezelPx: 8.5,
-    outerRadiusPx: 46,
+    widthPx: isYt ? 350 : 324,
+    bezelPx: isYt ? 9 : 8.5,
+    outerRadiusPx: isYt ? 48 : 46,
     compactStatus: true,
     extraClass: 'hero-phone-landscape',
   });
@@ -830,10 +1030,10 @@ ${getSharedCss(fontCss, width, height)}
   align-items: stretch;
 }
 .copy-col {
-  width: 660px;
-  padding-top: 44px;
-  padding-bottom: 36px;
-  padding-inline-start: 64px;
+  width: ${isYt ? '706px' : '660px'};
+  padding-top: ${isYt ? '48px' : '44px'};
+  padding-bottom: ${isYt ? '40px' : '36px'};
+  padding-inline-start: ${isYt ? '68px' : '64px'};
   padding-inline-end: 20px;
   display: flex;
   flex-direction: column;
@@ -845,19 +1045,19 @@ ${getSharedCss(fontCss, width, height)}
   justify-content: space-between;
   gap: 18px;
 }
-.eyebrow { font-size: ${copy.isEn ? '12.5px' : '16.5px'}; }
+.eyebrow { font-size: ${copy.isEn ? (isYt ? '13.5px' : '12.5px') : isYt ? '18px' : '16.5px'}; }
 .copy-main {
   margin: auto 0;
   padding: 14px 0 10px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 18px;
+  gap: ${isYt ? '20px' : '18px'};
 }
 .headline {
   font-family: ${copy.isEn ? "'Newsreader', serif" : "'Amiri', serif"};
   font-weight: ${copy.isEn ? 500 : 700};
-  font-size: ${copy.isEn ? '56px' : '58px'};
+  font-size: ${copy.isEn ? (isYt ? '60px' : '56px') : isYt ? '64px' : '58px'};
   line-height: ${copy.isEn ? 1.12 : 1.38};
   color: #F8F5EE;
   letter-spacing: ${copy.isEn ? '-0.02em' : '-0.004em'};
@@ -865,10 +1065,10 @@ ${getSharedCss(fontCss, width, height)}
 .subline {
   font-family: ${copy.isEn ? "'Inter', sans-serif" : "'Noto Sans Arabic', sans-serif"};
   font-weight: 400;
-  font-size: ${copy.isEn ? '19.5px' : '21px'};
+  font-size: ${copy.isEn ? (isYt ? '20.5px' : '19.5px') : isYt ? '21px' : '21px'};
   line-height: 1.56;
   color: #C2BCB0;
-  max-width: 550px;
+  max-width: ${isYt ? '626px' : '550px'};
   margin-top: ${copy.isEn ? '0' : '6px'};
 }
 .metric-pill {
@@ -959,6 +1159,7 @@ ${getSharedCss(fontCss, width, height)}
 function buildComparisonSplitHtml(post, spec, fontCss, lang = 'ar') {
   const { width, height, orientation } = spec;
   const isPortrait = orientation === 'portrait';
+  const isStory = orientation === 'story';
   const vc = post.visual_card || {};
   const copy = resolveLangCopy(post, lang);
 
@@ -981,8 +1182,174 @@ function buildComparisonSplitHtml(post, spec, fontCss, lang = 'ar') {
   const primaryLabelHtml = formatComparisonBadgeHtml(primaryRawLabel, lang);
   const secondaryLabelHtml = formatComparisonBadgeHtml(secondaryRawLabel, lang);
 
-  const nicheSvg = buildNicheMarkSvg(isPortrait ? 68 : 56, `${post.id}-${orientation}-${lang}`);
+  const nicheSvg = buildNicheMarkSvg(isStory ? 74 : isPortrait ? 68 : width >= 1260 ? 60 : 56, `${post.id}-${orientation}-${lang}`);
   const ambientSvg = buildAmbientArchSvg(width, height, 'comparison', lang);
+
+  if (isStory) {
+    // 1080x1920 vertical story comparison strictly inside safe zones (top >= 180, bottom >= 320, sides >= 96)
+    const backPhone = buildPhoneFrameHtml({
+      asset: secondaryAsset,
+      widthPx: 356,
+      bezelPx: 8.5,
+      outerRadiusPx: 46,
+      compactStatus: true,
+      extraClass: 'cmp-back-s',
+      labelHtml: `<span dir="${copy.dir}" class="pair-badge ${secondaryAsset.theme === 'light' ? 'pair-badge-light' : 'pair-badge-dark'}" style="font-size:13px;top:-40px;padding:6px 15px;">${secondaryLabelHtml}</span>`,
+    });
+    const frontPhone = buildPhoneFrameHtml({
+      asset: primaryAsset,
+      widthPx: 374,
+      bezelPx: 9,
+      outerRadiusPx: 48,
+      compactStatus: false,
+      extraClass: 'cmp-front-s',
+      labelHtml: `<span dir="${copy.dir}" class="pair-badge ${primaryAsset.theme === 'light' ? 'pair-badge-light' : 'pair-badge-dark'}" style="font-size:13px;top:-40px;padding:6px 15px;">${primaryLabelHtml}</span>`,
+    });
+
+    return `<!DOCTYPE html>
+<html lang="${lang}" dir="${copy.dir}">
+<head>
+<meta charset="utf-8" />
+<style>
+${getSharedCss(fontCss, width, height)}
+.story-shell {
+  position: relative;
+  z-index: 12;
+  width: 100%;
+  height: 100%;
+  padding: 184px 96px 324px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+.story-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.top-meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.eyebrow { font-size: ${copy.isEn ? '15px' : '21px'}; }
+.headline {
+  font-family: ${copy.isEn ? "'Newsreader', serif" : "'Amiri', serif"};
+  font-weight: ${copy.isEn ? 500 : 700};
+  font-size: ${copy.isEn ? '64px' : '72px'};
+  line-height: ${copy.isEn ? 1.12 : 1.38};
+  letter-spacing: ${copy.isEn ? '-0.022em' : '-0.004em'};
+  color: #F8F5EE;
+  max-width: 880px;
+}
+.subline {
+  margin-top: 16px;
+  font-family: ${copy.isEn ? "'Inter', sans-serif" : "'Noto Sans Arabic', sans-serif"};
+  font-weight: 400;
+  font-size: ${copy.isEn ? '22px' : '24px'};
+  line-height: 1.5;
+  color: #C4BEB2;
+  max-width: 800px;
+}
+.inline-metric-pill {
+  margin-top: 16px;
+  padding: 9px 24px;
+}
+.glass-pill-text { font-size: ${copy.isEn ? '16px' : '18px'}; }
+.cmp-story-stage {
+  position: relative;
+  width: 100%;
+  height: 760px;
+  margin-top: 16px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+}
+.cmp-back-s {
+  position: absolute !important;
+  left: 16px;
+  top: 84px;
+  transform: rotate(-4deg);
+  z-index: 6;
+}
+.cmp-front-s {
+  position: absolute !important;
+  right: 16px;
+  top: 48px;
+  transform: rotate(2.4deg);
+  z-index: 9;
+}
+.cmp-front-s .phone-shell {
+  box-shadow:
+    0 0 0 1px rgba(240, 220, 172, 0.44),
+    -30px 44px 80px rgba(0, 0, 0, 0.90),
+    0 16px 40px rgba(0, 0, 0, 0.65),
+    0 0 88px rgba(200, 169, 106, 0.16);
+}
+.story-footer {
+  width: 100%;
+  padding-top: 22px;
+  border-top: 1px solid rgba(229, 207, 160, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.footer-slogan { font-size: ${copy.isEn ? '23px' : '26px'}; }
+.footer-status { font-size: ${copy.isEn ? '15px' : '16.5px'}; margin-top: 0; }
+.footer-url { font-size: 22px; }
+.footer-handle { font-size: 18px; }
+</style>
+</head>
+<body>
+  <div class="canvas lang-${lang}">
+    ${ambientSvg}
+    <div class="noise-veil"></div>
+    <div class="story-shell">
+      <header class="story-header">
+        <div class="top-meta">
+          <div class="brand-emblem">${nicheSvg}</div>
+          <div class="eyebrow">
+            <span class="eyebrow-diamond"></span>
+            <span>${copy.kicker}</span>
+          </div>
+        </div>
+        <h1 class="headline">${copy.headline}</h1>
+        ${copy.subline ? `<p class="subline">${copy.subline}</p>` : ''}
+        ${
+          copy.metric
+            ? `<div class="glass-pill inline-metric-pill">
+          <span class="glass-pill-dot"></span>
+          <span class="glass-pill-text">${copy.metric}</span>
+        </div>`
+            : ''
+        }
+      </header>
+
+      <div class="cmp-story-stage">
+        ${backPhone}
+        ${frontPhone}
+      </div>
+
+      <footer class="story-footer">
+        <div class="footer-slogan">${copy.slogan}</div>
+        <div class="footer-link-block">
+          <span class="footer-url">${copy.footerUrl}</span>
+          <span class="footer-sep"></span>
+          <span class="footer-handle">@mishkaah_org</span>
+        </div>
+        <div class="footer-status">${copy.footerNote}</div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>`;
+  }
 
   if (isPortrait) {
     const backPhone = buildPhoneFrameHtml({
@@ -1114,21 +1481,22 @@ ${getSharedCss(fontCss, width, height)}
 </html>`;
   }
 
-  // Landscape 1200x675 — copy column (~45%), overlapping phones (~55%) with clean separation
+  // Landscape 1200x675 / 1280x720 — copy column (~45%), overlapping phones (~55%) with clean separation
+  const isYt = width >= 1260;
   const backPhone = buildPhoneFrameHtml({
     asset: secondaryAsset,
-    widthPx: 274,
-    bezelPx: 7.5,
-    outerRadiusPx: 40,
+    widthPx: isYt ? 280 : 274,
+    bezelPx: isYt ? 8 : 7.5,
+    outerRadiusPx: isYt ? 42 : 40,
     compactStatus: true,
     extraClass: 'cmp-back-l',
     labelHtml: `<span dir="${copy.dir}" class="pair-badge ${secondaryAsset.theme === 'light' ? 'pair-badge-light' : 'pair-badge-dark'}" style="font-size:11.5px;top:-38px;padding:5px 13px;">${secondaryLabelHtml}</span>`,
   });
   const frontPhone = buildPhoneFrameHtml({
     asset: primaryAsset,
-    widthPx: 288,
-    bezelPx: 8,
-    outerRadiusPx: 42,
+    widthPx: isYt ? 298 : 288,
+    bezelPx: isYt ? 8.5 : 8,
+    outerRadiusPx: isYt ? 44 : 42,
     compactStatus: true,
     extraClass: 'cmp-front-l',
     labelHtml: `<span dir="${copy.dir}" class="pair-badge ${primaryAsset.theme === 'light' ? 'pair-badge-light' : 'pair-badge-dark'}" style="font-size:11.5px;top:-38px;padding:5px 13px;">${primaryLabelHtml}</span>`,
@@ -1149,10 +1517,10 @@ ${getSharedCss(fontCss, width, height)}
   flex-direction: row;
 }
 .copy-col {
-  width: 536px;
-  padding-top: 42px;
-  padding-bottom: 34px;
-  padding-inline-start: 52px;
+  width: ${isYt ? '572px' : '536px'};
+  padding-top: ${isYt ? '46px' : '42px'};
+  padding-bottom: ${isYt ? '38px' : '34px'};
+  padding-inline-start: ${isYt ? '58px' : '52px'};
   padding-inline-end: 14px;
   display: flex;
   flex-direction: column;
@@ -1164,18 +1532,18 @@ ${getSharedCss(fontCss, width, height)}
   justify-content: space-between;
   gap: 14px;
 }
-.eyebrow { font-size: ${copy.isEn ? '12px' : '15.5px'}; }
+.eyebrow { font-size: ${copy.isEn ? (isYt ? '13px' : '12px') : isYt ? '17px' : '15.5px'}; }
 .copy-main {
   margin: auto 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 15px;
+  gap: ${isYt ? '17px' : '15px'};
 }
 .headline {
   font-family: ${copy.isEn ? "'Newsreader', serif" : "'Amiri', serif"};
   font-weight: ${copy.isEn ? 500 : 700};
-  font-size: ${copy.isEn ? '46px' : '50px'};
+  font-size: ${copy.isEn ? (isYt ? '50px' : '46px') : isYt ? '54px' : '50px'};
   line-height: ${copy.isEn ? 1.12 : 1.36};
   letter-spacing: ${copy.isEn ? '-0.02em' : '-0.004em'};
   color: #F8F5EE;
@@ -1183,10 +1551,10 @@ ${getSharedCss(fontCss, width, height)}
 .subline {
   font-family: ${copy.isEn ? "'Inter', sans-serif" : "'Noto Sans Arabic', sans-serif"};
   font-weight: 400;
-  font-size: ${copy.isEn ? '18px' : '19.5px'};
+  font-size: ${copy.isEn ? (isYt ? '19.5px' : '18px') : isYt ? '21px' : '19.5px'};
   line-height: 1.54;
   color: #C2BCB0;
-  max-width: 450px;
+  max-width: ${isYt ? '480px' : '450px'};
 }
 .metric-pill {
   padding: 9px 20px;
@@ -1211,15 +1579,15 @@ ${getSharedCss(fontCss, width, height)}
 }
 .cmp-back-l {
   position: absolute !important;
-  left: 34px;
-  top: 114px;
+  left: ${isYt ? '56px' : '34px'};
+  top: ${isYt ? '122px' : '114px'};
   transform: rotate(-3.5deg);
   z-index: 6;
 }
 .cmp-front-l {
   position: absolute !important;
-  left: 334px;
-  top: 78px;
+  left: ${isYt ? '364px' : '334px'};
+  top: ${isYt ? '84px' : '78px'};
   transform: rotate(2deg);
   z-index: 9;
 }
@@ -1283,6 +1651,7 @@ ${getSharedCss(fontCss, width, height)}
 function buildEditorialQuoteHtml(post, spec, fontCss, lang = 'ar') {
   const { width, height, orientation } = spec;
   const isPortrait = orientation === 'portrait';
+  const isStory = orientation === 'story';
   const vc = post.visual_card || {};
   const copy = resolveLangCopy(post, lang);
 
@@ -1303,10 +1672,13 @@ function buildEditorialQuoteHtml(post, spec, fontCss, lang = 'ar') {
       ? `<p class="editorial-sub">${copy.subline}</p>`
       : '';
 
-  const nicheSvg = buildNicheMarkSvg(isPortrait ? 68 : 56, `${post.id}-${orientation}-${lang}`);
+  const nicheSvg = buildNicheMarkSvg(isStory ? 74 : isPortrait ? 68 : width >= 1260 ? 60 : 56, `${post.id}-${orientation}-${lang}`);
   const ambientSvg = buildAmbientArchSvg(width, height, 'editorial', lang);
 
-  if (isPortrait) {
+  if (isPortrait || isStory) {
+    const padTop = isStory ? 188 : 68;
+    const padSide = isStory ? 96 : 78;
+    const padBottom = isStory ? 326 : 64;
     return `<!DOCTYPE html>
 <html lang="${lang}" dir="${copy.dir}">
 <head>
@@ -1318,7 +1690,7 @@ ${getSharedCss(fontCss, width, height)}
   z-index: 6;
   width: 100%;
   height: 100%;
-  padding: 68px 78px 64px;
+  padding: ${padTop}px ${padSide}px ${padBottom}px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1630,9 +2002,11 @@ ${getSharedCss(fontCss, width, height)}
 }
 
 export function buildCardHtml(post, formatSpec, lang = 'ar') {
+  const vc = post?.visual_card || {};
+  assertNoForbiddenPhrases(vc, `visual_card:${post?.id || 'unknown'}:${lang}`);
   const fontCss = buildFontFaceCss();
   const safeLang = VALID_LANGS.has(lang) ? lang : 'ar';
-  const layout = post?.visual_card?.layout || 'device_hero';
+  const layout = vc.layout || 'device_hero';
   switch (layout) {
     case 'comparison_split':
       return buildComparisonSplitHtml(post, formatSpec, fontCss, safeLang);
@@ -1755,7 +2129,9 @@ function parseArgs(argv) {
   const args = {
     id: '',
     all: false,
-    format: 'both',
+    format: '',
+    size: '',
+    sizes: '',
     lang: 'ar',
     queue: DEFAULT_QUEUE_PATH,
     outDir: DEFAULT_OUT_DIR,
@@ -1778,6 +2154,12 @@ function parseArgs(argv) {
       case '--format':
         args.format = next();
         break;
+      case '--size':
+        args.size = next();
+        break;
+      case '--sizes':
+        args.sizes = next();
+        break;
       case '--lang':
         args.lang = next().toLowerCase();
         break;
@@ -1795,6 +2177,29 @@ function parseArgs(argv) {
     }
   }
   return args;
+}
+
+function resolveRequestedFormats(args) {
+  const raw = args.sizes || args.size || args.format;
+  if (!raw) return [...DEFAULT_SIZES];
+  if (raw === 'both') return ['1080x1350', '1200x675'];
+  if (raw === 'all') return [...DEFAULT_SIZES];
+
+  const items = raw
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+  const resolved = [];
+  for (const item of items) {
+    const mapped = SIZE_ALIASES[item];
+    if (!mapped || !FORMATS[mapped]) {
+      throw new Error(
+        `Unsupported size/format "${item}". Use telegram (1080x1350), youtube (1280x720), story (1080x1920), 1200x675, or both.`
+      );
+    }
+    if (!resolved.includes(mapped)) resolved.push(mapped);
+  }
+  return resolved;
 }
 
 async function main() {
@@ -1817,7 +2222,7 @@ async function main() {
     throw new Error(`No posts found in ${args.queue}`);
   }
 
-  const formats = args.format === 'both' ? ['1080x1350', '1200x675'] : [args.format];
+  const formats = resolveRequestedFormats(args);
   let langs = [];
   if (args.lang === 'both') {
     langs = ['ar', 'en'];

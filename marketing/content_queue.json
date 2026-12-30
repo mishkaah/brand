@@ -42,7 +42,7 @@
       },
       "verified_fact_source": [
         "app/apps/mishkaah/lib/features/hadith_reader/hadith_reader_screen.dart",
-        "app/packages/mishkaah_data/test/hadith_riwayat_grouping_test.dart",
+        "app/apps/mishkaah/CHANGELOG.md",
         "landing/src/i18n/copy.ts"
       ]
     },
@@ -295,13 +295,13 @@
         "beats": [
           {
             "time": "0-2s",
-            "action": "Open directly on tapping an Ayah as the study sheet springs upward smoothly (immediate payoff, zero title slate).",
+            "action": "Open directly on tapping an Ayah to reveal the study sheet immediately (zero title slate).",
             "caption_ar": "اضغط على أي آية في المصحف",
             "caption_en": "Tap any verse in the Mushaf"
           },
           {
             "time": "2-8s",
-            "action": "Switch smoothly between built-in Ibn Kathir and Al-Saadi Tafseer.",
+            "action": "Switch directly between built-in Ibn Kathir and Al-Saadi Tafseer.",
             "caption_ar": "ابن كثير والسعدي مدمجان بلا تنزيل",
             "caption_en": "Ibn Kathir & Al-Saadi — built in offline"
           },
@@ -367,7 +367,7 @@
           "instagram_reels",
           "telegram"
         ],
-        "visual_style": "Crisp Alabaster light-mode capture, zero intro logo slate, calm tap timing, crisp Arabic + English captions.",
+        "visual_style": "Crisp Alabaster light-mode capture, zero intro logo slate, steady reading pace, crisp Arabic + English captions.",
         "hook_ar": "أذكار الصباح والمساء من حصن المسلم بخطّ المصحف وتخريجها الصحيح.",
         "hook_en": "Morning and Evening Adhkar from Hisn al-Muslim in your Mushaf script.",
         "beats": [
@@ -490,6 +490,398 @@
         "landing/src/i18n/copy.ts",
         "landing/public/screens/mushaf-dark.webp",
         "landing/public/screens/mushaf-light.webp"
+      ]
+    },
+    {
+      "id": "word-lens-morphology-tafsir",
+      "status": "draft",
+      "channel": "telegram_x_instagram",
+      "scheduled_phase": "phase_1_closed_preview",
+      "pillar": "word_lens",
+      "visual_card": {
+        "layout": "device_hero",
+        "screen_id": "mushaf",
+        "screen_theme": "dark",
+        "kicker_ar": "عدسة الكلمة",
+        "kicker_en": "WORD LENS",
+        "headline_ar": "جذر الكلمة وصرفها\nومعناها في التفسير",
+        "headline_en": "Word root, morphology,\nand anchored Tafseer.",
+        "subline_ar": "تفكيك الصيغة إلى أجزائها، وبيان الجذر والغريب مع موضعه من التفسير.",
+        "subline_en": "Prefix, stem, and suffix breakdown paired with root frequency and cited Tafseer.",
+        "highlight_metric_ar": "تحليل صرفي · ربط مباشر بالتفسير",
+        "highlight_metric_en": "Morphology · Cited Tafseer Span",
+        "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
+        "footer_url": "web.mishkaah.org"
+      },
+      "body_ar": "تقف أحياناً عند لفظة قرآنية دقيقة فتريد معرفة جذرها الثلاثي، وتصريفها، ومعناها في غريب القرآن، وأين شرحها المفسّرون تحديداً داخل النص الطويل.\n\nتمنحك «عدسة الكلمة» في مِشْكَاة ذلك كله من داخل صفحتك: تفكيك الكلمة إلى سابقةٍ وجذعٍ ولاحقة مع بيان قسمها الصرفي، وعدد ورود الجذر في القرآن الكريم، ومقتطفات التفسير وأسباب النزول مع تمييز العبارة المعنية بالضبط.\n\nجرّبها الآن عبر الويب: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
+      "body_en": "A single Quranic word often holds a layer of meaning that disappears unless you check its triliteral root, grammatical form, rare vocabulary note, and where classical exegetes discussed it.\n\nWord Lens in Mishkaah opens that context right on the page: morpheme breakdown (prefix, stem, suffix), Muyassar Gharib meaning, root occurrences across the Quran, and anchored Tafseer excerpts highlighting the exact quoted phrase.\n\nExplore the web preview at https://web.mishkaah.org · Mobile apps are in closed preview (@mishkaah_org).",
+      "variants": {
+        "telegram_ar": "<b>تستوقفك لفظة قرآنية فتريد جذرها وتصريفها، وأين شرحها المفسّر تحديداً داخل النص؟</b>\n\nفي <b>عدسة الكلمة</b> داخل مِشْكَاة: تفكيك الكلمة إلى أجزائها الصرفية، ومعناها في غريب القرآن، وعدد ورود الجذر في المصحف، مع مقتطف التفسير المميّز عند العبارة المقصودة.\n\nجرّبها الآن عبر الويب: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · @mishkaah_org",
+        "x_ar": "«عدسة الكلمة» في مِشْكَاة تجمع لك الجذر الثلاثي، وتفكيك الكلمة الصرفي، ومعناها في الغريب، وموضع شرحها في التفسير وأسباب النزول — من داخل صفحة المصحف.\n\nhttps://web.mishkaah.org · @mishkaah_org",
+        "x_en": "Word Lens in Mishkaah breaks any Quranic word into prefix, stem, and suffix—showing its triliteral root, Quranic occurrences, Gharib meaning, and the exact highlighted span in Tafseer.\n\nhttps://web.mishkaah.org",
+        "instagram_ar": "جذر الكلمة وصرفها ومعناها في التفسير.\n\nتفكيك الصيغة إلى أجزائها، وعدد ورود الجذر في القرآن، مع ربط مباشر بموضع شرح الكلمة في التفسير.\n\nweb.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_en": "Tap any Quranic word for its morpheme breakdown, triliteral root count, Gharib gloss, and highlighted Tafseer excerpt.\n\nweb.mishkaah.org · Mobile in closed preview."
+      },
+      "verified_fact_source": [
+        "app/apps/mishkaah/lib/features/quran_reader/widgets/word_lens_sheet.dart",
+        "app/packages/mishkaah_data/lib/src/repositories/quran/quran_study_queries.dart",
+        "landing/public/screens/mushaf-dark.webp"
+      ]
+    },
+    {
+      "id": "quran-root-concordance",
+      "status": "draft",
+      "channel": "telegram_x_instagram",
+      "scheduled_phase": "phase_1_closed_preview",
+      "pillar": "root_concordance",
+      "visual_card": {
+        "layout": "device_hero",
+        "screen_id": "search",
+        "screen_theme": "light",
+        "kicker_ar": "البحث بالجذر",
+        "kicker_en": "ROOT SEARCH",
+        "headline_ar": "البحث بالجذر اللغوي\nعبر القرآن كله",
+        "headline_en": "Root concordance.\nAcross 114 Surahs.",
+        "subline_ar": "تتبّع مشتقات الجذر الواحد مع ٧ معاجم لغوية تراثية.",
+        "subline_en": "Trace every derived word form alongside 7 classical Arabic lexicons.",
+        "highlight_metric_ar": "١١٤ سورة · ٧ معاجم لغوية",
+        "highlight_metric_en": "114 Surahs · 7 Classical Lexicons",
+        "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
+        "footer_url": "web.mishkaah.org"
+      },
+      "body_ar": "البحث الحرفي لا يكفي لفهم القرآن الكريم؛ فقد ترد الكلمة بصيغٍ متعدّدة من جذرٍ واحد يجمع بينها معنىً أصيل يغيب عند الاقتصار على لفظةٍ مفردة.\n\nيُتيح لك البحث بالجذر في مِشْكَاة تتبّع مواضع الجذر الواحد ومشتقاته عبر ١١٤ سورة، إلى جانب ٧ معاجم لغوية تراثية تردّ اللفظة إلى أصلها العربي الموثّق في موضعٍ واحد.\n\nافتح البحث الآن عبر الويب: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
+      "body_en": "Exact keyword search misses how the Quran weaves a single root through verbs, nouns, and participles across dozens of Surahs.\n\nMishkaah pairs Quran-wide root concordance across all 114 Surahs with 7 classical Arabic lexicons—letting researchers trace every derived form straight back to verified primary sources.\n\nTry it live at https://web.mishkaah.org · Mobile apps are in closed preview (@mishkaah_org).",
+      "variants": {
+        "telegram_ar": "<b>البحث الحرفي يُظهر لفظة واحدة.. أما البحث بالجذر فيجمع عائلة المعنى عبر القرآن كله.</b>\n\nفي <b>مِشْكَاة</b> يمكنك تتبّع مشتقات الجذر اللغوي في ١١٤ سورة، مع ٧ معاجم لغوية تراثية متصلة بالمصادر المحقّقة.\n\nجرّب البحث بالجذر: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · @mishkaah_org",
+        "x_ar": "لفهم استعمال لفظة قرآنية، اجمع مشتقاتها من جذرها الواحد.\n\nفي مِشْكَاة: بحثٌ بالجذر عبر ١١٤ سورة مع ٧ معاجم لغوية تراثية في موضعٍ واحد.\n\nhttps://web.mishkaah.org · @mishkaah_org",
+        "x_en": "Exact matching misses the richness of Arabic roots.\n\nMishkaah connects root concordance across all 114 Surahs with 7 classical Arabic lexicons—grounded strictly in primary texts.\n\nhttps://web.mishkaah.org",
+        "instagram_ar": "البحث بالجذر اللغوي عبر ١١٤ سورة.\n\nتتبّع مشتقات الجذر الواحد إلى جانب ٧ معاجم لغوية تراثية من مصادرها المحقّقة.\n\nweb.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_en": "Trace every derived form of an Arabic root across all 114 Surahs, alongside 7 classical lexicons.\n\nweb.mishkaah.org · Mobile in closed preview."
+      },
+      "verified_fact_source": [
+        "app/apps/mishkaah/lib/features/search/search_screen.dart",
+        "app/packages/mishkaah_data/lib/src/repositories/search_repository.dart",
+        "app/packages/mishkaah_data/assets/packs/packs_manifest.json",
+        "landing/src/i18n/copy.ts",
+        "landing/public/screens/search-light.webp"
+      ]
+    },
+    {
+      "id": "revelation-context-trust-tiers",
+      "status": "draft",
+      "channel": "telegram_x_instagram",
+      "scheduled_phase": "phase_1_closed_preview",
+      "pillar": "revelation_context",
+      "visual_card": {
+        "layout": "device_hero",
+        "screen_id": "mushaf",
+        "screen_theme": "light",
+        "kicker_ar": "سياق النزول",
+        "kicker_en": "REVELATION CONTEXT",
+        "headline_ar": "سياق النزول\nومستوى التوثيق لكل آية",
+        "headline_en": "Revelation context.\nWith clear trust tiers.",
+        "subline_ar": "المكّي والمدني والاستثناءات وترتيب النزول مع ذكر المصدر المختصر.",
+        "subline_en": "Makki/Madani classification, scholarly exceptions, and concise source attribution.",
+        "highlight_metric_ar": "مصدر مختصر · شارة توثيق واضحة",
+        "highlight_metric_en": "Short Source · Verified Trust Tier",
+        "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
+        "footer_url": "web.mishkaah.org"
+      },
+      "body_ar": "تنتشر في المنصات الرقمية رواياتٌ مرسلة عن أسباب النزول وتواريخ السور بلا عزوٍ ولا تمييز بين الثابت والمختلف فيه.\n\nبطاقة «سياق النزول» في مِشْكَاة تعرض المكّي والمدني، والاستثناءات المأثورة عن أهل العلم، وترتيب النزول والتاريخ الهجري عند ثبوته — مع ذكر المصدر المختصر ومستوى التوثيق بوضوح، دون إدراج أي معلومة غير موثّقة.\n\nاطّلع عليها الآن عبر الويب: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
+      "body_en": "Unsourced claims about when or why a verse was revealed circulate constantly online, blurring established facts with weak reports.\n\nMishkaah's Revelation Context card states Makki or Madani classification, scholarly exceptions, revelation order, and Hijri timing only when established—always carrying a short source citation and explicit verification badge.\n\nOpen the web preview at https://web.mishkaah.org · Mobile apps are in closed preview (@mishkaah_org).",
+      "variants": {
+        "telegram_ar": "<b>كثيراً ما تُتداول أخبارٌ عن أسباب النزول وتواريخ السور بلا مصدرٍ ولا تمييز بين الثابت والمختلف فيه.</b>\n\nفي بطاقة <b>سياق النزول</b> داخل مِشْكَاة: المكّي والمدني، والاستثناءات المأثورة، وترتيب النزول والتاريخ عند ثبوته، مع المصدر المختصر ومستوى التوثيق بوضوح.\n\nجرّبها عبر الويب: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · @mishkaah_org",
+        "x_ar": "بطاقة «سياق النزول» في مِشْكَاة تعرض المكّي والمدني والاستثناءات العلمية وترتيب النزول عند ثبوته — مع المصدر المختصر وشارة التوثيق لكل معلومة.\n\nhttps://web.mishkaah.org · @mishkaah_org",
+        "x_en": "Every revelation-context card in Mishkaah labels Makki/Madani status, scholarly exceptions, and Hijri timing only when verified—with a short source and explicit trust tier.\n\nhttps://web.mishkaah.org",
+        "instagram_ar": "سياق النزول ومستوى التوثيق لكل آية.\n\nالمكّي والمدني والاستثناءات العلمية مع المصدر المختصر وشارة توثيق واضحة، بلا معلومات غير موثّقة.\n\nweb.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_en": "Makki/Madani status, scholarly exceptions, concise source attribution, and explicit trust badges—never unverified claims.\n\nweb.mishkaah.org · Mobile in closed preview."
+      },
+      "verified_fact_source": [
+        "app/apps/mishkaah/lib/features/quran_reader/widgets/ayah_study_sheet.dart",
+        "app/apps/mishkaah/CHANGELOG.md",
+        "landing/public/screens/mushaf-light.webp"
+      ]
+    },
+    {
+      "id": "personal-library-collections",
+      "status": "draft",
+      "channel": "telegram_x_instagram",
+      "scheduled_phase": "phase_1_closed_preview",
+      "pillar": "personal_collections",
+      "visual_card": {
+        "layout": "device_hero",
+        "screen_id": "home",
+        "screen_theme": "dark",
+        "kicker_ar": "محفوظاتي",
+        "kicker_en": "COLLECTIONS",
+        "headline_ar": "محفوظاتك العلمية\nوملاحظاتك الموثّقة",
+        "headline_en": "Personal collections.\nSourced highlights and notes.",
+        "subline_ar": "إشارات وتمييزات وملاحظات مرتبطة بالقرآن والحديث والمتون داخل مجموعاتك.",
+        "subline_en": "Organize bookmarks, highlights, and cited notes across Quran, Hadith, and Matns.",
+        "highlight_metric_ar": "مجموعات متعدّدة · ربط بالمصدر",
+        "highlight_metric_en": "Multi-Collection · Source-Linked",
+        "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
+        "footer_url": "web.mishkaah.org"
+      },
+      "body_ar": "الفائدة التي تقرؤها اليوم في تفسيرٍ أو حديثٍ أو متنٍ شرعي تستحقّ أن تُحفظ بمصدرها الدقيق ضمن موضوعها، لا أن تضيع في لقطة شاشة منسية.\n\nفي قسم «محفوظاتي» داخل مِشْكَاة، تجمع إشاراتك وتمييزاتك وملاحظاتك الموثّقة من المصحف ودواوين الحديث والمتون العلمية داخل مجموعات متعدّدة — وكل محفوظةٍ تعيدك مباشرةً إلى سطرها في الكتاب الأصلي.\n\nنظّم محفوظاتك الآن عبر الويب: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
+      "body_en": "A valuable insight from Tafseer, Hadith, or a classical Matn belongs in a structured notebook—not buried in forgotten screenshots.\n\nMishkaah's Personal Library lets you file bookmarks, highlights, and cited notes into multiple collections across Quran, Hadith, and Matns, with every entry linking straight back to its exact passage.\n\nExplore it on Web at https://web.mishkaah.org · Mobile apps are in closed preview (@mishkaah_org).",
+      "variants": {
+        "telegram_ar": "<b>الفائدة العلمية تضيع حين تبقى لقطةَ شاشة بلا عنوانٍ ولا مصدر.</b>\n\nفي <b>محفوظاتي</b> داخل مِشْكَاة، تنظّم إشاراتك وتمييزاتك وملاحظاتك الموثّقة من القرآن والحديث والمتون ضمن مجموعاتٍ متعدّدة — وكل عنصر يعيدك إلى سطره الأصلي مباشرةً.\n\nجرّبها الآن: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · @mishkaah_org",
+        "x_ar": "الفوائد التي تجمعها من القرآن والحديث والمتون تستحق أن تُحفظ بمصدرها لا في لقطات شاشة.\n\nفي «محفوظاتي» بمِشْكَاة: مجموعات متعدّدة للإشارات والتمييزات والملاحظات الموثّقة مع عودة مباشرة إلى نفس السطر.\n\nhttps://web.mishkaah.org · @mishkaah_org",
+        "x_en": "Stop losing scholarly insights in forgotten screenshots.\n\nMishkaah's Personal Library organizes bookmarks, highlights, and cited notes across Quran, Hadith, and Matns—linking every item back to its exact line.\n\nhttps://web.mishkaah.org",
+        "instagram_ar": "محفوظاتك العلمية وملاحظاتك الموثّقة.\n\nمجموعات متعدّدة تجمع إشاراتك وتمييزاتك من القرآن والحديث والمتون، مع عودة دقيقة إلى المصدر الأصلي.\n\nweb.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_en": "Multi-collection bookmarks, highlights, and source-linked notes across Quran, Hadith, and classical Matns.\n\nweb.mishkaah.org · Mobile in closed preview."
+      },
+      "verified_fact_source": [
+        "app/apps/mishkaah/lib/features/vault/vault_screen.dart",
+        "app/apps/mishkaah/lib/features/vault/personal_library_actions.dart",
+        "app/apps/mishkaah/CHANGELOG.md",
+        "landing/public/screens/home-dark.webp"
+      ]
+    },
+    {
+      "id": "verified-share-cards-studio",
+      "status": "draft",
+      "channel": "telegram_x_instagram",
+      "scheduled_phase": "phase_1_closed_preview",
+      "pillar": "share_cards",
+      "visual_card": {
+        "layout": "comparison_split",
+        "screen_id": "mushaf",
+        "screen_theme": "dark",
+        "primary_label": "الوضع الداكن · آية موثّقة",
+        "primary_label_ar": "الوضع الداكن · آية موثّقة",
+        "primary_label_en": "Dark Mode · Verified Ayah",
+        "secondary_screen": {
+          "path": "adhkar-light.webp",
+          "label": "الوضع الفاتح · ذكر موثّق",
+          "label_ar": "الوضع الفاتح · ذكر موثّق",
+          "label_en": "Light Mode · Verified Dhikr",
+          "theme": "light"
+        },
+        "kicker_ar": "بطاقات المشاركة",
+        "kicker_en": "VERIFIED SHARE CARDS",
+        "headline_ar": "بطاقات مشاركة موثّقة\nبأربعة مقاسات قياسية",
+        "headline_en": "Verified share cards.\nIn four standard ratios.",
+        "subline_ar": "للآية أو نطاق من الآيات أو الحديث، بالرسم الصحيح والعزو الدقيق.",
+        "subline_en": "Share single verses, multi-ayah ranges, or Hadiths with exact edition seals.",
+        "highlight_metric_ar": "١:١ · ٤:٥ · ٩:١٦ · ١.٩١:١",
+        "highlight_metric_en": "1:1 · 4:5 · 9:16 · 1.91:1",
+        "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
+        "footer_url": "web.mishkaah.org"
+      },
+      "body_ar": "تنتشر كل يوم صور آياتٍ وأحاديث بأخطاء إملائية أو من غير اسم السورة أو مصدر الحديث، وبعلامات مائية تطغى على النص الشرعي.\n\nيُصدّر مِشْكَاة بطاقات مشاركة موثّقة للآية الواحدة أو نطاق من الآيات (حتى ١٠ آيات) أو الحديث الشريف، بأربعة مقاسات قياسية (١:١، ٤:٥، ٩:١٦، ١.٩١:١) وبمظاهر فاتحة وداكنة — مع العزو الدقيق وختم الطبعة المحقّقة وتذييلٍ هادئ لا يزاحم النص.\n\nأنشئ بطاقتك الآن عبر الويب: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
+      "body_en": "Every day, verse and Hadith graphics circulate with missing diacritics, omitted citations, and loud watermarks overshadowing the sacred text.\n\nMishkaah exports verified cards for single verses, contiguous ayah ranges (up to 10), and Hadiths across four standard aspect ratios (1:1, 4:5, 9:16, 1.91:1) in curated light and dark palettes—carrying exact attribution and quiet branding.\n\nTry it live at https://web.mishkaah.org · Mobile apps are in closed preview (@mishkaah_org).",
+      "variants": {
+        "telegram_ar": "<b>كم صورة لآيةٍ أو حديثٍ رأيتَها اليوم بخطٍّ رديءٍ أو بلا عزوٍ للسورة والمصدر؟</b>\n\nفي <b>مِشْكَاة</b> تُنشئ بطاقات مشاركة موثّقة لآيةٍ أو نطاق من الآيات أو حديث، بأربعة مقاسات قياسية (١:١، ٤:٥، ٩:١٦، ١.٩١:١) مع الرسم الصحيح وختم التوثيق دون شعاراتٍ صاخبة.\n\nجرّبها الآن: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · @mishkaah_org",
+        "x_ar": "بطاقات مشاركة موثّقة من مِشْكَاة للآية الواحدة أو نطاق من الآيات أو الحديث — بأربعة مقاسات (١:١، ٤:٥، ٩:١٦، ١.٩١:١) مع العزو الدقيق وبلا علاماتٍ صاخبة.\n\nhttps://web.mishkaah.org · @mishkaah_org",
+        "x_en": "Export verified Ayah, multi-ayah range, and Hadith cards directly from Mishkaah in 1:1, 4:5, 9:16, and 1.91:1—with exact citations, curated palettes, and quiet attribution.\n\nhttps://web.mishkaah.org",
+        "instagram_ar": "بطاقات مشاركة موثّقة بأربعة مقاسات قياسية.\n\nللآية أو نطاق من الآيات أو الحديث الشريف، بالرسم الصحيح والعزو الدقيق وبأربع لوحات لونية.\n\nweb.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_en": "Share single verses, multi-ayah ranges, or Hadiths in 1:1, 4:5, 9:16, and 1.91:1—with exact attribution and trusted-edition seals.\n\nweb.mishkaah.org · Mobile in closed preview."
+      },
+      "verified_fact_source": [
+        "app/apps/mishkaah/lib/features/quran_reader/widgets/share_verified_card_sheet.dart",
+        "app/apps/mishkaah/lib/shared/widgets/share_card_controls.dart",
+        "landing/public/screens/mushaf-dark.webp",
+        "landing/public/screens/adhkar-light.webp"
+      ]
+    },
+    {
+      "id": "hifz-masking-voice-tasmee",
+      "status": "draft",
+      "channel": "telegram_x_instagram",
+      "scheduled_phase": "phase_1_closed_preview",
+      "pillar": "hifz_tasmee",
+      "visual_card": {
+        "layout": "device_hero",
+        "screen_id": "mushaf",
+        "screen_theme": "dark",
+        "kicker_ar": "الحفظ والتسميع",
+        "kicker_en": "HIFZ & REVIEW",
+        "headline_ar": "إخفاء الكلمات والتسميع\nعلى صفحة المصحف",
+        "headline_en": "Word masking and recitation.\nOn your Mushaf page.",
+        "subline_ar": "أنماط إخفاء متنوّعة، وتكرار متباعد، وتسميع صوتي اختياري على جهازك.",
+        "subline_en": "Flexible masking modes, spaced repetition, and optional on-device voice review.",
+        "highlight_metric_ar": "اختبر · تقييم الإتقان · تسميع محلّي",
+        "highlight_metric_en": "Mask Test · Spaced Recall · Local Voice",
+        "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
+        "footer_url": "web.mishkaah.org"
+      },
+      "body_ar": "مراجعة الحفظ وحدك تحتاج إلى وسيلةٍ عملية تختبر بها استحضارك للآيات دون مغادرة موضعها البصري على صفحة المصحف.\n\nيُتيح لك شريط الحفظ في مِشْكَاة إخفاء الكلمات أو الآيات بضغطة واحدة، مع تقييمٍ واضح لمستوى الإتقان (متقن، جيد، تردّدت، إعادة) يبني جدول مراجعةٍ متباعدة، وخيار تسميع صوتي اختياري يعمل محلياً على جهازك دون رفع صوتك لأي خادم.\n\nجرّب مسارات الحفظ عبر الويب: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
+      "body_en": "Solo Quran revision works best when you can test recall directly on the exact Mushaf page your memory maps to.\n\nMishkaah's Hifz capsule offers one-tap word and verse masking, four-tier mastery ratings (Mastered, Good, Hesitated, Repeat) feeding spaced repetition, and optional on-device voice review—keeping your recitation private.\n\nExplore Hifz on Web at https://web.mishkaah.org · Mobile apps are in closed preview (@mishkaah_org).",
+      "variants": {
+        "telegram_ar": "<b>مراجعة الحفظ وحدك أيسر حين تختبر استحضارك فوق صفحة المصحف ذاتها.</b>\n\nفي <b>مِشْكَاة</b>: إخفاء الكلمات أو الآيات بضغطة واحدة، وتقييم إتقانٍ واضح للمراجعة المتباعدة، مع خيار تسميع صوتي محلّي على جهازك دون رفع أي تسجيل.\n\nجرّبه عبر الويب: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · @mishkaah_org",
+        "x_ar": "اختبر حفظك على نفس صفحة المصحف التي اعتدتها.\n\nمِشْكَاة يجمع أنماط إخفاء الكلمات، وتقييم الإتقان للمراجعة المتباعدة، وخيار التسميع الصوتي المحلّي على جهازك.\n\nhttps://web.mishkaah.org · @mishkaah_org",
+        "x_en": "Test Quran recall directly on the Mushaf page you memorized from.\n\nMishkaah pairs word/verse masking with spaced-repetition mastery grading and optional on-device voice review.\n\nhttps://web.mishkaah.org",
+        "instagram_ar": "إخفاء الكلمات والتسميع على صفحة المصحف.\n\nأنماط إخفاء متعدّدة، ومراجعة متباعدة بتقييم الإتقان، وخيار تسميع صوتي محلّي على جهازك.\n\nweb.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_en": "Mask words directly on your Mushaf page, grade recall for spaced repetition, and optionally review aloud locally on device.\n\nweb.mishkaah.org · Mobile in closed preview."
+      },
+      "verified_fact_source": [
+        "app/apps/mishkaah/lib/features/quran_reader/widgets/hifz_recitation_bar.dart",
+        "app/apps/mishkaah/lib/features/hifz/hifz_screen.dart",
+        "app/apps/mishkaah/lib/features/hifz/hifz_providers.dart",
+        "landing/public/screens/mushaf-dark.webp"
+      ]
+    },
+    {
+      "id": "classical-matns-toc-reader",
+      "status": "draft",
+      "channel": "telegram_x_instagram",
+      "scheduled_phase": "phase_1_closed_preview",
+      "pillar": "classical_matns",
+      "visual_card": {
+        "layout": "device_hero",
+        "screen_id": "library",
+        "screen_theme": "light",
+        "kicker_ar": "المتون العلمية",
+        "kicker_en": "CLASSICAL MATNS",
+        "headline_ar": "المتون العلمية التأسيسية\nبفهرس أبواب تفاعلي",
+        "headline_en": "Foundational classical Matns.\nStructured for study.",
+        "subline_ar": "١٠ متون أساسية فأكثر مع تمييز الفقرات وحفظ موضع القراءة.",
+        "subline_en": "10+ foundational scholarly texts with interactive chapters and saved highlights.",
+        "highlight_metric_ar": "+١٠ متون · فهرس أبواب وتمييز",
+        "highlight_metric_en": "10+ Matns · Chapter ToC & Highlights",
+        "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
+        "footer_url": "web.mishkaah.org"
+      },
+      "body_ar": "طالب العلم لا يكتفي بالتصفّح العابر، بل يحتاج إلى قارئٍ منظّم للمتون العلمية في أصول الفقه ومصطلح الحديث وغيرهما، يُسهل الرجوع إلى كل باب وتوثيق الفوائد أثناء الدرس.\n\nيضمّ مِشْكَاة أكثر من ١٠ متون علمية تأسيسية — مثل الرسالة للإمام الشافعي والورقات وألفية العراقي — مع فهرس أبواب تفاعلي، وتمييز للفقرات داخل محفوظاتك الخاصة، وعودة دقيقة إلى آخر موضع قرأته.\n\nتصفّح المتون عبر الويب: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
+      "body_en": "Studying foundational Islamic texts calls for more than a flat PDF—it requires chapter structure, quick reference, and highlights that stay organized across lessons.\n\nMishkaah includes 10+ foundational classical Matns—including Al-Risala by Imam al-Shafi'i, Al-Waraqat, and Alfiyyat al-Iraqi—with an interactive chapter table of contents, saved highlights, and exact resume markers.\n\nBrowse Matns on Web at https://web.mishkaah.org · Mobile apps are in closed preview (@mishkaah_org).",
+      "variants": {
+        "telegram_ar": "<b>دراسة المتون العلمية في ملفاتٍ جامدةٍ تصعّب البحث عن الباب وحفظ الفوائد أثناء الدرس.</b>\n\nفي <b>مِشْكَاة</b> تجد أكثر من ١٠ متون علمية تأسيسية — مثل الرسالة للشافعي والورقات وألفية العراقي — مع فهرس أبواب تفاعلي، وتمييز للفقرات، وحفظ تلقائي لموضع القراءة.\n\nافتح المكتبة الآن: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · @mishkaah_org",
+        "x_ar": "أكثر من ١٠ متون علمية تأسيسية داخل مِشْكَاة — مثل الرسالة للشافعي والورقات وألفية العراقي — بفهرس أبواب تفاعلي وتمييز للفقرات وعودة دقيقة لموضعك.\n\nhttps://web.mishkaah.org · @mishkaah_org",
+        "x_en": "10+ foundational classical Matns—including Al-Risala, Al-Waraqat, and Alfiyyat al-Iraqi—organized with interactive chapters, highlights, and exact reading progress.\n\nhttps://web.mishkaah.org",
+        "instagram_ar": "المتون العلمية التأسيسية بفهرس أبواب تفاعلي.\n\nأكثر من ١٠ متون أصيلة مع تمييز الفقرات وحفظ موضع القراءة داخل مكتبةٍ واحدة.\n\nweb.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_en": "10+ foundational classical Matns with an interactive table of contents, highlights, and exact resume markers.\n\nweb.mishkaah.org · Mobile in closed preview."
+      },
+      "verified_fact_source": [
+        "app/apps/mishkaah/lib/features/matn_reader/matn_reader_screen.dart",
+        "app/packages/mishkaah_data/lib/src/repositories/library_repository.dart",
+        "app/packages/mishkaah_data/assets/packs/shards/usul_and_qawaid.v2.json",
+        "app/packages/mishkaah_data/assets/packs/shards/hadith_and_shuruh.v2.json",
+        "landing/src/i18n/copy.ts",
+        "landing/public/screens/library-light.webp"
+      ]
+    },
+    {
+      "id": "two-page-spread-study-desk",
+      "status": "draft",
+      "channel": "telegram_x_instagram",
+      "scheduled_phase": "phase_1_closed_preview",
+      "pillar": "study_desk",
+      "visual_card": {
+        "layout": "device_hero",
+        "screen_id": "mushaf",
+        "screen_theme": "light",
+        "kicker_ar": "سطح المكتب والدراسة",
+        "kicker_en": "STUDY DESK",
+        "headline_ar": "وضع الصفحتين المتقابلتين\nومعاين الدراسة الجانبي",
+        "headline_en": "Two-page Mushaf spread.\nSide-by-side study.",
+        "subline_ar": "تخطيط يحاكي المصحف المفتوح على الشاشات الواسعة مع عرض التفسير بجانبه.",
+        "subline_en": "An open-book Mushaf spread for wide screens with an anchored study panel.",
+        "highlight_metric_ar": "صفحتان متقابلتان · وضع العرض الواسع",
+        "highlight_metric_en": "Open Spread · Wide Study Mode",
+        "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
+        "footer_url": "web.mishkaah.org"
+      },
+      "body_ar": "على شاشات الأجهزة اللوحية وسطح المكتب، يضيع نصف عرض الشاشة في هوامش فارغة لا تخدم القراءة ولا تتيح لك رؤية صفحتين متقابلتين كما في المصحف الورقي.\n\nيُوفّر مِشْكَاة وضع الصفحتين المتقابلتين ووضع العرض الواسع، مع إخفاء تلقائي للقائمة الجانبية لتتفرّغ الشاشة لصفحات القرآن — ويمكنك النقر بزر الفأرة الأيمن على أي آية لفتح التفسير وسياق النزول بجانب الصفحة مباشرةً.\n\nجرّبه على حاسوبك الآن: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
+      "body_en": "On tablets and desktops, most Quran apps stretch a single narrow column across a wide display, wasting space instead of giving you the clarity of an open book.\n\nMishkaah offers a true two-page Mushaf spread, an independent Wide Mode, auto-hiding navigation, and right-click ayah study—so Tafseer and revelation context open right beside the page.\n\nTry it on desktop at https://web.mishkaah.org · Mobile apps are in closed preview (@mishkaah_org).",
+      "variants": {
+        "telegram_ar": "<b>على الحاسوب والجهاز اللوحي، لا يليق بالمصحف أن يبقى عموداً ضيقاً تحيط به فراغات مهدرة.</b>\n\nفي <b>مِشْكَاة</b>: وضع الصفحتين المتقابلتين الذي يحاكي المصحف المفتوح، مع إخفاء تلقائي للقائمة الجانبية وفتح التفسير والدراسة بجانب الصفحة بنقرة يمين.\n\nافتح نسخة الويب على حاسوبك: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · @mishkaah_org",
+        "x_ar": "مصحف مِشْكَاة على الحاسوب والجهاز اللوحي: وضع الصفحتين المتقابلتين، ووضع العرض الواسع، وفتح التفسير بجانب الآية مباشرةً بنقرة يمين.\n\nhttps://web.mishkaah.org · @mishkaah_org",
+        "x_en": "On wide screens, Mishkaah opens like a real Mushaf: a two-page spread, Wide Mode, auto-hidden sidebar, and right-click Tafseer study right beside the page.\n\nhttps://web.mishkaah.org",
+        "instagram_ar": "وضع الصفحتين المتقابلتين ومكتب الدراسة.\n\nتخطيط يحاكي المصحف المفتوح على الشاشات الواسعة، مع فتح التفسير وسياق النزول بجانب الصفحة.\n\nweb.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_en": "Read an open two-page Mushaf spread on tablets and desktops, with Tafseer and context docked cleanly beside the page.\n\nweb.mishkaah.org · Mobile in closed preview."
+      },
+      "verified_fact_source": [
+        "app/apps/mishkaah/lib/features/quran_reader/widgets/mushaf_page_view.dart",
+        "app/apps/mishkaah/lib/features/quran_reader/widgets/mushaf_page_canvas.dart",
+        "app/apps/mishkaah/CHANGELOG.md",
+        "landing/public/screens/mushaf-light.webp"
+      ]
+    },
+    {
+      "id": "nine-tafaseer-comparative-study",
+      "status": "draft",
+      "channel": "telegram_x_instagram",
+      "scheduled_phase": "phase_1_closed_preview",
+      "pillar": "comparative_tafseer",
+      "visual_card": {
+        "layout": "device_hero",
+        "screen_id": "library",
+        "screen_theme": "dark",
+        "kicker_ar": "أمهات التفاسير",
+        "kicker_en": "NINE TAFSEERS",
+        "headline_ar": "تسعة من أمهات التفاسير\nللمقارنة عند كل آية",
+        "headline_en": "Nine major Tafseers.\nReady beside every verse.",
+        "subline_ar": "ابن كثير، السعدي، الطبري، القرطبي، البغوي، الجلالين، ابن عطية، ابن عاشور، وزاد المسير.",
+        "subline_en": "Ibn Kathir, Al-Saadi, Tabari, Qurtubi, Baghawi, Jalalayn, Ibn Atiyah, Ibn Ashur, and Zad al-Masir.",
+        "highlight_metric_ar": "٩ تفاسير معتمدة · تبديل فوري",
+        "highlight_metric_en": "9 Classical Tafseers · Side-by-Side",
+        "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
+        "footer_url": "web.mishkaah.org"
+      },
+      "body_ar": "تختلف مناهج المفسّرين بين المأثور والفقهي واللغوي والبياني؛ والمقارنة بينها عند آية واحدة تعطي الباحث فهماً لا يبلغه كتاب واحد بمفرده.\n\nيجمع مِشْكَاة تسعة من أمهات كتب التفسير — ابن كثير والسعدي مدمجان بلا تنزيل، وإلى جانبهما الطبري والقرطبي والبغوي والجلالين وابن عطية وابن عاشور وزاد المسير — مع إمكانية التبديل بينها عند نفس الآية وحفظ أي فقرة بمصدرها الدقيق.\n\nتصفّحها الآن عبر الويب: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
+      "body_en": "Classical exegesis spans narration, jurisprudence, language, and rhetoric—comparing schools on a single verse reveals depth no solitary volume can carry.\n\nMishkaah gathers 9 major Tafseers: Ibn Kathir and Al-Saadi built in offline, alongside Al-Tabari, Al-Qurtubi, Al-Baghawi, Al-Jalalayn, Ibn Atiyah, Ibn Ashur, and Zad al-Masir—linked to every verse with cited excerpt saving.\n\nOpen the library on Web at https://web.mishkaah.org · Mobile apps are in closed preview (@mishkaah_org).",
+      "variants": {
+        "telegram_ar": "<b>المقارنة بين مناهج المفسّرين عند آيةٍ واحدة تفتح من الفهم ما لا يغني عنه كتابٌ مفرد.</b>\n\nفي <b>مِشْكَاة</b> تجتمع ٩ من أمهات التفاسير: ابن كثير والسعدي مدمجان بلا تنزيل، إلى جانب الطبري والقرطبي والبغوي والجلالين وابن عطية والتحرير والتنوير وزاد المسير — مع حفظ أي فقرة بمصدرها.\n\nافتح المكتبة الآن: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · @mishkaah_org",
+        "x_ar": "٩ من أمهات كتب التفسير للمقارنة عند كل آية في مِشْكَاة:\nابن كثير · السعدي · الطبري · القرطبي · البغوي · الجلالين · ابن عطية · ابن عاشور · زاد المسير.\n\nhttps://web.mishkaah.org · @mishkaah_org",
+        "x_en": "Compare 9 classical Tafseers on any verse in Mishkaah:\nIbn Kathir, Al-Saadi (built-in), Al-Tabari, Al-Qurtubi, Al-Baghawi, Al-Jalalayn, Ibn Atiyah, Ibn Ashur, and Zad al-Masir.\n\nhttps://web.mishkaah.org",
+        "instagram_ar": "تسعة من أمهات التفاسير للمقارنة عند كل آية.\n\nابن كثير والسعدي مدمجان، ومعهما الطبري والقرطبي والبغوي والجلالين وابن عطية وابن عاشور وزاد المسير.\n\nweb.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_en": "Nine major Tafseers linked to every verse: Ibn Kathir, Al-Saadi, Tabari, Qurtubi, Baghawi, Jalalayn, Ibn Atiyah, Ibn Ashur, and Zad al-Masir.\n\nweb.mishkaah.org · Mobile in closed preview."
+      },
+      "verified_fact_source": [
+        "app/packages/mishkaah_data/assets/packs/packs_manifest.json",
+        "app/packages/mishkaah_data/lib/src/repositories/quran/quran_study_queries.dart",
+        "app/packages/mishkaah_data/lib/src/repositories/library_repository.dart",
+        "landing/src/i18n/copy.ts",
+        "landing/public/screens/library-dark.webp"
+      ]
+    },
+    {
+      "id": "fourteen-hadith-collections-72k",
+      "status": "draft",
+      "channel": "telegram_x_instagram",
+      "scheduled_phase": "phase_1_closed_preview",
+      "pillar": "hadith_collections",
+      "visual_card": {
+        "layout": "device_hero",
+        "screen_id": "library",
+        "screen_theme": "dark",
+        "kicker_ar": "دواوين السنة",
+        "kicker_en": "HADITH CORPUS",
+        "headline_ar": "الدواوين الأربعة عشر\nو٧٢٬٤٤٨ حديثاً موثّقاً",
+        "headline_en": "14 Hadith collections.\n72,448 verified narrations.",
+        "subline_ar": "الصحيحان والسنن والمسانيد مع تجميع الروايات المترابطة وحفظ كل إسناد.",
+        "subline_en": "Sahihayn, Sunan, and Musnad collections with cross-book narration grouping.",
+        "highlight_metric_ar": "٩٬٩٣٣ عنقود رواية · ١٤ ديواناً",
+        "highlight_metric_en": "9,933 Narration Clusters · 14 Books",
+        "footer_note_ar": "متاح الآن عبر الويب · الجوال في تجربة مغلقة",
+        "footer_note_en": "Live Web Preview · Mobile in closed preview",
+        "footer_url": "web.mishkaah.org"
+      },
+      "body_ar": "تتفرّق كتب السنة المعتمدة بين مواقع وموسوعات يصعب ربط رواياتها أو مراجعة أسانيدها المستقلة دون عناء.\n\nتجمع مكتبة مِشْكَاة ١٤ ديواناً للحديث تضمّ ٧٢٬٤٤٨ رواية عبر الصحيحين والسنن والمسانيد، ومرتبطة في ٩٬٩٣٣ عنقود رواية يجمع ٣٥٬٣٥٨ حديثاً مترابطاً منها ٧٬٦١٠ عناقيد عابرة للكتب — مع احتفاظ كل رواية بسلسلة إسنادها المستقلة.\n\nاستكشف دواوين السنة عبر الويب: https://web.mishkaah.org · تطبيقات الجوال في تجربة مغلقة (@mishkaah_org).",
+      "body_en": "Checking a narration across the Sahihayn, Sunan, and Musnad collections usually means jumping between disconnected websites without seeing how parallel chains relate.\n\nMishkaah gathers 14 Hadith collections totaling 72,448 narrations, linked into 9,933 narration clusters (35,358 cross-referenced entries, including 7,610 cross-book clusters)—while preserving each narration's independent Isnad.\n\nExplore the Hadith library at https://web.mishkaah.org · Mobile apps are in closed preview (@mishkaah_org).",
+      "variants": {
+        "telegram_ar": "<b>الوصول إلى الحديث في مصدره الأصلي ومعرفة رواياته عبر الكتب المختلفة أساسٌ في التحقيق.</b>\n\nفي <b>مِشْكَاة</b> تجتمع ١٤ ديواناً للحديث تضمّ <b>٧٢٬٤٤٨ حديثاً</b> بين الصحيحين والسنن والمسانيد، ومربوطة في ٩٬٩٣٣ عنقود رواية مع حفظ سلسلة الإسناد المستقلة لكل طريق.\n\nتصفّحها الآن: <a href=\"https://web.mishkaah.org\">web.mishkaah.org</a>\nتطبيقات الجوال في تجربة مغلقة حالياً · @mishkaah_org",
+        "x_ar": "١٤ ديواناً للحديث داخل مِشْكَاة: ٧٢٬٤٤٨ رواية عبر الصحيحين والسنن والمسانيد، مربوطة في ٩٬٩٣٣ عنقود رواية (منها ٧٬٦١٠ عابرة للكتب) مع حفظ كل إسناد مستقل.\n\nhttps://web.mishkaah.org · @mishkaah_org",
+        "x_en": "14 Hadith collections in Mishkaah: 72,448 narrations across the Sahihayn, Sunan, and Musnad works—linked into 9,933 clusters (7,610 cross-book) with every independent Isnad preserved.\n\nhttps://web.mishkaah.org",
+        "instagram_ar": "الدواوين الأربعة عشر و٧٢٬٤٤٨ حديثاً موثّقاً.\n\nالصحيحان والسنن والمسانيد في مكتبةٍ واحدة، مع ٩٬٩٣٣ عنقود رواية وحفظ الإسناد المستقل لكل طريق.\n\nweb.mishkaah.org · الجوال في تجربة مغلقة.",
+        "instagram_en": "72,448 Hadiths across 14 collections—clustered into 9,933 related narration groups while preserving every independent Isnad.\n\nweb.mishkaah.org · Mobile in closed preview."
+      },
+      "verified_fact_source": [
+        "app/apps/mishkaah/lib/features/hadith_reader/hadith_reader_screen.dart",
+        "app/packages/mishkaah_data/assets/packs/packs_manifest.json",
+        "app/apps/mishkaah/CHANGELOG.md",
+        "landing/public/screens/library-dark.webp"
       ]
     }
   ]

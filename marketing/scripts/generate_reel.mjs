@@ -73,6 +73,7 @@ const FORBIDDEN_PHRASES = [
   'نص مصون',
   'وَعِلْمٌ مَأْمُون',
   'وعلم مأمون',
+  'Preserved Text. Trusted Knowledge.',
   'Wave 1',
   'wave 1',
   'تصميم سكينة',
@@ -85,6 +86,13 @@ const FORBIDDEN_PHRASES = [
   'في خاطرك',
   'تقرأ أفكارك',
   'يرتاح له بصرك',
+  'الانتقال السلس',
+  'تنقّل سلس',
+  'بسلاسة',
+  'حركة سلسة',
+  'smooth transitions',
+  'smoothly',
+  'fluid animations',
 ];
 
 const CONTACT_SAMPLE_RATIOS = [1.4 / 15, 4.5 / 15, 7.2 / 15, 9.8 / 15, 11.4 / 15, 14.0 / 15];
@@ -328,8 +336,11 @@ function escapeHtml(str) {
 
 function assertNoForbiddenPhrases(obj, context) {
   const blob = JSON.stringify(obj);
+  const lower = blob.toLowerCase();
   for (const phrase of FORBIDDEN_PHRASES) {
-    if (blob.includes(phrase)) {
+    const isLatin = /[A-Za-z]/.test(phrase);
+    const matched = isLatin ? lower.includes(phrase.toLowerCase()) : blob.includes(phrase);
+    if (matched) {
       throw new Error(`Forbidden legacy/banned phrase "${phrase}" detected in ${context}`);
     }
   }
@@ -563,7 +574,7 @@ function buildReelHtml({ post, lang, duration, cfg, emblem, fontCss }) {
   const captionTitleSize = isAr ? 46 : 42;
   const captionLineHeight = isAr ? 1.48 : 1.18;
 
-  // Timeline ratios mapped smoothly to --duration (exact 0-3.0 / 3.0-8.5 / 8.5-12.2 / 12.2-15.0 at 15s)
+  // Timeline ratios mapped proportionally to --duration (exact 0-3.0 / 3.0-8.5 / 8.5-12.2 / 12.2-15.0 at 15s)
   const T = {
     dur: duration,
     s1End: duration * (3.0 / 15),
@@ -1220,7 +1231,7 @@ const easeOutQuint = (x) => 1 - Math.pow(1 - x, 5);
 const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
 const easeInCubic = (x) => x * x * x;
 const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-// Smooth damped spring settle (0 -> 1 with crisp gentle overshoot <= 1.018)
+// Damped spring settle (0 -> 1 with crisp gentle overshoot <= 1.018)
 const easeSpring = (x) => {
   if (x <= 0) return 0;
   if (x >= 1) return 1;
@@ -1725,7 +1736,7 @@ Options:
   --lang <ar|en>        Monolingual reel language (default: ar)
   --fps <30|60>         Frame rate (default: 30)
   --duration <sec>      Reel duration in seconds (default: 15)
-  --audio <path>        Optional background audio track (looped & faded smoothly)
+  --audio <path>        Optional background audio track (looped & faded gently)
   --out-dir <dir>       Output directory (default: brand/marketing/output/reels)
   --out <path>          Exact output MP4 path
   --queue <path>        Custom content_queue.json path

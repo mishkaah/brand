@@ -43,7 +43,10 @@ Every draft in `content_queue.json` and every rendered promo card must look and 
      - `--lang en` cards are **100% English (`dir="ltr"`)**: English eyebrow, `Newsreader`/`Inter` headline & subline, English metric pill, canonical English slogan (`Your home for trusted Islamic knowledge`), English footer (`Live Web Preview · Mobile in closed preview`), and English comparison badges (`Arabic · "Al-Kursi"` / `English · "Cave"`). Output files use `-en-1080x1350.png` and `-en-1200x675.png`.
 5. **Short Video Hook Rule (0–2 Seconds):**
    - Never start a Reel/Short on a logo, title card, or slow fade-in.
-   - Open at `0–2s` on the **immediate visual payoff**: pinching smoothly to `400%` Tahajjud Zoom, typing `"Cave"` and landing straight on Surah Al-Kahf, tapping one verse to reveal Ibn Kathir + Revelation Context, or opening parallel Hadith narrations in a single tap.
+   - Open at `0–2s` on the **immediate visual payoff**: magnifying straight to `400%` Tahajjud Zoom, typing `"Cave"` and landing straight on Surah Al-Kahf, tapping one verse to reveal Ibn Kathir + Revelation Context, or opening parallel Hadith narrations in a single tap.
+6. **Substance-First Rule (Never Brag About Table Stakes):**
+   - **Never** present expected craftsmanship — transitions, scrolling, animation physics, `"تنقّل سلس"`, `"سلاسة"`, `"الانتقال السلس"`, `"بسلاسة"`, `"حركة سلسة"`, `"smooth transitions"`, `"smoothly"`, `"fluid animations"`, or `"calm tap counters"` — as selling points, hooks, or headlines.
+   - Flagship products assume refined engineering by default. Spend every word on **authentic primary sources, scholarly depth, and substantive capabilities** that genuinely serve a Muslim reader and student of knowledge.
 
 ---
 
@@ -92,7 +95,7 @@ Mishkaah already contains a zero-friction, respectful organic distribution mecha
 - **English Hook (0–3s):** "One Hadith. All its Riwayat and Isnad chains, gathered cleanly."
 - **Screen Flow to Record:**
   1. Open a Hadith in `Hadith Reader` (e.g., *إنما الأعمال بالنيات*).
-  2. Toggle the Isnad fold smoothly to show the full chain, then collapse it back for clean Matn focus.
+  2. Toggle the Isnad fold directly to show the full chain, then collapse it back for clean Matn focus.
   3. Tap **الروايات المرتبطة / Grouped Riwayat** to inspect parallel narrations side-by-side without leaving the screen.
 - **Calm CTA (17–20s):** «جرّبه الآن عبر الويب: `web.mishkaah.org` · وتابع التحديثات في `@mishkaah_org`.» / "Explore on the web at `web.mishkaah.org` · Follow updates on `@mishkaah_org`."
 
@@ -123,7 +126,7 @@ Mishkaah already contains a zero-friction, respectful organic distribution mecha
 - **English Hook (0–3s):** "Built for night prayer and study: 400% Tahajjud Zoom across 8 Quran Riwayat."
 - **Screen Flow to Record:**
   1. Open the Mushaf on a tablet/desktop in Dark Obsidian (`#09090B`) mode.
-  2. Smoothly step the font zoom up to `400%` (Tahajjud XL), showing razor-sharp classical script with zero clutter.
+  2. Step the font zoom up to `400%` (Tahajjud XL), showing razor-sharp classical script with zero clutter.
   3. Open Mushaf layout/Riwayah picker and switch cleanly between Hafs and Warsh (showing 8 Riwayat & 11 layouts).
 - **Calm CTA:** «افتح المصحف الآن على `web.mishkaah.org` · وسجّل لقائمة الإصدار المستقر في `mishkaah.org`.»
 
@@ -140,7 +143,7 @@ Mishkaah already contains a zero-friction, respectful organic distribution mecha
 ### Script 6 — Linked Verse Study: Tafseer, Word Lens & Revelation Context
 - **Duration:** 24s
 - **Arabic Hook (0–3s):** «التفسير وسياق النزول وعدسة الكلمة مرتبطةٌ بكل آية في موضعها.»
-- **English Hook (0–3s):** "Tap any verse—Tafseer, revelation context, and word-by-word lens rise smoothly."
+- **English Hook (0–3s):** "Tap any verse—Tafseer, revelation context, and word-by-word lens open in place."
 - **Screen Flow to Record:**
   1. Tap a verse in the Mushaf; show the synchronized verse bloom and rising study sheet.
   2. Switch between built-in **ابن كثير** and **السعدي** (zero download needed).
@@ -232,7 +235,7 @@ Honest operational split between what runs deterministically inside this reposit
 | **X (Twitter) publishing** | **Requires Owner Action / External Credentials** | Manual posting, Buffer/Typefully, or X API | X API **Basic tier is paid (USD 200/mo)**; Free tier has strict write-only limits and fragile app reviews. **Recommendation:** Keep X manual (copy from `content_queue.json` + attach rendered `1200×675` PNG) or use a low-cost scheduler like Buffer until stable launch. |
 | **Instagram & Threads publishing** | **Requires Owner Action / External Credentials** | Meta Business Suite (manual) or Meta Graph API | Programmatic API requires a **Meta Business Account**, Facebook Page linkage, Meta App Review, and long-lived Graph API tokens. **Recommendation:** Upload rendered `1080×1350` PNGs manually via Meta Business Suite (5 min/week). |
 | **YouTube Shorts & TikTok uploads** | **Requires Owner Action / External Credentials** | YouTube Studio / TikTok Studio (manual) | Requires channel creation, OAuth verification (YouTube Data API audits unverified apps to private-only uploads), and authentic screen-recorded clips. |
-| **Live screen-demo reels (`9:16` `1080×1920`, `60fps`)** | **Automated today** | `brand/marketing/scripts/generate_live_reel.mjs` + `_record_native_ios_demo.py` (native iOS Simulator default) / `_record_live_demo.py` (Playwright web fallback) | Defaults to `--target ios --fps 60` for authentic native iOS Simulator capture with smooth compositor motion; pass `--target web` when Playwright web recording is preferred. Optional manual recording remains available via QuickTime. |
+| **Live screen-demo reels (`9:16` `1080×1920` & `16:9` `1280×720`, `60fps`)** | **Automated today** | `brand/marketing/scripts/generate_live_reel.mjs` (`--target flutter --format both` / native capture / Playwright fallback) | Renders verified vertical Shorts/Reels/Stories and landscape YouTube videos from real app interactions. Optional manual recording remains available via QuickTime. |
 | **Google Search Console & Bing Webmaster verification** | **Manual Owner Action** | Cloudflare DNS + GSC / Bing dashboards | One-time owner DNS `TXT` verification on `mishkaah.org` and submission of `https://mishkaah.org/sitemap.xml`. |
 | **Waitlist Stable-Launch Email Blast** | **Manual Owner Action** (Phase 4 only) | Resend / Postmark / Cloudflare Email Routing | Requires verified sending domain (`DKIM`/`SPF`/`DMARC` on `mishkaah.org`) and explicit owner trigger when Stable launches. |
 
@@ -240,51 +243,71 @@ Honest operational split between what runs deterministically inside this reposit
 
 ## 6. Asset Production Catalog & Live Reel Pipeline
 
-### 6.1 Complete 10-Post Static Promo Card Catalog
+### 6.1 Complete 20-Pillar Multi-Format Static Promo Card Catalog
 
-Every post in `brand/marketing/content_queue.json` carries full bilingual AR + EN copy and renders cleanly offline via `brand/marketing/scripts/generate_promo_card.mjs` (Brand System v2.4 standalone Arch Niche Emblem, canonical slogans, strict monolingual mode).
-
-| # | Slug (`id`) | Layout | Screen / Mode | Rendered Languages | Output Sizes |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | `hadith-riwayat-isnad` | `device_hero` | `library` (light) | AR | `1080×1350`, `1200×675` |
-| 2 | `unified-library-60-books` | `device_hero` | `library` (dark) | AR + EN | `1080×1350`, `1200×675` |
-| 3 | `bilingual-fast-search` | `comparison_split` | `search` (dark) + `en/search-light.webp` | AR + EN | `1080×1350`, `1200×675` |
-| 4 | `tahajjud-zoom-8-riwayat` | `device_hero` | `mushaf` (light) | AR | `1080×1350`, `1200×675` |
-| 5 | `zero-login-sync-links` | `device_hero` | `home` (dark) | AR | `1080×1350`, `1200×675` |
-| 6 | `mishkaah-covenant-privacy` | `editorial_quote` | Typographic poster (no phone) | AR | `1080×1350`, `1200×675` |
-| 7 | `linked-verse-study-context` | `device_hero` | `mushaf` (dark) | AR + EN | `1080×1350`, `1200×675` |
-| 8 | `hisn-adhkar-daily-sources` | `device_hero` | `adhkar` (light) | AR + EN | `1080×1350`, `1200×675` |
-| 9 | `khatma-hifz-multi-profiles` | `device_hero` | `home` (light) | AR + EN | `1080×1350`, `1200×675` |
-| 10 | `mushaf-customization-themes` | `comparison_split` | `mushaf` (dark) + `mushaf-light.webp` | AR + EN | `1080×1350`, `1200×675` |
-
-> **On-demand EN renders:** Posts #1, #4, #5, and #6 already include complete English copy in `content_queue.json` and can be rendered anytime with `--lang en` (e.g., `node scripts/generate_promo_card.mjs --id hadith-riwayat-isnad --format both --lang en`).
-
-### 6.2 Live Demo Reel Pipeline (`generate_live_reel.mjs`)
-
-For authentic, high-trust vertical demos (`9:16`, `1080×1920`) showcasing real in-app interactions, use `brand/marketing/scripts/generate_live_reel.mjs`. By default, live reels record directly from the native iOS Simulator at `60fps` via `_record_native_ios_demo.py`, with Playwright web capture (`_record_live_demo.py`) available via `--target web`:
+Every pillar in `brand/marketing/content_queue.json` carries full bilingual AR + EN copy verified against real files in `mishkaah/app` and `mishkaah/landing`, and renders offline via `brand/marketing/scripts/generate_promo_card.mjs` (Brand System v2.4 standalone Arch Niche Emblem, canonical slogans, strict monolingual mode, expanded `FORBIDDEN_PHRASES` guard):
 
 ```bash
-node scripts/generate_live_reel.mjs --scenario <name|all> [--target ios|web] [--lang ar|en] [--fps 60] [--audio <path>] [--out-dir <dir>] [--skip-record]
+node scripts/generate_promo_card.mjs --all --sizes telegram,youtube,story --lang ar
+node scripts/generate_promo_card.mjs --id <slug> --sizes 1080x1350,1280x720 --lang en
+```
+
+| # | Slug (`id`) | Layout | Screen / Mode | Rendered Languages | Output Formats |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | `hadith-riwayat-isnad` | `device_hero` | `library` (light) | AR + EN | AR: `1080×1350`, `1280×720`, `1080×1920` · EN: `1080×1350`, `1280×720` |
+| 2 | `unified-library-60-books` | `device_hero` | `library` (dark) | AR + EN | AR: `1080×1350`, `1280×720`, `1080×1920` · EN: `1080×1350`, `1280×720` |
+| 3 | `bilingual-fast-search` | `comparison_split` | `search` (dark) + `en/search-light.webp` | AR + EN | AR: `1080×1350`, `1280×720`, `1080×1920` · EN: `1080×1350`, `1280×720` |
+| 4 | `tahajjud-zoom-8-riwayat` | `device_hero` | `mushaf` (light) | AR + EN | AR: `1080×1350`, `1280×720`, `1080×1920` · EN: `1080×1350`, `1280×720` |
+| 5 | `zero-login-sync-links` | `device_hero` | `home` (dark) | AR + EN | AR: `1080×1350`, `1280×720`, `1080×1920` · EN: `1080×1350`, `1280×720` |
+| 6 | `mishkaah-covenant-privacy` | `editorial_quote` | Typographic poster (no phone) | AR + EN | AR: `1080×1350`, `1280×720`, `1080×1920` · EN: `1080×1350`, `1280×720` |
+| 7 | `linked-verse-study-context` | `device_hero` | `mushaf` (dark) | AR + EN | AR: `1080×1350`, `1280×720`, `1080×1920` · EN: `1080×1350`, `1280×720` |
+| 8 | `hisn-adhkar-daily-sources` | `device_hero` | `adhkar` (light) | AR + EN | AR: `1080×1350`, `1280×720`, `1080×1920` · EN: `1080×1350`, `1280×720` |
+| 9 | `khatma-hifz-multi-profiles` | `device_hero` | `home` (light) | AR + EN | AR: `1080×1350`, `1280×720`, `1080×1920` · EN: `1080×1350`, `1280×720` |
+| 10 | `mushaf-customization-themes` | `comparison_split` | `mushaf` (dark) + `mushaf-light.webp` | AR + EN | AR: `1080×1350`, `1280×720`, `1080×1920` · EN: `1080×1350`, `1280×720` |
+| 11 | `word-lens-morphology-tafsir` | `device_hero` | `mushaf` (dark) | AR (EN on demand) | AR: `1080×1350`, `1280×720`, `1080×1920` |
+| 12 | `quran-root-concordance` | `device_hero` | `search` (light) | AR (EN on demand) | AR: `1080×1350`, `1280×720`, `1080×1920` |
+| 13 | `revelation-context-trust-tiers` | `device_hero` | `mushaf` (light) | AR (EN on demand) | AR: `1080×1350`, `1280×720`, `1080×1920` |
+| 14 | `personal-library-collections` | `device_hero` | `home` (dark) | AR (EN on demand) | AR: `1080×1350`, `1280×720`, `1080×1920` |
+| 15 | `verified-share-cards-studio` | `comparison_split` | `mushaf` (dark) + `adhkar-light.webp` | AR (EN on demand) | AR: `1080×1350`, `1280×720`, `1080×1920` |
+| 16 | `hifz-masking-voice-tasmee` | `device_hero` | `mushaf` (dark) | AR (EN on demand) | AR: `1080×1350`, `1280×720`, `1080×1920` |
+| 17 | `classical-matns-toc-reader` | `device_hero` | `library` (light) | AR (EN on demand) | AR: `1080×1350`, `1280×720`, `1080×1920` |
+| 18 | `two-page-spread-study-desk` | `device_hero` | `mushaf` (light) | AR (EN on demand) | AR: `1080×1350`, `1280×720`, `1080×1920` |
+| 19 | `nine-tafaseer-comparative-study` | `device_hero` | `library` (dark) | AR (EN on demand) | AR: `1080×1350`, `1280×720`, `1080×1920` |
+| 20 | `fourteen-hadith-collections-72k` | `device_hero` | `library` (dark) | AR (EN on demand) | AR: `1080×1350`, `1280×720`, `1080×1920` |
+
+> **Total rendered catalog:** **80 verified PNGs** (`60` AR across `4:5` Telegram/IG, `16:9` YouTube, and `9:16` Story + `20` EN across `4:5` and `16:9`). On-demand EN renders for pillars 11–20 and legacy `1200×675` X exports are supported via `--lang en` and `--size 1200x675`.
+
+### 6.2 Multi-Format Live Demo Video Pipeline (10-Video Index)
+
+For authentic, high-trust demos in **both** vertical (`9:16`, `1080×1920`) and landscape (`16:9`, `1280×720`) formats showcasing real in-app interactions, use `brand/marketing/scripts/generate_live_reel.mjs`:
+
+```bash
+node scripts/generate_live_reel.mjs --scenario <name|all> --target flutter --format both [--lang ar|en] [--fps 60] [--audio <path>] [--out-dir <dir>]
 ```
 
 | Flag | Purpose | Default / Options |
 | :--- | :--- | :--- |
-| `--scenario <name\|all>` | Select one flagship scenario or render all 5 scenarios | Required scenario slug or `all` |
-| `--target ios\|web` | Capture engine: native iOS Simulator (`_record_native_ios_demo.py`) or Playwright web fallback (`_record_live_demo.py`) | `ios` (default) |
-| `--lang ar\|en` | Select monolingual caption & chrome language | `ar` (or `en`) |
-| `--fps 60` | Target frame rate for native capture and output encode | `60` |
-| `--audio <path>` | Optional ambient audio track to mux into the reel | Silent if omitted |
-| `--out-dir <dir>` | Custom output directory for rendered MP4s & contact sheets | `brand/marketing/output/reels/` |
-| `--skip-record` | Reuse previously recorded raw frames and re-composite only | Disabled by default |
+| `--scenario <name\|all>` | Select one scenario or render all 10 scenarios | Required scenario slug or `all` |
+| `--target flutter\|ios\|web` | Capture engine (`flutter` recommended for deterministic multi-format captures) | `flutter` / `ios` / `web` |
+| `--format both\|portrait\|landscape` | Output aspect ratios: `9:16` (`1080×1920`), `16:9` (`1280×720`), or both | `both` for multi-channel releases |
+| `--lang ar\|en` | Monolingual caption & chrome language | `ar` (or `en`) |
+| `--fps 60` | Frame rate for capture and encode | `60` |
+| `--audio <path>` | Optional ambient audio track | Silent if omitted |
+| `--out-dir <dir>` | Output directory for MP4s & contact sheets | `brand/marketing/output/reels/` |
 
-**Flagship 5-Live-Reel Index:**
+**10-Video Multi-Format Index (`9:16` + `16:9`, `--target flutter --format both`):**
 
-| # | Scenario Slug | Showcase Focus | Format & Target Channels |
+| # | Scenario Slug | Showcase Focus | Formats & Channels |
 | :--- | :--- | :--- | :--- |
-| 1 | `live-search-mastery` | Bilingual Arabic/English instant search, direct Surah/Ayah jumps, and root concordance | `1080×1920` (`9:16`) · Shorts, Reels, Telegram |
-| 2 | `live-mushaf-customization` | Dual light/dark themes, 4 palettes, script selection, and page chrome customization | `1080×1920` (`9:16`) · Shorts, Reels, Telegram |
-| 3 | `live-khatma-hifz-contexts` | Switching between independent Khatma & Hifz profiles and tracking live progress | `1080×1920` (`9:16`) · Shorts, Reels, Telegram |
-| 4 | `live-hadith-library-isnad` | Browsing the unified library, opening Hadith collections, and folding/unfolding Isnad chains | `1080×1920` (`9:16`) · Shorts, Reels, Telegram |
-| 5 | `live-adhkar-daily-ritual` | Separate Morning & Evening Adhkar counters, Mushaf script consistency, and Hadith sources | `1080×1920` (`9:16`) · Shorts, Reels, Telegram |
+| 1 | `live-search-mastery` | Bilingual Arabic/English instant search, direct Surah/Ayah jumps, and root concordance | `1080×1920` (`9:16`) + `1280×720` (`16:9`) · Telegram, Shorts, Reels, YouTube |
+| 2 | `live-mushaf-customization` | Dual light/dark themes, 4 palettes, 6 authentic scripts, and customizable page chrome | `1080×1920` (`9:16`) + `1280×720` (`16:9`) · Telegram, Shorts, Reels, YouTube |
+| 3 | `live-khatma-hifz-contexts` | Independent Khatma & Hifz profiles with separate bookmarks and progress tracking | `1080×1920` (`9:16`) + `1280×720` (`16:9`) · Telegram, Shorts, Reels, YouTube |
+| 4 | `live-hadith-library-isnad` | Unified library browsing, 14 Hadith collections, and Isnad chain inspection | `1080×1920` (`9:16`) + `1280×720` (`16:9`) · Telegram, Shorts, Reels, YouTube |
+| 5 | `live-adhkar-daily-ritual` | Separate Morning & Evening Adhkar counters, Mushaf script consistency, and Hadith sources | `1080×1920` (`9:16`) + `1280×720` (`16:9`) · Telegram, Shorts, Reels, YouTube |
+| 6 | `live-verse-study-word-lens` | Ayah study sheet, Ibn Kathir/Al-Saadi switching, and Word Lens root morphology | `1080×1920` (`9:16`) + `1280×720` (`16:9`) · Telegram, Shorts, Reels, YouTube |
+| 7 | `live-verified-share-cards` | Exporting verified Ayah, multi-ayah range, and Hadith cards in `1:1`, `4:5`, `9:16`, `1.91:1` | `1080×1920` (`9:16`) + `1280×720` (`16:9`) · Telegram, Shorts, Reels, YouTube |
+| 8 | `live-revelation-context` | Makki/Madani context card, scholarly exceptions, short sources, and trust badges | `1080×1920` (`9:16`) + `1280×720` (`16:9`) · Telegram, Shorts, Reels, YouTube |
+| 9 | `live-matns-classical-reader` | Foundational scholarly Matns, interactive chapter ToC, highlights, and exact resume | `1080×1920` (`9:16`) + `1280×720` (`16:9`) · Telegram, Shorts, Reels, YouTube |
+| 10 | `live-zero-login-privacy` | Zero-login private sync links (`#mk1.`) and inspectable `عهد مِشْكَاة` privacy controls | `1080×1920` (`9:16`) + `1280×720` (`16:9`) · Telegram, Shorts, Reels, YouTube |
 
-> **Editorial reminder:** Never start a live reel with a logo slate or title card. Open directly on the first real interaction (`0–2s`) and verify rendered frames against the contact sheet before sharing.
+> **Editorial reminder:** Never start a live reel with a logo slate or title card. Open directly on the first real interaction (`0–2s`) and verify rendered frames against the contact sheet before sharing. For Telegram publishing, pass `--media-type video --video <mp4> --thumb <png>` to `publish_telegram_post.mjs` (always review with `--dry-run` first). See [TELEGRAM_NEWS_FEED_PLAN.md](./TELEGRAM_NEWS_FEED_PLAN.md) for the outbound cadence and inbound news feed architecture.

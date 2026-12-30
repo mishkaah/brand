@@ -9,8 +9,10 @@
  *   - NEVER prints or leaks bot tokens in stdout or error messages.
  *   - Blocks developer jargon, unnatural banned Arabic phrases, and premature "stable launched"
  *     announcements unless `--allow-stable` is explicitly passed.
- *   - Supports `--id <post_id>` (from content_queue.json), `--text-file <path>`, and `--photo <png>`
- *     (via Telegram `sendPhoto` multipart upload or `sendMessage` HTML).
+ *   - Supports `--id <post_id>` (from content_queue.json), `--text-file <path>`,
+ *     `--media-type photo|video` (default `photo`), `--photo <png>`, `--video <mp4>`,
+ *     and `--thumb <png>` (Telegram `sendPhoto`, `sendVideo` with `supports_streaming: true`,
+ *     or `sendMessage` HTML).
  *
  * Zero external dependencies — Node.js 20/22+ built-ins only.
  */
@@ -37,6 +39,10 @@ const BANNED_JARGON_RULES = [
   },
   { label: 'Inline code backticks', regex: /`[^`]+`/g },
   { label: 'Banned unnatural Arabic phrase', regex: /تصميم\s+سكينة|متابعة\s+هادئة/g },
+  {
+    label: 'Banned legacy slogan or table-stakes phrase',
+    regex: /نَصٌّ\s+مَصُون|نص\s+مصون|وَعِلْمٌ\s+مَأْمُون|وعلم\s+مأمون|Preserved Text\. Trusted Knowledge\.|Wave\s+1|الانتقال\s+السلس|تنقّل\s+سلس|بسلاسة|حركة\s+سلسة|smooth\s+transitions|smoothly|fluid\s+animations/gi,
+  },
 ];
 
 // Premature stable / app-store launch claims blocked unless --allow-stable is set
@@ -129,6 +135,9 @@ function detectMimeType(filePath) {
   const lower = filePath.toLowerCase();
   if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'image/jpeg';
   if (lower.endsWith('.webp')) return 'image/webp';
+  if (lower.endsWith('.mp4')) return 'video/mp4';
+  if (lower.endsWith('.mov')) return 'video/quicktime';
+  if (lower.endsWith('.webm')) return 'video/webm';
   return 'image/png';
 }
 
@@ -187,12 +196,58 @@ export async function sendTelegramPhoto({ botToken, channelId, html, photoPath, 
   return payload.result;
 }
 
+export async function sendTelegramVideo({
+  botToken,
+  channelId,
+  html,
+  videoPath,
+  thumbPath = '',
+  fetchImpl = fetch,
+}) {
+  const url = `https://api.telegram.org/bot${botToken}/sendVideo`;
+  const videoBytes = readFileSync(videoPath);
+  const videoBlob = new Blob([videoBytes], { type: detectMimeType(videoPath) });
+
+  const form = new FormData();
+  form.append('chat_id', channelId);
+  form.append('caption', html);
+  form.append('parse_mode', 'HTML');
+  form.append('supports_streaming', 'true');
+  form.append('video', videoBlob, basename(videoPath));
+
+  if (thumbPath) {
+    const thumbBytes = readFileSync(thumbPath);
+    const thumbBlob = new Blob([thumbBytes], { type: detectMimeType(thumbPath) });
+    form.append('thumbnail', thumbBlob, basename(thumbPath));
+  }
+
+  const response = await fetchImpl(url, {
+    method: 'POST',
+    body: form,
+  });
+
+  if (!response.ok) {
+    const bodyText = await response.text().catch(() => '');
+    const safeDetail = bodyText.replaceAll(botToken, '[REDACTED]');
+    throw new Error(`Telegram sendVideo HTTP ${response.status}: ${safeDetail.slice(0, 300)}`);
+  }
+
+  const payload = await response.json();
+  if (!payload?.ok) {
+    throw new Error(`Telegram sendVideo rejected: ${String(payload?.description ?? 'unknown error')}`);
+  }
+  return payload.result;
+}
+
 function parseArgs(argv) {
   const args = {
     id: '',
     queue: DEFAULT_QUEUE_PATH,
     textFile: '',
+    mediaType: 'photo',
     photo: '',
+    video: '',
+    thumb: '',
     send: false,
     dryRun: true,
     allowStable: false,
@@ -214,8 +269,17 @@ function parseArgs(argv) {
       case '--text-file':
         args.textFile = resolve(next());
         break;
+      case '--media-type':
+        args.mediaType = next().toLowerCase();
+        break;
       case '--photo':
         args.photo = resolve(next());
+        break;
+      case '--video':
+        args.video = resolve(next());
+        break;
+      case '--thumb':
+        args.thumb = resolve(next());
         break;
       case '--send':
         args.send = true;
@@ -244,6 +308,15 @@ async function main() {
   if (args.id && args.textFile) {
     throw new Error('Use either --id or --text-file, not both.');
   }
+  if (args.mediaType !== 'photo' && args.mediaType !== 'video') {
+    throw new Error(`Unsupported --media-type "${args.mediaType}". Use photo or video.`);
+  }
+  if (args.video && args.mediaType === 'photo') {
+    args.mediaType = 'video';
+  }
+  if (args.mediaType === 'video' && !args.video) {
+    throw new Error('Specify --video <path.mp4> when --media-type video is selected.');
+  }
 
   let html = '';
   let sourceMeta = '';
@@ -257,7 +330,7 @@ async function main() {
   }
 
   let photoInfo = null;
-  if (args.photo) {
+  if (args.mediaType === 'photo' && args.photo) {
     if (!existsSync(args.photo)) {
       throw new Error(`Photo file not found: ${args.photo}`);
     }
@@ -265,9 +338,29 @@ async function main() {
     photoInfo = `${args.photo} (${sizeKb} KB)`;
   }
 
+  let videoInfo = null;
+  let thumbInfo = null;
+  if (args.mediaType === 'video') {
+    if (!existsSync(args.video)) {
+      throw new Error(`Video file not found: ${args.video}`);
+    }
+    const sizeMb = (statSync(args.video).size / (1024 * 1024)).toFixed(2);
+    videoInfo = `${args.video} (${sizeMb} MB, supports_streaming=true)`;
+    if (args.thumb) {
+      if (!existsSync(args.thumb)) {
+        throw new Error(`Thumbnail file not found: ${args.thumb}`);
+      }
+      const thumbKb = (statSync(args.thumb).size / 1024).toFixed(1);
+      thumbInfo = `${args.thumb} (${thumbKb} KB)`;
+    }
+  }
+
+  const hasCaptionMedia = Boolean(
+    (args.mediaType === 'photo' && args.photo) || args.mediaType === 'video'
+  );
   const errors = validatePostContent(html, {
     allowStable: args.allowStable,
-    hasPhoto: Boolean(args.photo),
+    hasPhoto: hasCaptionMedia,
   });
   if (errors.length > 0) {
     process.stderr.write('Guardrail check FAILED:\n');
@@ -279,17 +372,23 @@ async function main() {
   }
 
   const visibleLen = stripHtmlForLengthCheck(html).length;
-  const method = args.photo ? 'sendPhoto' : 'sendMessage';
+  const method =
+    args.mediaType === 'video' ? 'sendVideo' : args.photo ? 'sendPhoto' : 'sendMessage';
 
   if (args.dryRun || !args.send) {
+    const mediaLines =
+      args.mediaType === 'video'
+        ? [`Video:    ${videoInfo}`, `Thumb:    ${thumbInfo || 'none'}`]
+        : [`Photo:    ${photoInfo || 'none'}`];
     process.stdout.write(
       [
         '=== DRY-RUN (no network call; pass --send to publish) ===',
         `Source:   ${sourceMeta}`,
         `Endpoint: Telegram Bot API (${method})`,
         `Channel:  ${process.env.TELEGRAM_CHANNEL_ID?.trim() || '@mishkaah_org (default)'}`,
-        `Photo:    ${photoInfo || 'none'}`,
-        `Length:   ${visibleLen} visible chars (limit ${args.photo ? TELEGRAM_CAPTION_MAX_CHARS : TELEGRAM_MESSAGE_MAX_CHARS})`,
+        `Media:    ${args.mediaType}`,
+        ...mediaLines,
+        `Length:   ${visibleLen} visible chars (limit ${hasCaptionMedia ? TELEGRAM_CAPTION_MAX_CHARS : TELEGRAM_MESSAGE_MAX_CHARS})`,
         `Stable:   ${args.allowStable ? 'allowed (--allow-stable)' : 'blocked (preview guard active)'}`,
         'Guardrails: PASSED',
         '--- HTML Payload ---',
@@ -308,9 +407,18 @@ async function main() {
     );
   }
 
-  const result = args.photo
-    ? await sendTelegramPhoto({ botToken, channelId, html, photoPath: args.photo })
-    : await sendTelegramMessage({ botToken, channelId, html });
+  const result =
+    args.mediaType === 'video'
+      ? await sendTelegramVideo({
+          botToken,
+          channelId,
+          html,
+          videoPath: args.video,
+          thumbPath: args.thumb,
+        })
+      : args.photo
+        ? await sendTelegramPhoto({ botToken, channelId, html, photoPath: args.photo })
+        : await sendTelegramMessage({ botToken, channelId, html });
 
   process.stdout.write(
     `Published Telegram post via ${method} (channel=${channelId}, message_id=${result?.message_id ?? 'unknown'}).\n`
