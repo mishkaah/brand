@@ -544,40 +544,54 @@ html, body { width: ${VIDEO_W}px; height: ${VIDEO_H}px; overflow: hidden; backgr
  *   - For legacy Web fallback (`geom.source === 'web'`):
  *     Single theme-matched 44px top bezel strip + Dynamic Island.
  */
+const BEZEL_CORNER_R = 48;
+const WEB_BOTTOM_CORNER_R = 46;
+
+function buildAppMaskHtml(geom = DEFAULT_PHONE_GEOM) {
+  const r = BEZEL_CORNER_R;
+  const webR = WEB_BOTTOM_CORNER_R;
+  const maskShape = geom.isNative
+    ? `<rect x="0" y="0" width="${geom.appW}" height="${geom.appH}" rx="${r}" ry="${r}" fill="#FFFFFF"/>`
+    : `<path d="M 0,0 H ${geom.appW} V ${geom.appH - webR} A ${webR},${webR} 0 0 1 ${geom.appW - webR},${geom.appH} H ${webR} A ${webR},${webR} 0 0 1 0,${geom.appH - webR} Z" fill="#FFFFFF"/>`;
+
+  return `<!DOCTYPE html><html><head><meta charset="utf-8" /><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: ${geom.appW}px; height: ${geom.appH}px; overflow: hidden; background: #000000; }
+svg { display: block; width: ${geom.appW}px; height: ${geom.appH}px; }
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="${geom.appW}" height="${geom.appH}" viewBox="0 0 ${geom.appW} ${geom.appH}" shape-rendering="geometricPrecision">
+  <rect x="0" y="0" width="${geom.appW}" height="${geom.appH}" fill="#000000"/>
+  ${maskShape}
+</svg>
+</body></html>`;
+}
+
 function buildBezelOverlayHtml(theme, geom = DEFAULT_PHONE_GEOM) {
   const isLight = theme === 'light';
   const stripBg = isLight ? '#FFFFFF' : '#0E0E11';
   const stripDivider = isLight ? 'rgba(9,9,11,0.06)' : 'rgba(255,255,255,0.06)';
-  const cornerR = 48;
-  const cutoutPath = geom.isNative
-    ? `M ${geom.appX + cornerR},${geom.appY}
-       H ${geom.appX + geom.appW - cornerR}
-       Q ${geom.appX + geom.appW},${geom.appY} ${geom.appX + geom.appW},${geom.appY + cornerR}
-       V ${geom.appY + geom.appH - cornerR}
-       Q ${geom.appX + geom.appW},${geom.appY + geom.appH} ${geom.appX + geom.appW - cornerR},${geom.appY + geom.appH}
-       H ${geom.appX + cornerR}
-       Q ${geom.appX},${geom.appY + geom.appH} ${geom.appX},${geom.appY + geom.appH - cornerR}
-       V ${geom.appY + cornerR}
-       Q ${geom.appX},${geom.appY} ${geom.appX + cornerR},${geom.appY}
-       Z`
-    : `M ${geom.appX},${geom.appY}
-       H ${geom.appX + geom.appW}
-       V ${geom.appY + geom.appH - 46}
-       Q ${geom.appX + geom.appW},${geom.appY + geom.appH} ${geom.appX + geom.appW - 46},${geom.appY + geom.appH}
-       H ${geom.appX + 46}
-       Q ${geom.appX},${geom.appY + geom.appH} ${geom.appX},${geom.appY + geom.appH - 46}
-       Z`;
+  const cornerR = BEZEL_CORNER_R;
+  const webR = WEB_BOTTOM_CORNER_R;
+  const cutoutShape = geom.isNative
+    ? `<rect x="${geom.appX}" y="${geom.appY}" width="${geom.appW}" height="${geom.appH}" rx="${cornerR}" ry="${cornerR}" fill="black"/>`
+    : `<path d="M ${geom.appX},${geom.appY}
+         H ${geom.appX + geom.appW}
+         V ${geom.appY + geom.appH - webR}
+         A ${webR},${webR} 0 0 1 ${geom.appX + geom.appW - webR},${geom.appY + geom.appH}
+         H ${geom.appX + webR}
+         A ${webR},${webR} 0 0 1 ${geom.appX},${geom.appY + geom.appH - webR}
+         Z" fill="black"/>`;
 
   const topStripHtml = geom.isNative
     ? ''
     : `<path d="
-        M ${geom.screenX + 48},${geom.screenY}
-        H ${geom.screenX + geom.screenW - 48}
-        Q ${geom.screenX + geom.screenW},${geom.screenY} ${geom.screenX + geom.screenW},${geom.screenY + 48}
+        M ${geom.screenX + cornerR},${geom.screenY}
+        H ${geom.screenX + geom.screenW - cornerR}
+        A ${cornerR},${cornerR} 0 0 1 ${geom.screenX + geom.screenW},${geom.screenY + cornerR}
         V ${geom.appY}
         H ${geom.screenX}
-        V ${geom.screenY + 48}
-        Q ${geom.screenX},${geom.screenY} ${geom.screenX + 48},${geom.screenY}
+        V ${geom.screenY + cornerR}
+        A ${cornerR},${cornerR} 0 0 1 ${geom.screenX + cornerR},${geom.screenY}
         Z" fill="${stripBg}"/>
       <line x1="${geom.screenX}" y1="${geom.appY - 1}" x2="${geom.screenX + geom.screenW}" y2="${geom.appY - 1}" stroke="${stripDivider}" stroke-width="1"/>`;
 
@@ -619,7 +633,7 @@ svg { display: block; width: ${VIDEO_W}px; height: ${VIDEO_H}px; }
     </radialGradient>
     <mask id="cutout">
       <rect x="0" y="0" width="${VIDEO_W}" height="${VIDEO_H}" fill="white"/>
-      <path d="${cutoutPath}" fill="black"/>
+      ${cutoutShape}
     </mask>
   </defs>
 
@@ -721,11 +735,15 @@ with sync_playwright() as p:
     page = ctx.new_page()
 
     for j in cfg["jobs"]:
+        vw = int(j.get("width", 1080))
+        vh = int(j.get("height", 1920))
+        page.set_viewport_size({"width": vw, "height": vh})
         page.goto(Path(j["html"]).as_uri(), wait_until="load")
         page.evaluate("() => document.fonts.ready")
         page.wait_for_timeout(80)
         page.screenshot(path=j["png"], omit_background=j["transparent"], animations="allow")
 
+    page.set_viewport_size({"width": 1080, "height": 1920})
     for vj in cfg["videoJobs"]:
         fps = vj["fps"]
         dur = vj["dur"]
@@ -925,16 +943,19 @@ async function renderOneScenario({ scenario, lang, target, fps, audio, outDir, s
     const bgHtml = join(workDir, 'stage_bg.html');
     const bezelLightHtml = join(workDir, 'bezel_light.html');
     const bezelDarkHtml = join(workDir, 'bezel_dark.html');
+    const appMaskHtml = join(workDir, 'app_mask.html');
 
     writeFileSync(hookHtml, buildHookHtml({ lang, meta, emblem, fontCss }), 'utf8');
     writeFileSync(stingHtml, buildStingHtml({ lang, slogan: slogans[lang], emblem, fontCss }), 'utf8');
     writeFileSync(bgHtml, buildStageBgHtml(fontCss, geom), 'utf8');
     writeFileSync(bezelLightHtml, buildBezelOverlayHtml('light', geom), 'utf8');
     writeFileSync(bezelDarkHtml, buildBezelOverlayHtml('dark', geom), 'utf8');
+    writeFileSync(appMaskHtml, buildAppMaskHtml(geom), 'utf8');
 
     const stageBgPng = join(workDir, 'stage_bg.png');
     const bezelLightPng = join(workDir, 'bezel_light.png');
     const bezelDarkPng = join(workDir, 'bezel_dark.png');
+    const appMaskPng = join(workDir, 'app_mask.png');
     const hookMp4 = join(workDir, 'hook.mp4');
     const stingMp4 = join(workDir, 'sting.mp4');
 
@@ -942,6 +963,7 @@ async function renderOneScenario({ scenario, lang, target, fps, audio, outDir, s
       { html: bgHtml, png: stageBgPng, transparent: false },
       { html: bezelLightHtml, png: bezelLightPng, transparent: true },
       { html: bezelDarkHtml, png: bezelDarkPng, transparent: true },
+      { html: appMaskHtml, png: appMaskPng, transparent: false, width: geom.appW, height: geom.appH },
     ];
     const calloutPngs = [];
     for (let i = 0; i < cues.length; i++) {
@@ -964,23 +986,26 @@ async function renderOneScenario({ scenario, lang, target, fps, audio, outDir, s
 
     process.stdout.write(`[3/4] Compositing ${fps}fps live showcase + animated gold progress bar via FFmpeg ...\n`);
     const showcaseMp4 = join(workDir, 'showcase.mp4');
-    // Inputs: 0=stage_bg, 1=app_recording, 2=bezel_light, 3=bezel_dark, 4..=callout_i
+    // Inputs: 0=stage_bg, 1=app_recording, 2=bezel_light, 3=bezel_dark, 4=app_mask, 5..=callout_i
     const scArgs = [
       '-y',
       '-loop', '1', '-t', liveDur.toFixed(3), '-i', stageBgPng,
       '-i', appMp4,
       '-loop', '1', '-t', liveDur.toFixed(3), '-i', bezelLightPng,
       '-loop', '1', '-t', liveDur.toFixed(3), '-i', bezelDarkPng,
+      '-loop', '1', '-t', liveDur.toFixed(3), '-i', appMaskPng,
     ];
     for (const cp of calloutPngs) {
       scArgs.push('-loop', '1', '-t', liveDur.toFixed(3), '-i', cp);
     }
 
     const filters = [];
-    // Scale live app recording cleanly with lanczos to exact phone viewport
-    filters.push(`[1:v]fps=${fps},scale=${geom.appW}:${geom.appH}:flags=lanczos,format=rgba,trim=0:${liveDur.toFixed(3)},setpts=PTS-STARTPTS[app]`);
+    // Scale live app recording cleanly with lanczos and clip strictly to rounded bezel mask
+    filters.push(`[1:v]fps=${fps},scale=${geom.appW}:${geom.appH}:flags=lanczos,format=rgba,trim=0:${liveDur.toFixed(3)},setpts=PTS-STARTPTS[app_rgb]`);
+    filters.push(`[4:v]fps=${fps},scale=${geom.appW}:${geom.appH}:flags=lanczos,format=gray,trim=0:${liveDur.toFixed(3)},setpts=PTS-STARTPTS[app_mask]`);
+    filters.push(`[app_rgb][app_mask]alphamerge[app_round]`);
     filters.push(`[0:v]fps=${fps},format=rgba[bg]`);
-    filters.push(`[bg][app]overlay=${geom.appX}:${geom.appY}:shortest=1[v_app]`);
+    filters.push(`[bg][app_round]overlay=${geom.appX}:${geom.appY}:shortest=1[v_app]`);
 
     // Determine bezel theme (light -> dark morph support if theme_events switches mid-video)
     const initialTheme = themeEvents[0]?.theme === 'dark' ? 'dark' : 'light';
@@ -1013,7 +1038,7 @@ async function renderOneScenario({ scenario, lang, target, fps, audio, outDir, s
     // Overlay animated callouts strictly synchronized to cue_points.json timestamps (zero overlap!)
     let cur = 'v_pb';
     for (let i = 0; i < cues.length; i++) {
-      const inpIdx = 4 + i;
+      const inpIdx = 5 + i;
       const tStart = Math.max(0.0, Number(cues[i].t) + (i === 0 ? 0.0 : 0.06));
       const rawEnd = i < cues.length - 1 ? Math.max(tStart + 0.5, Number(cues[i + 1].t) - 0.06) : liveDur;
       const tEnd = Math.min(liveDur, rawEnd);
