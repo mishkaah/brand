@@ -602,7 +602,7 @@ function buildStageBgHtml({ fontCss, geom, lang, meta, emblem }) {
   const fontBody = isAr ? "'Noto Sans Arabic', sans-serif" : "'Inter', sans-serif";
   const emblemSvg = isLand ? buildEmblemSvg(emblem, 96, 'stage') : '';
   const editorialHtml = isLand
-    ? `<div class="ed-col" dir="${isAr ? 'rtl' : 'ltr'}" style="left:${geom.colX}px;width:${geom.colW}px;text-align:${isAr ? 'right' : 'left'};align-items:${isAr ? 'flex-end' : 'flex-start'};">
+    ? `<div class="ed-col" dir="${isAr ? 'rtl' : 'ltr'}" style="left:${geom.colX}px;width:${geom.colW}px;text-align:start;align-items:flex-start;">
         <div class="ed-brand">
           <div class="ed-emb">${emblemSvg}</div>
           <div class="ed-kicker"><span class="diamond"></span><span>${escapeHtml(meta.kicker)}</span></div>
@@ -804,7 +804,7 @@ function buildCalloutHtml({ lang, cue, fontCss, geom }) {
     ? `position:absolute; left:${geom.colX}px; width:${geom.colW}px; top:486px; height:270px; display:flex; align-items:stretch;`
     : `position:absolute; left:96px; right:96px; top:196px; height:244px; display:flex; align-items:center; justify-content:center;`;
   const cardStyle = isLand
-    ? `text-align:${isAr ? 'right' : 'left'}; align-items:${isAr ? 'flex-end' : 'flex-start'}; padding:28px 42px 30px;`
+    ? `text-align:start; align-items:flex-start; padding:28px 42px 30px;`
     : `text-align:center; align-items:center; padding:16px 34px 18px;`;
   return `<!DOCTYPE html><html lang="${lang}" dir="${isAr ? 'rtl' : 'ltr'}"><head><meta charset="utf-8" /><style>
 ${fontCss}
